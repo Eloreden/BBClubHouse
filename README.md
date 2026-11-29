@@ -1,4 +1,6 @@
-# BBClubhouse
+# BBClubHouse
+
+Gestore di leghe Blood Bowl.
 
 Applicazione PHP/MySQL. Nessuna dipendenza Composer o Node. Richiede PHP 8.2+ con PDO MySQL e mbstring, MySQL 8 o MariaDB con InnoDB, HTTPS in produzione.
 
