@@ -1,130 +1,134 @@
 # BBClubHouse
 
-Gestore di leghe Blood Bowl.
+A Blood Bowl league manager built with PHP and MySQL. It has no Composer or Node dependencies. It requires PHP 8.2 or newer with PDO MySQL and mbstring, plus MySQL 8 or MariaDB with InnoDB. Use HTTPS for any installation exposed to the internet.
 
-Applicazione PHP/MySQL. Nessuna dipendenza Composer o Node. Richiede PHP 8.2+ con PDO MySQL e mbstring, MySQL 8 o MariaDB con InnoDB, HTTPS in produzione.
+## Quick start
 
-## Funzioni implementate
+1. Install the requirements above.
+2. Create an empty database and a dedicated user. The application user needs SELECT, INSERT, UPDATE, and DELETE permissions on that database. Import `database/schema.sql`, for example:
 
-- Registrazione, accesso, uscita; password hash, sessione rigenerata, cookie HttpOnly/SameSite, CSRF e limite tentativi per IP (20 ogni 15 minuti).
-- Squadre associate all'account, con nome, scelta roster e pagina di gestione della rosa.
-- Creazione leghe pubbliche o private: il creatore è organizzatore della propria lega, senza privilegi sulle altre. Ogni lega riceve un codice casuale univoco di sei caratteri.
-- Iscrizione autonoma di una propria squadra; un allenatore per lega.
-- Calendario di sola andata o andata e ritorno, anche con numero dispari: chi non compare nella giornata riposa. Avvio e chiusura delle iscrizioni sono atomici.
-- Risultati applicati dopo le conferme dei due allenatori oppure dopo la convalida diretta del master di lega; classifica ricalcolata 3/1/0, differenza TD, TD fatti. Il registro conserva la convalida. I risultati già inseriti prima del referto restano consultabili in sola lettura.
-- Le leghe pubbliche compaiono negli elenchi; quelle private sono raggiungibili tramite codice o link condiviso. Il codice è mostrato nella pagina solo all’organizzatore. Referti dettagliati e storico modifiche restano accessibili solo agli allenatori coinvolti e all’organizzatore.
+   ```bash
+   mysql -u ADMIN_USER -p DATABASE_NAME < database/schema.sql
+   ```
 
-## Visibilità e condivisione delle leghe
+3. Copy `config.example.php` to `config.php`. Replace the placeholders with your database host, name, user, and password. Set `secure_cookie` to `false` when running locally over HTTP. Git ignores `config.php`.
+4. From the repository directory, start the PHP development server:
 
-L'organizzatore sceglie la visibilità quando crea la lega e può cambiarla nella pagina della lega. Il codice univoco è generato dal server, non coincide con l'ID del database, e resta invariato al cambio di visibilità. Il link `index.php?code=ABC123` e il modulo **Ricerca Lega** aprono la stessa pagina tramite la stessa ricerca. Gli ID numerici già usati internamente continuano a funzionare per le leghe pubbliche, per il proprietario e per gli iscritti; per una lega privata non consentono accesso o iscrizione ad altri utenti.
+   ```bash
+   php -S 127.0.0.1:8080 -t public
+   ```
 
-Per aggiornare un database esistente, fare un backup e importare manualmente `database/migrations/007-league-sharing.sql` tramite il client MySQL o phpMyAdmin. La migrazione aggiunge `is_public` e `share_code`, assegna via query un codice casuale distinto a ciascuna lega esistente, impone l'unicità del codice e lascia pubbliche le leghe precedenti. Applicarla prima di aggiornare i file PHP. Le installazioni nuove usano già lo schema aggiornato.
+5. Open http://127.0.0.1:8080 and register the first account. There are no default credentials.
 
-Queste sono scelte applicative per il prototipo, non prescrizioni del regolamento Blood Bowl. I profili e i costi sono inclusi nei cataloghi locali. High Elf usa la scheda editoriale 2026 del progetto.
+On systems with Bash, `bash bin/start-local.sh` checks the database and creates a private session directory before starting the server. For an internet-facing installation, use HTTPS and set `secure_cookie` to `true`.
 
-## Installazione locale
+## Features
 
-1. Installare PHP 8.2 o successivo con le estensioni `pdo_mysql` e `mbstring`, e MySQL 8 o MariaDB.
-2. Creare un database vuoto e un utente dedicato. L'utente dell'app richiede i permessi `SELECT`, `INSERT`, `UPDATE` e `DELETE` sul database. Importare `database/schema.sql` nel database vuoto, per esempio con `mysql -u UTENTE_AMMINISTRATORE -p NOME_DATABASE < database/schema.sql`.
-3. Copiare `config.example.php` in `config.php` e sostituire i segnaposto con host, nome del database, utente e password scelti. Per l'uso locale tramite HTTP impostare `secure_cookie` a `false`. `config.php` è escluso da Git.
-4. Dalla cartella del repository avviare `php -S 127.0.0.1:8080 -t public` e aprire `http://127.0.0.1:8080`. Il primo account si crea tramite il modulo di registrazione; non esistono credenziali predefinite.
+- Account registration, login, and logout, with hashed passwords, regenerated sessions, HttpOnly/SameSite cookies, CSRF protection, and an IP-based login attempt limit of 20 per 15 minutes.
+- Teams owned by accounts, with roster selection and player management.
+- Public and private leagues. Each league has a unique random six-character sharing code. The creator manages their league without gaining privileges in other leagues.
+- Self-service team enrollment, limited to one coach per league.
+- Single or double round-robin schedules, including byes when the number of teams is odd. Enrollment closure and schedule creation are atomic.
+- Match results applied after both coaches confirm the report, or after direct approval by the league organizer. Standings use 3/1/0 points, touchdown difference, and touchdowns scored. Earlier results remain available in read-only form.
+- Public leagues appear in listings. Private leagues are accessible through their sharing code or link. Only the organizer sees the code on the league page. Detailed match reports and revision history are limited to the coaches involved and the organizer.
 
-Su sistemi con Bash si può usare `bash bin/start-local.sh`: verifica il database e crea una directory privata per le sessioni. Per un'installazione esposta in rete servono HTTPS e `secure_cookie=true`.
+These are application choices for the prototype, not statements of Blood Bowl rules. Player profiles and prices are bundled in local catalogs. The High Elf roster uses the project's separate 2026 editorial update.
 
-## Formato e calendario con abbinamenti obbligati
+## League visibility and sharing
 
-Il formato è un parametro della lega, scelto alla creazione e modificabile dall’organizzatore finché il calendario non è stato generato. Le leghe esistenti mantengono la sola andata. Per aggiornare un database esistente, applicare `database/migrations/008-league-schedule-format.sql` prima di aggiornare i file PHP; le installazioni nuove usano già la colonna. Il ritorno replica l’ordine delle giornate dell’andata, invertendo casa e trasferta. Dopo un reset consentito del calendario, il formato può essere cambiato prima di rigenerarlo.
+The organizer chooses a league's visibility at creation and can change it later. The sharing code is generated by the server, differs from the database ID, and does not change with visibility. A link such as `index.php?code=ABC123` and the league search form use the same lookup. Existing numeric IDs continue to work for public leagues, owners, and enrolled coaches; they do not grant other users access to a private league.
 
-Dopo aver creato la lega e iscritto le squadre con rose confermate, solo il creatore può usare **Configura abbinamenti obbligati**. Per ogni vincolo sceglie giornata, casa e trasferta: può fissare una parte di una giornata o incontri in giornate diverse. I vincoli riguardano sempre l’andata; nel formato doppio il ritorno viene generato dopo l’ultima giornata di andata, con gli stessi abbinamenti e casa/trasferta invertite. Il sistema completa gli incontri mancanti, con riposi per le leghe dispari, e presenta un’anteprima. Coppie duplicate, squadre impegnate due volte nella stessa giornata e vincoli incompatibili vengono rifiutati. Nessun risultato viene importato. Lasciando vuote le righe si genera un calendario senza vincoli.
+For an existing database, back it up and apply `database/migrations/007-league-sharing.sql` before updating the PHP files. This adds `is_public` and `share_code`, assigns unique random codes to existing leagues, and leaves those leagues public. Fresh installations already include these columns.
 
-Per integrare un campionato già in corso, fissare tutti gli abbinamenti già disputati prima di confermare. Poi compilare manualmente i referti (anche in modalità postuma, riservata al master) e il post-partita in ordine cronologico per ogni squadra. Le rose devono rappresentare la situazione precedente alle partite da registrare, perché il normale post-partita applica SPP, tesoreria e modifiche alla squadra.
+## Schedule formats and required pairings
 
-La conferma chiude le iscrizioni e salva il calendario in un’unica transazione. L’anteprima è legata agli iscritti e ai vincoli: se cambiano occorre rigenerarla. La ricerca su più giornate ha un limite deterministico di 50.000 nodi; al raggiungimento chiede di ridurre i vincoli senza salvare un calendario parziale.
+The organizer chooses a single or double round-robin format when creating the league. The format can change until a schedule is generated. Existing leagues remain single round-robin. Apply `database/migrations/008-league-schedule-format.sql` before updating an existing installation; fresh installations already include the column. The return half repeats the first half's round order with home and away reversed.
 
-Il creatore può usare **Reset del calendario** finché nessun referto è stato aperto (anche solo in pre-partita) e nessun risultato o storico è presente. Dopo una conferma esplicita, vengono eliminate tutte le giornate e riaperte le iscrizioni, conservando squadre e rose. Il controllo viene ripetuto sul server nella transazione; apertura dei referti e reset acquisiscono prima lo stesso lock sulla lega. I vecchi risultati eventualmente già importati restano protetti e impediscono il reset.
+After teams enroll with confirmed rosters, the organizer can set required pairings by round, home team, and away team. Constraints may cover part of a round or matches in several rounds. They always apply to the first half; in a double round-robin league, return matches are generated afterward with reversed home and away teams. The application fills the remaining fixtures, includes byes where needed, and shows a preview. It rejects duplicate pairs, teams scheduled twice in one round, and incompatible constraints. Leaving the constraint rows empty generates an unrestricted schedule.
 
-Verifiche: `php tests/domain.php` e `python3 tests/calendar-http.py` (database temporaneo isolato, configurazione opzionale tramite `BB_TEST_CONFIG`).
+To record a season already in progress, enter all fixtures that have already been played before confirming the schedule. Then enter match reports and post-match changes in chronological order for each team. Rosters must represent their state before the matches being entered, because post-match processing updates SPP, treasury, and the roster.
 
-## Verifica
+Confirmation closes enrollment and saves the schedule in one transaction. The preview depends on the enrolled teams and constraints; changes require a new preview. The search has a deterministic limit of 50,000 nodes. If it reaches that limit, it asks for fewer constraints without saving a partial schedule.
 
-`php tests/domain.php` verifica calendari pari/dispari, abbinamenti unici, assenza di partite simultanee per squadra, classifiche e correzioni. Eseguire `php -l` sui file PHP.
+The organizer can reset the schedule only while no match report has been opened, including pre-match, and no result or history exists. After explicit confirmation, the rounds are removed and enrollment reopens while teams and rosters remain. The server repeats the check inside the transaction; report opening and schedule reset acquire the same league lock. Imported historical results also prevent a reset.
 
-Il driver PDO MySQL locale si abilita con `php -d extension=pdo_mysql`; sono stati eseguiti test HTTP su un database temporaneo isolato. Prima dell'uso reale verificare con due account: proprietà squadre; rifiuto operazioni sull'altra lega; iscrizione e avvio concorrenti; convalida del referto e blocco dei doppi accrediti; CSRF; limite tentativi; impossibilità di accedere a configurazione e sorgenti privati via HTTP.
+Run `php tests/domain.php` for scheduling rules and `python3 tests/calendar-http.py` for HTTP scenarios with an isolated temporary database. The latter optionally accepts `BB_TEST_CONFIG`.
 
-## Gestione completa della rosa
+## Team management
 
-Aprire una squadra dal suo nome nella home o nella lega. La pagina `team.php` permette:
+Open a team from its name on the home or league page. The `team.php` page supports:
 
-- Cataloghi locali con 31 roster e 72 Abilità. Le quattro errata di maggio 2026 su Chaos Renegade Ogre, Dwarf Runner, Altern Forest Treeman e Orc Goblin Lineman sono presenti nel catalogo. High Elf 2026 è identificato separatamente come aggiornamento editoriale.
-- Bozza con budget di 1.000.000 gp, acquisto/rimozione con rimborso, numeri di maglia unici, limiti posizionali e gruppi condivisi dei Big Guy. Conferma con almeno 11 giocatori e massimo 16; necessaria per iscrizione e avvio lega.
-- Acquisto di staff, Dedicated Fans iniziali, reroll al doppio dopo la conferma. Licenziamenti senza rimborso in stagione e con controllo degli 11 disponibili; divieto di rimuovere reroll.
-- Profili, Abilità e Tratti, SPP disponibili, sei avanzamenti, costi crescenti, Abilità Élite, categorie ammesse, principali incompatibilità e prerequisiti. I risultati dei D6 e del D8 sono inseriti dai giocatori e restano salvati con gli SPP spesi.
-- Infortuni permanenti e cronici, MNG, rientro manuale dopo la partita saltata, morte e ritiro temporaneo. Archivio dei rimossi. Limiti caratteristiche e massimo due aumenti per caratteristica.
-- TV/CTV, Low Cost Linemen, Brawlin' Brutes e Team Captain.
-- Organizzatore di una lega cui è iscritta la squadra: registra eventi che generano SPP, esiti delle ferite, accrediti/addebiti e Dedicated Fans, con motivo obbligatorio. L'allenatore non può autoassegnarsi SPP o denaro, salvo essere anche organizzatore.
-- Storico con autore, motivo, stato precedente/successivo. Transazioni e revisione impediscono modifiche parziali e sovrascritture da pagine obsolete.
+- Local catalogs with 31 rosters and 72 Skills. The catalog includes the May 2026 corrections for Chaos Renegade Ogre, Dwarf Runner, Altern Forest Treeman, and Orc Goblin Lineman. High Elf 2026 is marked as a separate editorial update.
+- A draft with a 1,000,000 gp budget, purchases and removals with refunds, unique shirt numbers, positional limits, and shared Big Guy limits. A team needs 11 to 16 players before it can be confirmed, enrolled, or used to start a league.
+- Staff purchases, initial Dedicated Fans, and team rerolls at double cost after confirmation. In-season dismissals have no refund, must leave at least 11 available players, and cannot remove rerolls.
+- Profiles, Skills and Traits, available SPP, up to six advancements, rising costs, Elite Skills, eligible categories, and key incompatibilities and prerequisites. Players enter D6 and D8 results, which remain stored with spent SPP.
+- Permanent and recurring injuries, MNG, manual return after a missed match, death, temporary retirement, and an archive of removed players. Characteristic limits and a maximum of two increases per characteristic are enforced.
+- TV/CTV, Low Cost Linemen, Brawlin' Brutes, and Team Captain.
+- Organizer entries for SPP events, injury results, treasury adjustments, and Dedicated Fans, with a required reason. Coaches cannot award themselves SPP or money unless they are also the organizer.
+- A history showing the actor, reason, and state before and after each change. Transactions and revision checks prevent partial changes and overwrites from stale pages.
 
-Per un database già esistente: `bash bin/migrate-teams.sh` dalla radice del progetto. Fa un backup in `var/backups/` e aggiunge solo due tabelle; non elimina account o squadre. Richiede sudo locale. Per altri ambienti, applicare `database/migrations/002-team-management.sql` dopo il backup. Le squadre esistenti partono come bozze senza giocatori; il vecchio sito non conteneva una rosa da migrare.
+For an existing database, run `bash bin/migrate-teams.sh` from the repository directory. It creates a backup and adds two tables without deleting accounts or teams; it requires local sudo access. In other environments, back up the database and apply `database/migrations/002-team-management.sql`. Existing teams start as drafts without players because the earlier application did not store a roster.
 
-Riferimenti: pp. 12, 30–31, 43–49, 64–65, A-2 e schede B dei roster. I profili restano una copia generata; i Markdown originali non vengono modificati.
+Run `php tests/teams.php` for roster rules, budgets, ownership, shirt numbers, staff, shared limits, the captain, SPP, advancements, injuries, and CTV.
 
-## Partite e referti
+## Matches and reports
 
-Chi crea la lega sceglie l'assegnazione automatica o la convalida del master. Chiude le iscrizioni avviando la stagione; il calendario può essere azzerato soltanto finché non sono presenti referti o risultati. Solo i due allenatori e il master possono aprire la pagina della partita. All'apertura si sceglie la modalità del singolo referto: **guidato** per procedere per fasi, **libero** per compilare anche sezioni successive e ritornarci finché la fase corrente non è convalidata, oppure **postumo** per la compilazione riservata al master dopo la partita. In modalità libera i dati obbligatori della pre-partita e del gioco restano necessari prima del rispettivo passaggio, perché determinano la rosa e gli incassi. La sequenza è:
+The league creator chooses automatic settlement or organizer approval. Starting the season closes enrollment. Only the two coaches and the organizer can open a match page. When opening a report, they choose guided mode, free mode, or retrospective mode. Free mode allows work on later sections until the current phase is approved, but required pre-match and game data must still be completed before advancing. Retrospective mode is reserved for the organizer.
 
-1. Conferma di apertura e pre-partita: tifosi, meteo, Journeymen, CTV, incentivi e calcio iniziale.
-2. Gioco: risultato, azioni dei giocatori e diario del referto. La bozza condivisa è salvata sul server e nel browser, con controllo delle revisioni.
-3. Post-partita: esiti delle ferite per singolo giocatore, MVP e tifosi; poi avanzamenti dei giocatori e scelte di rosa. Si possono scegliere abilità primarie o secondarie, tirare abilità primarie casuali e aumenti di caratteristica, anche più volte per giocatore finché gli SPP lo permettono. I dadi si inseriscono dal tavolo o si automatizzano per il singolo avanzamento; quelli automatici sono registrati e non possono essere modificati liberamente. Se una scelta precedente rende non valido un tiro automatico successivo, il sistema impedisce la modifica; i referti già in questa condizione possono riparare solo il risultato incompatibile, conservando i valori originali nello storico. Gli SPP possono essere conservati, salvo quando bastano per un aumento di caratteristica: allora serve un avanzamento. Ogni allenatore può comprare nuovi giocatori, licenziarne, mettere in ritiro temporaneo chi ha subito una riduzione permanente, modificare staff e reroll e ingaggiare i Journeymen che hanno giocato, conservando gli SPP e gli eventuali avanzamenti. I Journeymen sono entrati gratuitamente nella formazione temporanea durante la pre-partita; quelli non ingaggiati se ne vanno. Gli acquisti ordinari restano facoltativi e si possono rimandare alla pagina della squadra. Le spese confermate riducono la tesoreria prima degli Errori Costosi.
-4. Nei referti guidati e liberi, conferma dei due allenatori. Con assegnazione automatica, il sistema applica risultato, SPP, incassi, infortuni, tifosi e tesoreria una sola volta. Con convalida del master, il referto rimane in attesa: il master può correggerlo e poi usare **Automatizza assegnazione**. Se gli allenatori non possono confermare, il master può usare **Convalida senza conferme degli allenatori** dopo aver completato il post-partita e bloccato entrambe le scelte di rosa, anche in un referto guidato o libero. La stessa transazione applica tutti gli effetti una sola volta e registra il master come attore; le conferme mancanti restano mancanti nello storico. La partita resta bloccata finché gli effetti non sono stati applicati. Nel referto postumo il master compila i risultati e conferma da solo.
-5. La partita diventa definitiva. Il calendario mostra il risultato e un menu espandibile con touchdown e casualty.
+A report proceeds through these stages:
 
-Gli effetti sono applicati in una transazione; le rose sono bloccate dall'apertura fino alla convalida. La pagina della squadra mostra un banner con il collegamento al referto o alle conferme. Il browser conserva una copia recuperabile se la connessione cade; il referto definitivo può essere stampato.
+1. **Opening and pre-match:** fans, weather, Journeymen, CTV, inducements, and the opening kick.
+2. **Game:** score, player actions, and report log. A shared draft is saved on the server and in the browser with revision checks.
+3. **Post-match:** each player's injuries, MVP, and fans, followed by advancements and roster choices. Coaches may choose primary or secondary Skills and roll for random primary Skills or characteristic increases, repeatedly while SPP permits. Physical dice results can be entered; automated results are recorded and cannot be freely changed. If an earlier choice invalidates a later automated roll, the server blocks that change. Existing reports in this state can repair only the incompatible result while retaining the original values in history. SPP may be saved except when enough is available for a characteristic increase, which then requires an advancement. Coaches may buy or dismiss players, temporarily retire players after permanent reductions, adjust staff and rerolls, and hire Journeymen who played. Temporary Journeymen join the match roster for free; those not hired leave afterward. Ordinary purchases can be postponed. Confirmed spending reduces treasury before Expensive Mistakes.
+4. **Approval:** in guided and free modes, both coaches confirm. With automatic settlement, the server applies the result, SPP, income, injuries, fans, and treasury once. With organizer approval, the organizer may correct the report and then settle it. If the coaches cannot confirm, the organizer may approve without their confirmations after finishing post-match processing and locking both roster choices. The same transaction applies all effects once and records the organizer as actor. Missing confirmations remain visible in history. A match stays locked until its effects have been applied. In retrospective mode, the organizer enters and confirms the report alone.
+5. **Final report:** the match becomes final. The schedule shows its score and an expandable touchdown and casualty summary.
 
-Gli Star Player disponibili per il roster si scelgono durante gli incentivi pre-partita; il costo iniziale deve rientrare nel budget degli incentivi. Uno Star Player trattenuto da una squadra non è ingaggiabile da un'altra nella stessa lega. Gli Star Player già trattenuti partecipano automaticamente alla partita, contribuiscono al TV/CTV e occupano posti nella rosa. Prima delle conferme finali ogni allenatore sceglie per ciascuno se riconfermarlo o lasciarlo. La riconferma addebita **l'intero costo** in anticipo dalla tesoreria dopo incasso ed Errori Costosi. Se i fondi non bastano, lo Star Player è rimosso dalla rosa alla convalida e il riepilogo ne mostra il motivo. I suoi touchdown e casualty entrano nel referto, senza assegnargli SPP o MVP. La regola di trattenimento è una regola della lega richiesta per questa app. Anche nella convalida diretta del master, gli effetti su contratti e tesoreria vengono applicati dal normale calcolo del referto.
+Settlement runs in a transaction, and rosters remain locked from report opening until approval. The team page links to any active report or pending confirmations. The browser keeps a recoverable copy if the connection drops, and final reports can be printed.
 
-Su un database esistente già aggiornato con la migrazione 005, eseguire `bash bin/migrate-match-workflow.sh` dalla radice del progetto (backup e sudo locale). Per altri ambienti, applicare `database/migrations/006-match-workflow.sql` dopo un backup. Per installazioni precedenti alla 005, applicare prima quella migrazione. Le nuove installazioni includono già le colonne. Test: `php tests/matches.php` e `python3 tests/matches-http.py`; il secondo usa un database temporaneo isolato.
+Eligible Star Players can be chosen during pre-match inducements, subject to the inducement budget. A Star Player retained by one team cannot be hired by another team in the same league. Retained Star Players participate automatically, count toward TV/CTV, and occupy roster slots. Before final confirmation, each coach chooses whether to retain or release each one. Retention charges the **full cost** in advance from treasury after income and Expensive Mistakes. If funds are insufficient, the player is removed when the report is approved and the summary explains why. Their touchdowns and casualties appear in the report, but they receive no SPP or MVP. Retention is a league rule requested for this application.
 
-## Confini operativi
+For databases already updated through migration 005, run `bash bin/migrate-match-workflow.sh` from the repository directory. It creates a backup and requires local sudo access. In other environments, back up the database and apply `database/migrations/006-match-workflow.sql`. Installations older than migration 005 must apply that migration first. Fresh installations already have the required columns. Run `php tests/matches.php` and `python3 tests/matches-http.py`; the HTTP test uses an isolated temporary database.
 
-Gli incentivi comuni sono selezionati per tipo e quantità nella pre-partita; prezzi, limiti, restrizioni di roster, fondo cassa e tesoreria sono controllati dal server. I Mercenari e gli Esordienti Ribelli partecipano al referto come giocatori temporanei; i secondi possono essere ingaggiati dopo la partita come gli altri Journeymen. I risultati delle Preghiere e degli Esordienti Ribelli possono provenire da dadi fisici o dal pulsante Automatizza. L'effetto «Passaggio perfetto» aggiunge automaticamente gli SPP dei passaggi; gli altri bonus SPP delle Preghiere si annotano per giocatore, mentre gli effetti da applicare sul campo restano responsabilità degli allenatori e si documentano nel diario.
+## Operational limits
 
-Il referto accetta fino a quattro ferite per giocatore, nell’ordine in cui sono state risolte; i risultati D16 vanno inseriti dopo la scelta delle eventuali cure e prima del modificatore per NI. Durante il gioco si possono registrare i reclutamenti di **Masters of Undeath** e **Plague Ridden**: il nuovo Lineman entra subito nelle riserve e compare nel referto. Il server verifica roster, bersaglio, limiti d’uso e ferita mortale non annullata nel post-partita; per Plague Ridden richiede anche una Ferita registrata per il giocatore che lo ha attivato. L’origine da Azione Blocco va confermata dagli allenatori sul campo. Nelle scelte post-partita il Lineman di Masters of Undeath si può trattenere gratuitamente, quello di Plague Ridden pagando il suo valore corrente; entrambi conservano SPP e avanzamenti. Il bersaglio deve essere un giocatore con profilo presente nella fotografia della partita: gli Star Player non sono ancora disponibili come bersagli perché il referto non ne gestisce gli esiti delle ferite. Fonti interne: p. 64 e p. A-10 del manuale italiano V1.2.
+Common inducements are selected by type and quantity during pre-match. The server checks prices, limits, roster restrictions, petty cash, and treasury. Mercenaries and Rebel Rookies take part as temporary players; Rebel Rookies can be hired after the match like Journeymen. Results of Prayers and Rebel Rookie rolls may come from physical dice or the automation button. The Perfect Passing effect awards passing SPP automatically. Other bonus SPP from Prayers are recorded per player; coaches handle on-field effects and can note them in the report log.
 
-Redraft e concessioni richiedono ancora un modello dedicato. Al punto 1 il pulsante Reset cancella la selezione e l'eventuale bozza locale. Dopo l'apertura un allenatore può azzerare il referto prima delle conferme; in seguito può farlo solo il master, sempre prima della convalida. Il reset torna al punto 1, elimina bozza e conferme e rimborsa le spese iniziali degli incentivi. Una convalida definitiva non può essere annullata da questa interfaccia.
+A report accepts up to four injuries per player, in resolution order. D16 results are entered after any medical choices and before the NI modifier. During play, recruitment through **Masters of Undeath** and **Plague Ridden** can be recorded. The new Lineman joins the reserves immediately and appears in the report. The server checks roster, target, usage limits, and an unprevented fatal injury after the match; Plague Ridden also requires a recorded injury for the activating player. Coaches must confirm on the field that the injury came from a Block Action. In post-match choices, the Masters of Undeath Lineman can be retained for free; the Plague Ridden Lineman costs its current value. Both keep SPP and advancements. The target must have a player profile in the match snapshot. Star Players are not yet valid targets because the report does not manage their injury outcomes.
 
-I referti chiusi in passato con la vecchia opzione di chiusura manuale restano nello storico: la rimozione dell'opzione non modifica retroattivamente le rose. Prima di usare una di quelle squadre in una nuova partita, il master deve verificare e registrare gli effetti mancanti.
+Redraft and concessions still need a dedicated model. At step 1, Reset clears the selection and any local draft. After opening a report, a coach can reset it before confirmations; afterward only the organizer can do so, and only before approval. Reset returns to step 1, clears the draft and confirmations, and refunds initial inducement spending. Final approval cannot be undone through this interface.
 
-## Verifiche gestione squadra
+Older reports closed with the previous manual-close option remain in history. Removing that option does not retroactively change rosters. Before using one of those teams in another match, the organizer must inspect and record any missing effects.
 
-`php tests/teams.php` copre roster, budget, proprietà, maglie uniche, minimo giocatori, staff, limiti condivisi, capitano, SPP, avanzamenti Élite, tiri persistenti, infortuni e CTV. Test HTTP eseguiti con due account e database MySQL/MariaDB temporaneo isolato: registrazione, negazione modifiche altrui, acquisti, conferma, conflitti di revisione, iscrizioni e progressione. I dati del database reale non sono usati nei test. Il collaudo visuale nel browser resta separato.
+## Internationalization
 
-## Predisposizione multilingua
+`src/i18n.php` provides `t()`, `app_locale()`, `skill_description()`, and `localized_skill()`. Static interface text and validation messages use JSON catalogs. Italian is currently the only enabled language. The English catalog is a skeleton with null values and needs translation and review. Some composed view text still needs parameterized messages before another language can be enabled.
 
-`src/i18n.php` espone `t()`, `app_locale()`, `skill_description()` e `localized_skill()`. I testi statici estratti dalle pagine e i messaggi di validazione usano cataloghi JSON. L'italiano è l'unica lingua attiva per ora; il catalogo inglese è uno scheletro con valori null, da tradurre e revisionare. Alcune frasi composte nelle viste vanno ancora convertite in messaggi con parametri prima di attivare un'altra lingua: non si tratta di una versione inglese completa.
+- `locales/it/messages.json` contains Italian interface text.
+- `locales/en/messages.json` is the structure for future English translations.
+- `locales/{language}/skills.json` contains descriptions keyed by original Skill name. Null means the description has not been supplied. Traits can use the same scheme and full original name.
+- Skill and Trait names remain in their original form, even when descriptions are translated. User-entered team and player names, reasons, and history are not translated.
+- Once a catalog is complete, enable it with `locales => ['it','en']` in configuration. `?lang=en` changes the session language; disabled values are ignored. There is no visible selector for languages that are not ready.
+- Missing text falls back to Italian and then to the original key. Parameterized messages are supported; callers must HTML-escape output with `e()`.
+- The HTML language attribute and `Content-Language` reflect the active language, as do text sorting and amount formatting.
 
-- `locales/it/messages.json`: testi italiani.
-- `locales/en/messages.json`: struttura predisposta per le traduzioni inglesi.
-- `locales/{lingua}/skills.json`: descrizioni per nome originale di Abilità. I campi null indicano descrizioni ancora da inserire, non descrizioni ufficiali vuote. Per aggiungere Tratti usare lo stesso schema e il nome originale completo.
-- I nomi di Abilità/Tratti restano originali, anche se il catalogo contiene una traduzione della descrizione. Non tradurre i nomi usati dal motore delle regole.
-- Non tradurre contenuti inseriti dagli utenti, nomi delle squadre/giocatori, motivazioni e storico.
-- Dopo il completamento, abilitare `locales => ['it','en']` in configurazione. `?lang=en` cambia la lingua della sessione; valori non abilitati vengono ignorati. Non c'è ancora un selettore visibile per lingue non pronte.
-- Traduzione mancante: fallback italiano, poi chiave originale. Supporto parametri: `t('Ciao {name}', ['name' => $name])`. Il chiamante deve eseguire escaping HTML con `e()`.
-- Il tag HTML e `Content-Language` rispecchiano la lingua attiva; ordinamento dei testi e formato degli importi la seguono.
+Run `php tests/i18n.php`. No database migration is needed.
 
-Test: `php tests/i18n.php`. Nessuna migrazione database richiesta.
+## Remembered login
 
-## Accesso persistente (90 giorni)
+Apply `bash bin/migrate-login.sh` to an existing database from the repository directory. The script backs up the database before adding `remembered_logins`. In other environments, apply `database/migrations/003-remember-login.sql`. Without this table, ordinary sessions still work.
 
-Applicare sui database esistenti `bash bin/migrate-login.sh` dalla radice del progetto. La migrazione esegue prima un backup e aggiunge `remembered_logins`; per altri ambienti, applicare `database/migrations/003-remember-login.sql`. Senza la tabella continua a funzionare soltanto la sessione ordinaria.
+Login and registration issue a `clubhouse_remember` cookie valid for 90 days, renewed on each valid authenticated request. Existing sessions also receive it after migration. The cookie contains a selector and a random 256-bit secret, not an email address or password. The database stores a SHA-256 hash of the secret. A password fingerprint invalidates tokens after a password change. A valid token can restore a lost PHP session while regenerating the session ID and CSRF token. Logout revokes the device token and clears the cookie. Devices have independent tokens. HTTPS with `secure_cookie=true` is required for internet-facing use; HttpOnly, SameSite=Lax, and path=/ are always set. Local HTTP development needs `secure_cookie=false`.
 
-Il login e la registrazione emettono automaticamente `clubhouse_remember`, valido 90 giorni e rinnovato a ogni richiesta autenticata valida. Anche le sessioni già aperte ricevono il cookie dopo la migrazione. Il cookie contiene un selettore e un segreto casuale da 256 bit, non email/password; nel database il segreto è salvato come SHA-256. Il fingerprint della password invalida i token dopo un cambio password. La perdita della sessione PHP viene recuperata dal token valido, rigenerando ID sessione e CSRF. Il logout revoca il token del dispositivo e cancella i cookie. Ogni dispositivo ha un token indipendente. HTTPS in produzione con `secure_cookie=true`; HttpOnly, SameSite=Lax e path=/ sono sempre applicati. In sviluppo HTTP serve `secure_cookie=false`.
+A token expires after 90 days without site use. Deleting the cookie or logging out requires a new login. Renewal happens during use, not while a device is offline. Expired tokens are removed when new tokens are issued.
 
-Novanta giorni senza usare il sito fanno scadere il token; cancellazione cookie o logout richiedono nuovo accesso. Il rinnovo avviene durante l'utilizzo, non mentre il dispositivo è offline. I token scaduti sono eliminati all'emissione di nuovi token.
+Run `php tests/remember-login.php` for token duration, formatting, hashing, expiry, invalid tokens, and password changes.
 
-Verifiche: `php tests/remember-login.php`; collaudo HTTP su database isolato per cookie e durata, ripristino senza sessione, logout e riutilizzo negato di un token revocato.
+## Nickname login
 
-## Accesso con nickname
+Login and registration require a coach name or nickname and a password; email is no longer required. Existing email addresses remain stored. Apply `bash bin/migrate-nickname.sh` once to an existing database. It makes a backup and requires local sudo access. In other environments, back up the database and apply `database/migrations/004-nickname-login.sql`. Fresh installations already include the change. Registration is blocked until migration is complete.
 
-Login e registrazione richiedono nome allenatore/nickname e password; l’email non è più richiesta. Gli indirizzi esistenti restano conservati. Applicare una sola volta `bash bin/migrate-nickname.sh` dalla radice del progetto (backup automatico e sudo locale); per altri ambienti, applicare `database/migrations/004-nickname-login.sql` dopo il backup. Le nuove installazioni usano già lo schema aggiornato. Fino alla migrazione la registrazione è bloccata con un messaggio esplicito.
+The `users_nickname_unique` constraint protects against simultaneous duplicate registrations. Its generated key trims surrounding whitespace and ignores case. The `utf8mb4_unicode_ci` collation also considers some accented variants equivalent. Login uses the same comparison. If duplicate names already exist, the ALTER fails without renaming or deleting accounts; resolve the duplicates before retrying. Passwords, teams, and remembered-login tokens remain unchanged.
 
-Il vincolo `users_nickname_unique` protegge anche da registrazioni simultanee: la chiave generata normalizza spazi iniziali/finali e maiuscole/minuscole. La collation utf8mb4_unicode_ci considera equivalenti anche varianti accentate. Il login applica lo stesso confronto. Eventuali duplicati preesistenti fanno fallire l’ALTER senza rinominare o eliminare account; risolverli prima di riprovare. Password, squadre e token persistenti restano invariati.
+## License
+
+GNU General Public License v3.0. See `LICENSE`.
