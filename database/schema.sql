@@ -1,0 +1,116 @@
+CREATE TABLE users (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(80) NOT NULL,
+ email VARCHAR(190) NULL UNIQUE,
+ name_key VARCHAR(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci GENERATED ALWAYS AS (LOWER(TRIM(name))) STORED,
+ UNIQUE KEY users_nickname_unique (name_key),
+ password VARCHAR(255) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE teams (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ name VARCHAR(80) NOT NULL,
+ roster VARCHAR(80) NOT NULL,
+ FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE leagues (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ owner_id INT UNSIGNED NOT NULL,
+ name VARCHAR(80) NOT NULL,
+ description TEXT NOT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'open',
+ schedule_format VARCHAR(8) NOT NULL DEFAULT 'single',
+ settlement_mode VARCHAR(12) NOT NULL DEFAULT 'master',
+ is_public TINYINT(1) NOT NULL DEFAULT 1,
+ share_code CHAR(6) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ UNIQUE KEY league_share_code_unique (share_code),
+ FOREIGN KEY (owner_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE entries (
+ league_id INT UNSIGNED NOT NULL,
+ team_id INT UNSIGNED NOT NULL,
+ user_id INT UNSIGNED NOT NULL,
+ PRIMARY KEY (league_id, team_id),
+ UNIQUE KEY one_coach (league_id, user_id),
+ FOREIGN KEY (league_id) REFERENCES leagues(id),
+ FOREIGN KEY (team_id) REFERENCES teams(id),
+ FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE matches (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ league_id INT UNSIGNED NOT NULL,
+ round_no INT NOT NULL,
+ home_id INT UNSIGNED NOT NULL,
+ away_id INT UNSIGNED NOT NULL,
+ home_score INT NULL,
+ away_score INT NULL,
+ updated_at TIMESTAMP NULL,
+ FOREIGN KEY (league_id) REFERENCES leagues(id),
+ FOREIGN KEY (home_id) REFERENCES teams(id),
+ FOREIGN KEY (away_id) REFERENCES teams(id),
+ UNIQUE KEY pairing (league_id, home_id, away_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE result_log (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ match_id INT UNSIGNED NOT NULL,
+ actor_id INT UNSIGNED NOT NULL,
+ old_home INT NULL,
+ old_away INT NULL,
+ new_home INT NOT NULL,
+ new_away INT NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (match_id) REFERENCES matches(id),
+ FOREIGN KEY (actor_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE login_attempts (
+ bucket CHAR(64) PRIMARY KEY,
+ attempts INT NOT NULL DEFAULT 0,
+ expires_at BIGINT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS team_state (
+ team_id INT UNSIGNED PRIMARY KEY,
+ revision INT UNSIGNED NOT NULL DEFAULT 0,
+ state JSON NOT NULL,
+ FOREIGN KEY (team_id) REFERENCES teams(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS team_history (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ team_id INT UNSIGNED NOT NULL,
+ actor_id INT UNSIGNED NOT NULL,
+ action VARCHAR(40) NOT NULL,
+ note VARCHAR(500) NOT NULL,
+ before_state JSON NOT NULL,
+ after_state JSON NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (team_id) REFERENCES teams(id),
+ FOREIGN KEY (actor_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS remembered_logins (
+ selector CHAR(24) PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ token_hash CHAR(64) NOT NULL,
+ password_fingerprint CHAR(64) NOT NULL,
+ expires_at BIGINT NOT NULL,
+ renewed_at BIGINT NOT NULL,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ INDEX remember_expiry (expires_at),
+ INDEX remember_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS match_reports (
+ match_id INT UNSIGNED PRIMARY KEY,
+ phase VARCHAR(12) NOT NULL DEFAULT 'scheduled',
+ revision INT UNSIGNED NOT NULL DEFAULT 0,
+ document JSON NOT NULL,
+ snapshot JSON NOT NULL,
+ outcome JSON NOT NULL,
+ updated_by INT UNSIGNED NOT NULL,
+ home_confirmed_at TIMESTAMP NULL DEFAULT NULL,
+ away_confirmed_at TIMESTAMP NULL DEFAULT NULL,
+ roll_log JSON NULL,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY (match_id) REFERENCES matches(id),
+ FOREIGN KEY (updated_by) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

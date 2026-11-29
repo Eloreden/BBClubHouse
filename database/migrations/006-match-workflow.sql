@@ -1,0 +1,6 @@
+ALTER TABLE leagues
+ ADD COLUMN settlement_mode VARCHAR(12) NOT NULL DEFAULT 'master';
+ALTER TABLE match_reports
+ ADD COLUMN home_confirmed_at TIMESTAMP NULL DEFAULT NULL,
+ ADD COLUMN away_confirmed_at TIMESTAMP NULL DEFAULT NULL,
+ ADD COLUMN roll_log JSON NULL;

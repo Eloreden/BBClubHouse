@@ -1,0 +1,27 @@
+# Private runtime configuration and credentials
+config.php
+.env
+.env.*
+
+# Generated archives, dependencies, and runtime data
+*.zip
+var/
+vendor/
+tests/__pycache__/
+*.pyc
+*.log
+
+# Local agent instructions and configuration
+AGENTS.md
+.agents/
+.codex/
+
+# Local credentials
+/.aws/
+
+# Local-only notes and tools
+DEPLOY-*.md
+bin/build-*.py
+bin/import-*.py
+bin/setup-local.sh
+database/schema-*.sql

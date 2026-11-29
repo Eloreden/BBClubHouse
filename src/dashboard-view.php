@@ -1,0 +1,54 @@
+<?php
+require_once __DIR__.'/team-store.php';
+$dashboardView=in_array($_GET['view']??'home',['home','leagues','teams'],true)?($_GET['view']??'home'):'home';
+$teamCards=[];
+foreach($myTeams as $team){
+    $state=team_storage_ready()?team_state_read((int)$team['id']):new_team_state();
+    $roster=roster_data()[$team['roster']]??null;
+    $values=$roster?team_values($state,$roster):['ctv'=>0];
+    $membership=query('SELECT l.name FROM entries e JOIN leagues l ON l.id=e.league_id WHERE e.team_id=? ORDER BY l.id DESC LIMIT 1',[$team['id']])->fetchColumn();
+    $teamCards[]=['team'=>$team,'state'=>$state,'players'=>count(live_players($state))+team_star_slots($state),'ctv'=>$values['ctv'],'league'=>$membership?:null];
+}
+$leagues=query('SELECT l.*,u.name AS coach,(SELECT COUNT(*) FROM entries e WHERE e.league_id=l.id) AS total FROM leagues l JOIN users u ON u.id=l.owner_id WHERE l.is_public=1 OR l.owner_id=? OR EXISTS (SELECT 1 FROM entries own WHERE own.league_id=l.id AND own.user_id=?) ORDER BY l.id DESC',[$me['id']??0,$me['id']??0])->fetchAll();
+$publicLeagues=array_values(array_filter($leagues,fn($league)=>(int)$league['is_public']===1));
+$ownLeagueTeam=[];
+if($me){
+    foreach(query('SELECT e.league_id,t.name FROM entries e JOIN teams t ON t.id=e.team_id WHERE e.user_id=?',[$me['id']])->fetchAll() as $row)$ownLeagueTeam[(int)$row['league_id']]=$row['name'];
+}
+function dashboard_money(int $value):string {return number_format($value,0,app_locale()==='it'?',':'.',app_locale()==='it'?'.':',').' gp';}
+function dashboard_initials(string $name):string {
+    $words=preg_split('/\s+/u',trim($name));
+    $initials=implode('',array_map(fn($word)=>mb_substr($word,0,1),array_slice($words,0,2)));
+    return mb_strtoupper($initials ?: mb_substr($name,0,2));
+}
+?>
+<div class="dashboard dashboard-<?=$dashboardView?>">
+<?php if($dashboardView==='home'):?>
+<section class="scoreboard-hero" id="home"><span class="ribbon ribbon-red"><?=e(t('STAGIONE IN CORSO'))?></span><h1><?=e(t('LA STAGIONE'))?><br><?=e(t('COMINCIA'))?> <em><?=e(t('QUI.'))?></em></h1><p><?=e(t('Crea la tua squadra, entra in lega e porta i risultati sul tabellone.'))?></p></section>
+<?php if(!$me):?>
+<div class="dashboard-columns" id="accesso">
+<section class="panel accent-panel"><h2><?=e(t('Bentornato, coach'))?></h2><form method="post"><?=token()?><input type="hidden" name="action" value="login"><label><?=e(t('Nome allenatore / nickname'))?><input name="name" autocomplete="username" maxlength="80" required></label><label><?=e(t('Password'))?><input type="password" name="password" autocomplete="current-password" required></label><button><?=e(t('Accedi'))?></button></form></section>
+<section class="panel accent-panel"><h2><?=e(t('Crea il tuo account'))?></h2><form method="post"><?=token()?><input type="hidden" name="action" value="register"><label><?=e(t('Nome allenatore / nickname'))?><input name="name" autocomplete="username" maxlength="80" required></label><small><?=e(t('Nickname univoco, senza distinzione tra maiuscole e minuscole.'))?></small><label><?=e(t('Password · almeno 12 caratteri'))?><input type="password" name="password" autocomplete="new-password" minlength="12" required></label><label><?=e(t('Conferma password'))?><input type="password" name="password_confirmation" autocomplete="new-password" aria-describedby="password-match" required></label><small id="password-match" data-mismatch="<?=e(t('Le password non coincidono.'))?>" aria-live="polite"></small><button><?=e(t('Registrati'))?></button></form></section>
+</div>
+<?php else:?>
+<section class="panel dashboard-team-list" id="squadre"><div class="dashboard-heading"><h2><?=e(t('Le mie squadre'))?></h2><p><?=e(t(count($teamCards)===1?'1 squadra · apri la squadra per gestire roster, staff e ingaggi.':'{count} squadre · apri una squadra per gestire roster, staff e ingaggi.',['count'=>count($teamCards)]))?></p></div>
+<?php if(!$teamCards):?><p class="muted"><?=e(t('Dai un nome alla tua prima squadra.'))?></p><?php endif ?>
+<?php foreach($teamCards as $card):$team=$card['team'];?><div class="dashboard-team-row"><span class="team-monogram"><?=e(dashboard_initials($team['name']))?></span><div class="team-row-info"><strong><?=e($team['name'])?></strong><span><?=e($team['roster'])?> · <?=e(t('Rosa'))?> <?=$card['players']?>/16 · CTV <?=e(dashboard_money($card['ctv']))?></span></div><span class="status-pill <?=$card['state']['phase']==='ready'?'status-ready':'status-draft'?>"><?=e(t($card['state']['phase']==='ready'?'ROSTER CONFERMATO':'IN ALLESTIMENTO'))?></span><a class="text-link" href="team.php?id=<?=(int)$team['id']?>"><?=e(t('Apri →'))?></a></div><?php endforeach ?>
+</section>
+<div class="dashboard-columns">
+<section class="panel accent-panel" id="crea-squadra"><h2><?=e(t('Crea una squadra'))?></h2><p><?=e(t('Dai un nome alla tua nuova squadra.'))?></p><form method="post"><?=token()?><input type="hidden" name="action" value="team"><label><?=e(t('Nome squadra'))?><input name="name" maxlength="80" required placeholder="<?=e(t('Es. Reikland Reavers'))?>"></label><label><?=e(t('Roster'))?><select name="roster" required><?php foreach($rosters as $roster):?><option><?=e($roster)?></option><?php endforeach ?></select></label><button><?=e(t('Crea squadra'))?></button></form></section>
+<section class="panel accent-panel" id="crea-lega"><h2><?=e(t('Organizza una lega'))?></h2><p><?=e(t('Diventi l’organizzatore della lega che crei.'))?></p><form method="post"><?=token()?><input type="hidden" name="action" value="league"><label><?=e(t('Nome della lega'))?><input name="name" maxlength="80" required placeholder="<?=e(t('Es. Coppa del Vecchio Mondo'))?>"></label><label><?=e(t('Descrizione e accordi della lega'))?><textarea name="description" maxlength="5000" rows="3"></textarea></label><label><?=e(t('Formato del campionato'))?><select name="schedule_format"><option value="single"><?=e(t('Sola andata'))?></option><option value="double"><?=e(t('Andata e ritorno'))?></option></select></label><label><?=e(t('Assegnazione a fine partita'))?><select name="settlement_mode"><option value="master"><?=e(t('Convalida del master'))?></option><option value="auto"><?=e(t('Automatica dopo la conferma di entrambi'))?></option></select></label><label><?=e(t('Visibilità'))?><select name="is_public"><option value="1"><?=e(t('Pubblica'))?></option><option value="0"><?=e(t('Privata'))?></option></select></label><button><?=e(t('Crea lega'))?></button></form></section>
+</div>
+<?php endif ?>
+<section class="home-leagues" id="leghe"><div class="dashboard-heading"><h2><?=e(t('Le leghe del club'))?></h2><p><?=e(t('Trova il tuo prossimo campionato'))?></p></div><div class="dashboard-league-grid"><?php if(!$publicLeagues):?><p class="muted"><?=e(t('Crea una lega per iniziare la prima stagione.'))?></p><?php endif ?><?php foreach(array_slice($publicLeagues,0,3) as $league):?><a class="panel league-tile" href="index.php?league=<?=(int)$league['id']?>"><span class="status-pill <?=$league['status']==='open'?'status-draft':'status-ready'?>"><?=e(t($league['status']==='open'?'ISCRIZIONI APERTE':'IN CORSO'))?></span><h3><?=e($league['name'])?></h3><p><?=e($league['coach'])?> · <?=(int)$league['total']?> <?=e(t('squadre'))?></p><span class="text-link"><?=e(t('Apri lega →'))?></span></a><?php endforeach ?></div></section>
+<?php elseif($dashboardView==='leagues'):?>
+<div class="dashboard-page-heading"><div><span class="ribbon ribbon-gold"><?=e(t('LE MIE LEGHE'))?></span><h1><?=e(t('CAMPIONATI'))?></h1></div><?php if($me):?><a class="button" href="index.php#crea-lega"><?=e(t('+ CREA LEGA'))?></a><?php endif ?></div>
+<section class="panel league-search"><h2><?=e(t('Ricerca Lega'))?></h2><p><?=e(t('Inserisci il codice di 6 caratteri ricevuto dall’organizzatore.'))?></p><form method="get" action="index.php"><label><?=e(t('Codice lega'))?><input name="code" minlength="6" maxlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off" required></label><button><?=e(t('Cerca lega'))?></button></form></section>
+<div class="dashboard-league-grid"><?php if(!$leagues):?><section class="panel"><h2><?=e(t('Il tabellone è ancora vuoto'))?></h2><p><?=e(t('Crea una lega per iniziare la prima stagione.'))?></p></section><?php endif ?>
+<?php foreach($leagues as $league):?><a class="panel league-tile league-tile-full" href="index.php?league=<?=(int)$league['id']?>"><div class="tile-top"><span class="status-pill <?=$league['status']==='open'?'status-draft':'status-ready'?>"><?=e(t($league['status']==='open'?'ISCRIZIONI APERTE':'IN CORSO'))?></span><span class="text-link"><?=e(t('Apri lega →'))?></span></div><h2><?=e($league['name'])?></h2><p><?=e(t('Organizzatore'))?> <?=e($league['coach'])?> · <?=(int)$league['total']?> <?=e(t('squadre'))?> · <?=e(t(($league['schedule_format']??'single')==='double'?'Girone di andata e ritorno':'Girone di sola andata'))?></p><div class="tile-stats"><div><small><?=e(t('LA TUA SQUADRA'))?></small><strong><?=e($ownLeagueTeam[(int)$league['id']]??'—')?></strong></div><div><small><?=e(t('SQUADRE'))?></small><strong><?=(int)$league['total']?></strong></div><div><small><?=e(t('STATO'))?></small><strong><?=e(t($league['status']==='open'?'Iscrizioni aperte':'In corso'))?></strong></div></div></a><?php endforeach ?></div>
+<?php else:?>
+<div class="dashboard-page-heading"><div><span class="ribbon ribbon-gold"><?=e(t('LE MIE SQUADRE'))?></span><h1><?=e(t('ROSTER'))?></h1></div><?php if($me):?><a class="button" href="index.php#crea-squadra"><?=e(t('+ CREA SQUADRA'))?></a><?php endif ?></div>
+<?php if(!$me):?><p class="notice"><?=e(t('Accedi per vedere le tue squadre.'))?> <a href="index.php#accesso"><?=e(t('Accedi'))?></a></p><?php elseif(!$teamCards):?><p class="notice"><?=e(t('Dai un nome alla tua prima squadra.'))?> <a href="index.php#crea-squadra"><?=e(t('Crea squadra'))?></a></p><?php else:?>
+<div class="dashboard-team-grid"><?php foreach($teamCards as $card):$team=$card['team'];?><a class="panel team-tile" href="team.php?id=<?=(int)$team['id']?>"><div class="tile-top"><span class="team-monogram"><?=e(dashboard_initials($team['name']))?></span><span class="text-link"><?=e(t('Apri →'))?></span></div><h2><?=e($team['name'])?></h2><p><?=e($team['roster'])?> · <?=e(t('Coach'))?> <?=e($me['name'])?> · <span class="status-pill <?=$card['state']['phase']==='ready'?'status-ready':'status-draft'?>"><?=e(t($card['state']['phase']==='ready'?'ROSTER CONFERMATO':'IN ALLESTIMENTO'))?></span></p><div class="tile-stats"><div><small><?=e(t('ROSA'))?></small><strong><?=$card['players']?> / 16</strong></div><div><small>CTV</small><strong><?=e(dashboard_money($card['ctv']))?></strong></div><div><small><?=e(t('TESORERIA'))?></small><strong><?=e(dashboard_money((int)$card['state']['treasury']))?></strong></div><div><small><?=e(t('LEGA'))?></small><strong><?=e($card['league']??'—')?></strong></div></div></a><?php endforeach ?></div><?php endif ?>
+<?php endif ?>
+</div>

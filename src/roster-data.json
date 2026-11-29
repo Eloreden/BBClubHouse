@@ -1,0 +1,3965 @@
+{
+  "Amazon": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Eagle Warrior",
+        "keywords": "Eagle Warrior (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge"
+        ],
+        "primary": "G",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Python Warrior",
+        "keywords": "Python Warrior (Human, Thrower)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "On the Ball",
+          "Pass",
+          "Safe Pass"
+        ],
+        "primary": "GP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Piranha Warrior",
+        "keywords": "Piranha Warrior (Human, Blitzer)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Hit and Run",
+          "Jump Up"
+        ],
+        "primary": "AG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Jaguar Warrior",
+        "keywords": "Jaguar Warrior (Human, Blocker)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 6,
+          "st": 4,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Defensive",
+          "Dodge"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-2",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Black Orc": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Goblin Bruiser",
+        "keywords": "Goblin Bruiser (Goblin, Lineman)",
+        "limit": 16,
+        "cost": 45000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty",
+          "Thick Skull"
+        ],
+        "primary": "AD",
+        "secondary": "GPS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Black Orc",
+        "keywords": "Black Orc (Orc, Blocker)",
+        "limit": 6,
+        "cost": 90000,
+        "stats": {
+          "ma": 4,
+          "st": 4,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Brawler",
+          "Grab"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Trained Troll",
+        "keywords": "Trained Troll (Troll, Big Guy)",
+        "limit": 1,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Brawlin' Brutes, Bribery and Corruption",
+    "groups": {},
+    "source": "Pagina B-2",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Bretonnian": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Bretonnian Squire",
+        "keywords": "Bretonnian Squire (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Wrestle"
+        ],
+        "primary": "G",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Bretonnian Knight Catcher",
+        "keywords": "Bretonnian Knight Catcher (Human, Catcher)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Catch",
+          "Dauntless",
+          "Nerves of Steel"
+        ],
+        "primary": "AG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Bretonnian Knight Thrower",
+        "keywords": "Bretonnian Knight Thrower (Human, Thrower)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Dauntless",
+          "Nerves of Steel",
+          "Pass"
+        ],
+        "primary": "GP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Grail Knight",
+        "keywords": "Grail Knight (Human, Blitzer)",
+        "limit": 2,
+        "cost": 95000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Dauntless",
+          "Steady Footing"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-2",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Chaos Chosen": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Beastman Lineman",
+        "keywords": "Beastman Lineman (Beastman, Lineman)",
+        "limit": 16,
+        "cost": 55000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Horns",
+          "Thick Skull"
+        ],
+        "primary": "GM",
+        "secondary": "ADPS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Chaos Chosen",
+        "keywords": "Chaos Chosen (Human, Blocker)",
+        "limit": 4,
+        "cost": 100000,
+        "stats": {
+          "ma": 5,
+          "st": 4,
+          "ag": 3,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Arm Bar"
+        ],
+        "primary": "GMS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Troll",
+        "keywords": "Troll (Troll, Big Guy)",
+        "limit": 1,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "MS",
+        "secondary": "AGP",
+        "group": "big_guys"
+      },
+      {
+        "id": "3",
+        "name": "Ogre",
+        "keywords": "Ogre (Ogre, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "MS",
+        "secondary": "AG",
+        "group": "big_guys"
+      },
+      {
+        "id": "4",
+        "name": "Minotaur",
+        "keywords": "Minotaur (Minotaur, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Frenzy",
+          "Horns",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Unchannelled Fury"
+        ],
+        "primary": "MS",
+        "secondary": "AG",
+        "group": "big_guys"
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Favoured of (scegliere qualsiasi)",
+    "groups": {
+      "big_guys": 1
+    },
+    "source": "Pagina B-2",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Chaos Dwarf": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Hobgoblin Lineman",
+        "keywords": "Hobgoblin Lineman (Goblin, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [],
+        "primary": "D",
+        "secondary": "AGS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Sneaky Stabba",
+        "keywords": "Sneaky Stabba (Goblin, Special)",
+        "limit": 2,
+        "cost": 60000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 5,
+          "av": 8
+        },
+        "skills": [
+          "Shadowing",
+          "Stab"
+        ],
+        "primary": "DG",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Chaos Dwarf Blocker",
+        "keywords": "Chaos Dwarf Blocker (Dwarf, Blocker)",
+        "limit": 4,
+        "cost": 70000,
+        "stats": {
+          "ma": 4,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Iron Hard Skin",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "ADM",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Flamesmith",
+        "keywords": "Flamesmith (Dwarf, Special)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Brawler",
+          "Breathe Fire",
+          "Disturbing Presence",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "ADM",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Bull Centaur",
+        "keywords": "Bull Centaur (Dwarf, Blitzer)",
+        "limit": 2,
+        "cost": 130000,
+        "stats": {
+          "ma": 6,
+          "st": 4,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Sprint",
+          "Sure Feet",
+          "Thick Skull",
+          "Unsteady"
+        ],
+        "primary": "GS",
+        "secondary": "ADM",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Minotaur",
+        "keywords": "Minotaur (Minotaur, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Frenzy",
+          "Horns",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Unchannelled Fury"
+        ],
+        "primary": "MS",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Favoured of Hashut",
+    "groups": {},
+    "source": "Pagina B-3",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Chaos Renegade": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Renegade Human",
+        "keywords": "Renegade Human (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Animosity (all)"
+        ],
+        "primary": "DGM",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Renegade Goblin",
+        "keywords": "Renegade Goblin (Goblin, Lineman)",
+        "limit": 1,
+        "cost": 40000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Animosity (all)",
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "ADM",
+        "secondary": "GP",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Renegade Orc",
+        "keywords": "Renegade Orc (Orc, Lineman)",
+        "limit": 1,
+        "cost": 50000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [
+          "Animosity (all)"
+        ],
+        "primary": "DGM",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Renegade Skaven",
+        "keywords": "Renegade Skaven (Skaven, Lineman)",
+        "limit": 1,
+        "cost": 50000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Animosity (all)"
+        ],
+        "primary": "DGM",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Renegade Dark Elf",
+        "keywords": "Renegade Dark Elf (Elf, Lineman)",
+        "limit": 1,
+        "cost": 65000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Animosity (all)"
+        ],
+        "primary": "ADGM",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Renegade Human Thrower",
+        "keywords": "Renegade Human Thrower (Human, Thrower)",
+        "limit": 1,
+        "cost": 75000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Animosity (all)",
+          "Pass",
+          "Sure Hands"
+        ],
+        "primary": "DGMP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "6",
+        "name": "Troll",
+        "keywords": "Troll (Troll, Big Guy)",
+        "limit": 1,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGMP",
+        "group": "big_guys"
+      },
+      {
+        "id": "7",
+        "name": "Ogre",
+        "keywords": "Ogre (Ogre, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Loner (3+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGM",
+        "group": "big_guys"
+      },
+      {
+        "id": "8",
+        "name": "Minotaur",
+        "keywords": "Minotaur (Minotaur, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Frenzy",
+          "Horns",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Unchannelled Fury"
+        ],
+        "primary": "S",
+        "secondary": "AGM",
+        "group": "big_guys"
+      },
+      {
+        "id": "9",
+        "name": "Rat Ogre",
+        "keywords": "Rat Ogre (Skaven, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 6,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Animal Savagery",
+          "Frenzy",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Prehensile Tail"
+        ],
+        "primary": "S",
+        "secondary": "AGM",
+        "group": "big_guys"
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Favoured of (scegliere tra: Khorne, Nurgle, Slaanesh, Tzeentch o Undivided)",
+    "groups": {
+      "big_guys": 3
+    },
+    "source": "Pagina B-3",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Dark Elf": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Dark Elf Lineman",
+        "keywords": "Dark Elf Lineman (Elf, Lineman)",
+        "limit": 16,
+        "cost": 65000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [],
+        "primary": "AG",
+        "secondary": "DS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Dark Elf Runner",
+        "keywords": "Dark Elf Runner (Elf, Runner)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Dump-off",
+          "Punt"
+        ],
+        "primary": "AGP",
+        "secondary": "DS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Dark Elf Assassin",
+        "keywords": "Dark Elf Assassin (Elf, Special)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Hit and Run",
+          "Shadowing",
+          "Stab"
+        ],
+        "primary": "AD",
+        "secondary": "GS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Dark Elf Blitzer",
+        "keywords": "Dark Elf Blitzer (Elf, Blitzer)",
+        "limit": 2,
+        "cost": 105000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Block"
+        ],
+        "primary": "AG",
+        "secondary": "DPS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Witch Elf",
+        "keywords": "Witch Elf (Elf, Special)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Frenzy",
+          "Jump Up"
+        ],
+        "primary": "AG",
+        "secondary": "DS",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-4",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Dwarf": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Dwarf Lineman",
+        "keywords": "Dwarf Lineman (Dwarf, Lineman)",
+        "limit": 16,
+        "cost": 70000,
+        "stats": {
+          "ma": 4,
+          "st": 3,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Defensive",
+          "Thick Skull"
+        ],
+        "primary": "DG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Dwarf Runner",
+        "keywords": "Dwarf Runner (Dwarf, Runner)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Sprint",
+          "Sure Hands",
+          "Thick Skull"
+        ],
+        "primary": "GP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Dwarf Blitzer",
+        "keywords": "Dwarf Blitzer (Dwarf, Blitzer)",
+        "limit": 2,
+        "cost": 100000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Diving Tackle",
+          "Tackle",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "P",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Troll Slayer",
+        "keywords": "Troll Slayer (Dwarf, Special)",
+        "limit": 2,
+        "cost": 95000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 5,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Dauntless",
+          "Frenzy",
+          "Hatred (Troll)",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "D",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Deathroller",
+        "keywords": "Deathroller (Dwarf, Big Guy, Special)",
+        "limit": 1,
+        "cost": 170000,
+        "stats": {
+          "ma": 5,
+          "st": 7,
+          "ag": 5,
+          "pa": null,
+          "av": 11
+        },
+        "skills": [
+          "Break Tackle",
+          "Dirty Player",
+          "Juggernaut",
+          "Loner (4+)",
+          "Mighty Blow",
+          "No Ball",
+          "Secret Weapon",
+          "Stand Firm"
+        ],
+        "primary": "DS",
+        "secondary": "G",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Brawlin' Brutes, Bribery and Corruption",
+    "groups": {},
+    "source": "Pagina B-4",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Elven Union": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Elf Lineman",
+        "keywords": "Elf Lineman (Elf, Lineman)",
+        "limit": 16,
+        "cost": 65000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Fumblerooski"
+        ],
+        "primary": "AG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Elf Thrower",
+        "keywords": "Elf Thrower (Elf, Thrower)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 2,
+          "pa": 2,
+          "av": 8
+        },
+        "skills": [
+          "Hail Mary Pass",
+          "Pass"
+        ],
+        "primary": "AGP",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Elf Catcher",
+        "keywords": "Elf Catcher (Elf, Catcher)",
+        "limit": 2,
+        "cost": 100000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 2,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Catch",
+          "Diving Catch",
+          "Nerves of Steel"
+        ],
+        "primary": "AG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Elf Blitzer",
+        "keywords": "Elf Blitzer (Elf, Blitzer)",
+        "limit": 2,
+        "cost": 115000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Sidestep"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-4",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Gnome": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Gnome Lineman",
+        "keywords": "Gnome Lineman (Gnome, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 7
+        },
+        "skills": [
+          "Jump Up",
+          "Right Stuff",
+          "Stunty",
+          "Wrestle"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Woodland Fox",
+        "keywords": "Woodland Fox (Animal, Runner)",
+        "limit": 2,
+        "cost": 50000,
+        "stats": {
+          "ma": 7,
+          "st": 2,
+          "ag": 2,
+          "pa": null,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "My Ball",
+          "Sidestep",
+          "Stunty"
+        ],
+        "primary": "-",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Gnome Illusionist",
+        "keywords": "Gnome Illusionist (Gnome, Special)",
+        "limit": 2,
+        "cost": 50000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 3,
+          "av": 7
+        },
+        "skills": [
+          "Jump Up",
+          "Stunty",
+          "Trickster",
+          "Wrestle"
+        ],
+        "primary": "AP",
+        "secondary": "DG",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Gnome Beastmaster",
+        "keywords": "Gnome Beastmaster (Gnome, Blocker)",
+        "limit": 2,
+        "cost": 55000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Guard",
+          "Jump Up",
+          "Stunty",
+          "Wrestle"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Altern Forest Treeman",
+        "keywords": "Altern Forest Treeman (Treeman, Big Guy)",
+        "limit": 2,
+        "cost": 120000,
+        "stats": {
+          "ma": 2,
+          "st": 6,
+          "ag": 5,
+          "pa": 5,
+          "av": 11
+        },
+        "skills": [
+          "Mighty Blow",
+          "Stand Firm",
+          "Strong Arm",
+          "Take Root",
+          "Thick Skull",
+          "Throw Team-mate",
+          "Timmm-ber!"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-5",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Goblin": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Goblin Lineman",
+        "keywords": "Goblin Lineman (Goblin, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "AD",
+        "secondary": "GPS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Loony",
+        "keywords": "Loony (Goblin, Special)",
+        "limit": 1,
+        "cost": 40000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": null,
+          "av": 8
+        },
+        "skills": [
+          "Chainsaw",
+          "No Ball",
+          "Secret Weapon",
+          "Stunty"
+        ],
+        "primary": "D",
+        "secondary": "AGS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Booma",
+        "keywords": "Booma (Goblin, Special)",
+        "limit": 1,
+        "cost": 45000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Bombardier",
+          "Dodge",
+          "Secret Weapon",
+          "Stunty"
+        ],
+        "primary": "DP",
+        "secondary": "AGS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Ooligan",
+        "keywords": "Ooligan (Goblin, Special)",
+        "limit": 1,
+        "cost": 60000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 5,
+          "av": 8
+        },
+        "skills": [
+          "Dirty Player",
+          "Disturbing Presence",
+          "Dodge",
+          "Right Stuff",
+          "Stunty",
+          "Taunt"
+        ],
+        "primary": "AD",
+        "secondary": "GS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Doom Diver",
+        "keywords": "Doom Diver (Goblin, Special)",
+        "limit": 1,
+        "cost": 65000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 6,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty",
+          "Swoop"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Fanatic",
+        "keywords": "Fanatic (Goblin, Special)",
+        "limit": 1,
+        "cost": 70000,
+        "stats": {
+          "ma": 3,
+          "st": 7,
+          "ag": 3,
+          "pa": null,
+          "av": 8
+        },
+        "skills": [
+          "Ball & Chain",
+          "No Ball",
+          "Secret Weapon",
+          "Stunty"
+        ],
+        "primary": "DS",
+        "secondary": "AG",
+        "group": null
+      },
+      {
+        "id": "6",
+        "name": "Pogoer",
+        "keywords": "Pogoer (Goblin, Special)",
+        "limit": 1,
+        "cost": 75000,
+        "stats": {
+          "ma": 7,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Pogo",
+          "Stunty"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "7",
+        "name": "Trained Troll",
+        "keywords": "Trained Troll (Troll, Big Guy)",
+        "limit": 2,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Bribery and Corruption",
+    "groups": {},
+    "source": "Pagina B-5",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Halfling": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Halfling Hopeful",
+        "keywords": "Halfling Hopeful (Halfling, Lineman)",
+        "limit": 16,
+        "cost": 30000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 7
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Halfling Hefty",
+        "keywords": "Halfling Hefty (Halfling, Blocker)",
+        "limit": 2,
+        "cost": 50000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Fend",
+          "Stunty"
+        ],
+        "primary": "AP",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Halfling Catcher",
+        "keywords": "Halfling Catcher (Halfling, Catcher)",
+        "limit": 2,
+        "cost": 55000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 7
+        },
+        "skills": [
+          "Catch",
+          "Dodge",
+          "Right Stuff",
+          "Sprint",
+          "Stunty"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Altern Forest Treeman",
+        "keywords": "Altern Forest Treeman (Treeman, Big Guy)",
+        "limit": 2,
+        "cost": 120000,
+        "stats": {
+          "ma": 2,
+          "st": 6,
+          "ag": 5,
+          "pa": 5,
+          "av": 11
+        },
+        "skills": [
+          "Mighty Blow",
+          "Stand Firm",
+          "Strong Arm",
+          "Take Root",
+          "Thick Skull",
+          "Throw Team-mate",
+          "Timmm-ber!"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-5",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "High Elf": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "High Elf Lineman",
+        "keywords": "High Elf Lineman (Elf, Lineman)",
+        "limit": 16,
+        "cost": 65000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [],
+        "primary": "GA",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Phoenix Warrior",
+        "keywords": "Phoenix Warrior (Elf, Thrower)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 2,
+          "pa": 2,
+          "av": 9
+        },
+        "skills": [
+          "Cloud Burster",
+          "Pass",
+          "Safe Pass"
+        ],
+        "primary": "GAP",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "White Lion",
+        "keywords": "White Lion (Blitzer, Elf)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Claws",
+          "Wrestle"
+        ],
+        "primary": "GA",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Dragon Prince",
+        "keywords": "Dragon Prince (Blitzer, Elf, Runner)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 2,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "My Ball",
+          "Steady Footing"
+        ],
+        "primary": "GA",
+        "secondary": "S",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-6",
+    "version": "High Elf 2026 — aggiornamento editoriale V1.2"
+  },
+  "Human": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Human Lineman",
+        "keywords": "Human Lineman (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [],
+        "primary": "G",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Halfling Hopeful",
+        "keywords": "Halfling Hopeful (Halfling, Lineman)",
+        "limit": 3,
+        "cost": 30000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 7
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "A",
+        "secondary": "DGS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Human Catcher",
+        "keywords": "Human Catcher (Human, Catcher)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Catch",
+          "Dodge"
+        ],
+        "primary": "AG",
+        "secondary": "DPS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Human Thrower",
+        "keywords": "Human Thrower (Human, Thrower)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Pass",
+          "Sure Hands"
+        ],
+        "primary": "GP",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Human Blitzer",
+        "keywords": "Human Blitzer (Human, Blitzer)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Tackle"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Ogre",
+        "keywords": "Ogre (Ogre, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Loner (3+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Team Captain",
+    "groups": {},
+    "source": "Pagina B-6",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Imperial Nobility": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Imperial Retainer",
+        "keywords": "Imperial Retainer (Human, Lineman)",
+        "limit": 16,
+        "cost": 45000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Fend"
+        ],
+        "primary": "G",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Imperial Thrower",
+        "keywords": "Imperial Thrower (Human, Thrower)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 2,
+          "av": 9
+        },
+        "skills": [
+          "Give and Go",
+          "Pass",
+          "Pro"
+        ],
+        "primary": "GP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Bodyguard",
+        "keywords": "Bodyguard (Human, Blocker)",
+        "limit": 4,
+        "cost": 85000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Stand Firm",
+          "Wrestle"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Noble Blitzer",
+        "keywords": "Noble Blitzer (Human, Blitzer)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Catch",
+          "Pro"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Ogre",
+        "keywords": "Ogre (Ogre, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Loner (3+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-6",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Khorne": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Bloodborn Marauder",
+        "keywords": "Bloodborn Marauder (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Frenzy"
+        ],
+        "primary": "GM",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Khorngor",
+        "keywords": "Khorngor (Beastman, Runner)",
+        "limit": 2,
+        "cost": 70000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Horns",
+          "Juggernaut",
+          "Jump Up",
+          "Thick Skull"
+        ],
+        "primary": "GMS",
+        "secondary": "ADP",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Bloodseeker",
+        "keywords": "Bloodseeker (Human, Blocker)",
+        "limit": 4,
+        "cost": 105000,
+        "stats": {
+          "ma": 5,
+          "st": 4,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Frenzy"
+        ],
+        "primary": "GMS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Bloodspawn",
+        "keywords": "Bloodspawn (Spawn, Big Guy)",
+        "limit": 1,
+        "cost": 160000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Claws",
+          "Frenzy",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Unchannelled Fury"
+        ],
+        "primary": "MS",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Brawlin' Brutes, Favoured of Khorne",
+    "groups": {},
+    "source": "Pagina B-7",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Lizardmen": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Skink Lineman",
+        "keywords": "Skink Lineman (Lizardman, Lineman)",
+        "limit": 16,
+        "cost": 60000,
+        "stats": {
+          "ma": 8,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Stunty"
+        ],
+        "primary": "A",
+        "secondary": "GDPS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Chameleon Skink",
+        "keywords": "Chameleon Skink (Lizardman, Thrower)",
+        "limit": 2,
+        "cost": 70000,
+        "stats": {
+          "ma": 7,
+          "st": 2,
+          "ag": 3,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "On the Ball",
+          "Shadowing",
+          "Stunty"
+        ],
+        "primary": "AP",
+        "secondary": "GDS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Saurus Blocker",
+        "keywords": "Saurus Blocker (Lizardman, Blocker)",
+        "limit": 6,
+        "cost": 90000,
+        "stats": {
+          "ma": 6,
+          "st": 4,
+          "ag": 5,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Juggernaut",
+          "Unsteady"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Kroxigor",
+        "keywords": "Kroxigor (Lizardman, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 6,
+          "st": 5,
+          "ag": 5,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Prehensile Tail",
+          "Thick Skull"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-7",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Necromantic Horror": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Zombie Lineman",
+        "keywords": "Zombie Lineman (Undead, Human, Zombie, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 4,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Eye Gouge",
+          "Regeneration",
+          "Unsteady"
+        ],
+        "primary": "DG",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Ghoul Runner",
+        "keywords": "Ghoul Runner (Undead, Ghoul, Runner)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Regeneration"
+        ],
+        "primary": "AG",
+        "secondary": "DPS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Wraith",
+        "keywords": "Wraith (Undead, Wraith, Blocker)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": null,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Foul Appearance",
+          "No Ball",
+          "Regeneration",
+          "Sidestep"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Flesh Golem",
+        "keywords": "Flesh Golem (Undead, Construct, Blocker)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 4,
+          "st": 4,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Regeneration",
+          "Stand Firm",
+          "Thick Skull",
+          "Unsteady"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Werewolf",
+        "keywords": "Werewolf (Undead, Werewolf, Blitzer)",
+        "limit": 2,
+        "cost": 120000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Claws",
+          "Frenzy",
+          "Regeneration"
+        ],
+        "primary": "AG",
+        "secondary": "DPS",
+        "group": null
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": false,
+    "special": "Masters of Undeath",
+    "groups": {},
+    "source": "Pagina B-7",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Norse": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Norse Raider",
+        "keywords": "Norse Raider (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Block",
+          "Drunkard",
+          "Thick Skull",
+          "Unsteady"
+        ],
+        "primary": "G",
+        "secondary": "APS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Beer Boar",
+        "keywords": "Beer Boar (Animal, Special)",
+        "limit": 2,
+        "cost": 20000,
+        "stats": {
+          "ma": 5,
+          "st": 1,
+          "ag": 3,
+          "pa": null,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "No Ball",
+          "Pick-me-up",
+          "Stunty",
+          "Titchy"
+        ],
+        "primary": "-",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Norse Berserker",
+        "keywords": "Norse Berserker (Human, Blitzer)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 5,
+          "av": 8
+        },
+        "skills": [
+          "Block",
+          "Frenzy",
+          "Jump up"
+        ],
+        "primary": "GS",
+        "secondary": "AP",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Valkyrie",
+        "keywords": "Valkyrie (Human, Catcher, Thrower)",
+        "limit": 2,
+        "cost": 95000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Catch",
+          "Dauntless",
+          "Pass",
+          "Strip Ball"
+        ],
+        "primary": "AGP",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Ulfwerener",
+        "keywords": "Ulfwerener (Human, Blocker)",
+        "limit": 2,
+        "cost": 105000,
+        "stats": {
+          "ma": 6,
+          "st": 4,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Frenzy",
+          "Unsteady"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Yethee",
+        "keywords": "Yethee (Yethee, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Claws",
+          "Disturbing Presence",
+          "Frenzy",
+          "Loner (4+)",
+          "Unchannelled Fury"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Se viene scelto Chaos Clash, questa squadra ottiene Favoured of Khorne",
+    "groups": {},
+    "source": "Pagina B-8",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Nurgle": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Rotter Lineman",
+        "keywords": "Rotter Lineman (Human, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Decay",
+          "Plague Ridden"
+        ],
+        "primary": "DGM",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Pestigor",
+        "keywords": "Pestigor (Beastman, Runner)",
+        "limit": 2,
+        "cost": 70000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Horns",
+          "Plague Ridden",
+          "Regeneration",
+          "Steady Footing",
+          "Thick Skull"
+        ],
+        "primary": "GMS",
+        "secondary": "ADP",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Bloater",
+        "keywords": "Bloater (Human, Blocker)",
+        "limit": 4,
+        "cost": 110000,
+        "stats": {
+          "ma": 4,
+          "st": 4,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Disturbing Presence",
+          "Foul Appearance",
+          "Plague Ridden",
+          "Regeneration",
+          "Stand Firm",
+          "Unsteady"
+        ],
+        "primary": "GMS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Rotspawn",
+        "keywords": "Rotspawn (Spawn, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Disturbing Presence",
+          "Foul Appearance",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Pick-me-up",
+          "Plague Ridden",
+          "Really Stupid",
+          "Regeneration",
+          "Tentacles"
+        ],
+        "primary": "S",
+        "secondary": "DGM",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": false,
+    "special": "Brawlin' Brutes, Favoured of Nurgle",
+    "groups": {},
+    "source": "Pagina B-8",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Ogre": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Gnoblar Lineman",
+        "keywords": "Gnoblar Lineman (Gnoblar, Lineman)",
+        "limit": 16,
+        "cost": 15000,
+        "stats": {
+          "ma": 5,
+          "st": 1,
+          "ag": 3,
+          "pa": 4,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Sidestep",
+          "Stunty",
+          "Titchy"
+        ],
+        "primary": "AD",
+        "secondary": "G",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Ogre Blocker",
+        "keywords": "Ogre Blocker (Ogre, Big Guy, Blocker)",
+        "limit": 5,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Mighty Blow",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "ADGP",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Ogre Runt Punter",
+        "keywords": "Ogre Runt Punter (Ogre, Big Guy, Thrower)",
+        "limit": 1,
+        "cost": 145000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Kick Team-mate",
+          "Mighty Blow",
+          "Thick Skull"
+        ],
+        "primary": "PS",
+        "secondary": "ADG",
+        "group": null
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Brawlin' Brutes, Low Cost Linemen",
+    "groups": {},
+    "source": "Pagina B-8",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Old World Alliance": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Human Lineman",
+        "keywords": "Human Lineman (Human, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [],
+        "primary": "G",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Halfling Hopeful",
+        "keywords": "Halfling Hopeful (Halfling, Lineman)",
+        "limit": 3,
+        "cost": 30000,
+        "stats": {
+          "ma": 5,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 7
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "A",
+        "secondary": "GS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Human Catcher",
+        "keywords": "Human Catcher (Human, Catcher)",
+        "limit": 1,
+        "cost": 75000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Catch",
+          "Dodge"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Dwarf Lineman",
+        "keywords": "Dwarf Lineman (Dwarf, Lineman)",
+        "limit": 3,
+        "cost": 70000,
+        "stats": {
+          "ma": 4,
+          "st": 3,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Defensive",
+          "Thick Skull"
+        ],
+        "primary": "DG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Human Thrower",
+        "keywords": "Human Thrower (Human, Thrower)",
+        "limit": 1,
+        "cost": 75000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Pass",
+          "Sure Hands"
+        ],
+        "primary": "GP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Dwarf Runner",
+        "keywords": "Dwarf Runner (Dwarf, Runner)",
+        "limit": 1,
+        "cost": 80000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Sprint",
+          "Sure Hands",
+          "Thick Skull"
+        ],
+        "primary": "GP",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "6",
+        "name": "Human Blitzer",
+        "keywords": "Human Blitzer (Human, Blitzer)",
+        "limit": 1,
+        "cost": 85000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Tackle"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "7",
+        "name": "Dwarf Blitzer",
+        "keywords": "Dwarf Blitzer (Dwarf, Blitzer)",
+        "limit": 1,
+        "cost": 100000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Diving Tackle",
+          "Tackle",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "P",
+        "group": null
+      },
+      {
+        "id": "8",
+        "name": "Troll Slayer",
+        "keywords": "Troll Slayer (Dwarf, Special)",
+        "limit": 1,
+        "cost": 95000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 5,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Dauntless",
+          "Frenzy",
+          "Hatred (Troll)",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "A",
+        "group": null
+      },
+      {
+        "id": "9",
+        "name": "Ogre",
+        "keywords": "Ogre (Ogre, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Bone Head",
+          "Loner (3+)",
+          "Mighty Blow",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": "big_guys"
+      },
+      {
+        "id": "10",
+        "name": "Altern Forest Treeman",
+        "keywords": "Altern Forest Treeman (Treeman, Big Guy)",
+        "limit": 1,
+        "cost": 120000,
+        "stats": {
+          "ma": 2,
+          "st": 6,
+          "ag": 5,
+          "pa": 5,
+          "av": 11
+        },
+        "skills": [
+          "Loner (4+)",
+          "Mighty Blow",
+          "Stand Firm",
+          "Strong Arm",
+          "Take Root",
+          "Thick Skull",
+          "Throw Team-mate",
+          "Timmm-ber!"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": "big_guys"
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {
+      "big_guys": 1
+    },
+    "source": "Pagina B-9",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Orc": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Orc Lineman",
+        "keywords": "Orc Lineman (Orc, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Goblin Lineman",
+        "keywords": "Goblin Lineman (Goblin, Lineman)",
+        "limit": 4,
+        "cost": 40000,
+        "stats": {
+          "ma": 6,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "AD",
+        "secondary": "GPS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Orc Thrower",
+        "keywords": "Orc Thrower (Orc, Thrower)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Pass",
+          "Sure Hands"
+        ],
+        "primary": "GP",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Orc Blitzer",
+        "keywords": "Orc Blitzer (Orc, Blitzer)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 10
+        },
+        "skills": [
+          "Block",
+          "Break Tackle"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Big Un Blocker",
+        "keywords": "Big Un Blocker (Orc, Blocker)",
+        "limit": 2,
+        "cost": 95000,
+        "stats": {
+          "ma": 5,
+          "st": 4,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Mighty Blow",
+          "Taunt",
+          "Thick Skull",
+          "Unsteady"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Troll",
+        "keywords": "Troll (Troll, Big Guy)",
+        "limit": 1,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Brawlin' Brutes, Team Captain",
+    "groups": {},
+    "source": "Pagina B-9",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Shambling Undead": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Skeleton Lineman",
+        "keywords": "Skeleton Lineman (Undead, Human, Skeleton, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 8
+        },
+        "skills": [
+          "Regeneration",
+          "Thick Skull"
+        ],
+        "primary": "G",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Zombie Lineman",
+        "keywords": "Zombie Lineman (Undead, Human, Zombie, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 4,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Eye Gouge",
+          "Regeneration",
+          "Unsteady"
+        ],
+        "primary": "DG",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Ghoul Runner",
+        "keywords": "Ghoul Runner (Undead, Ghoul, Runner)",
+        "limit": 2,
+        "cost": 75000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Regeneration"
+        ],
+        "primary": "AG",
+        "secondary": "DPS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Wight Blitzer",
+        "keywords": "Wight Blitzer (Undead, Human, Skeleton, Blitzer)",
+        "limit": 2,
+        "cost": 95000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 5,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Regeneration",
+          "Tackle",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Mummy",
+        "keywords": "Mummy (Undead, Human, Big Guy, Blocker)",
+        "limit": 2,
+        "cost": 125000,
+        "stats": {
+          "ma": 3,
+          "st": 5,
+          "ag": 5,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Mighty Blow",
+          "Regeneration"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": false,
+    "special": "Masters of Undeath",
+    "groups": {},
+    "source": "Pagina B-10",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Skaven": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Skaven Clanrat",
+        "keywords": "Skaven Clanrat (Skaven, Lineman)",
+        "limit": 16,
+        "cost": 50000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [],
+        "primary": "DG",
+        "secondary": "AMS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Skaven Thrower",
+        "keywords": "Skaven Thrower (Skaven, Thrower)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 2,
+          "av": 8
+        },
+        "skills": [
+          "Pass",
+          "Sure Hands"
+        ],
+        "primary": "GP",
+        "secondary": "ADMS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Gutter Runner",
+        "keywords": "Gutter Runner (Skaven, Runner)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 9,
+          "st": 2,
+          "ag": 2,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Stab"
+        ],
+        "primary": "ADG",
+        "secondary": "MS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Skaven Blitzer",
+        "keywords": "Skaven Blitzer (Skaven, Blitzer)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Strip Ball"
+        ],
+        "primary": "GS",
+        "secondary": "ADM",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Rat Ogre",
+        "keywords": "Rat Ogre (Skaven, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 6,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Animal Savagery",
+          "Frenzy",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Prehensile Tail"
+        ],
+        "primary": "S",
+        "secondary": "AGM",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-10",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Slann": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Slann Lineman",
+        "keywords": "Slann Lineman (Lizardman, Lineman)",
+        "limit": 16,
+        "cost": 60000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Pogo"
+        ],
+        "primary": "G",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Slann Catcher",
+        "keywords": "Slann Catcher (Lizardman, Catcher)",
+        "limit": 2,
+        "cost": 80000,
+        "stats": {
+          "ma": 7,
+          "st": 2,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Diving Catch",
+          "On the Ball",
+          "Pogo",
+          "Very Long Legs"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Slann Blitzer",
+        "keywords": "Slann Blitzer (Lizardman, Blitzer)",
+        "limit": 2,
+        "cost": 100000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Diving Tackle",
+          "Hit and Run",
+          "Jump Up",
+          "Pogo"
+        ],
+        "primary": "AGS",
+        "secondary": "P",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Kroxigor",
+        "keywords": "Kroxigor (Lizardman, Big Guy)",
+        "limit": 1,
+        "cost": 140000,
+        "stats": {
+          "ma": 6,
+          "st": 5,
+          "ag": 5,
+          "pa": null,
+          "av": 10
+        },
+        "skills": [
+          "Bonehead",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Prehensile Tail",
+          "Thick Skull"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-10",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Snotling": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Snotling Lineman",
+        "keywords": "Snotling Lineman (Snotling, Lineman)",
+        "limit": 16,
+        "cost": 15000,
+        "stats": {
+          "ma": 5,
+          "st": 1,
+          "ag": 3,
+          "pa": 4,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "Insignificant",
+          "Right Stuff",
+          "Sidestep",
+          "Stunty",
+          "Titchy"
+        ],
+        "primary": "AD",
+        "secondary": "G",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Fun-hoppa",
+        "keywords": "Fun-hoppa (Snotling, Special)",
+        "limit": 2,
+        "cost": 20000,
+        "stats": {
+          "ma": 6,
+          "st": 1,
+          "ag": 3,
+          "pa": 4,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "Pogo",
+          "Right Stuff",
+          "Sidestep",
+          "Stunty"
+        ],
+        "primary": "AD",
+        "secondary": "G",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Stilly Runna",
+        "keywords": "Stilly Runna (Snotling, Runner)",
+        "limit": 2,
+        "cost": 20000,
+        "stats": {
+          "ma": 6,
+          "st": 1,
+          "ag": 3,
+          "pa": 4,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Sidestep",
+          "Sprint",
+          "Stunty"
+        ],
+        "primary": "AD",
+        "secondary": "G",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Fungus Flinga",
+        "keywords": "Fungus Flinga (Snotling, Special)",
+        "limit": 2,
+        "cost": 30000,
+        "stats": {
+          "ma": 5,
+          "st": 1,
+          "ag": 3,
+          "pa": 4,
+          "av": 6
+        },
+        "skills": [
+          "Bombardier",
+          "Dodge",
+          "Right Stuff",
+          "Secret Weapon",
+          "Sidestep",
+          "Stunty",
+          "Titchy"
+        ],
+        "primary": "ADP",
+        "secondary": "G",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Pump Wagon",
+        "keywords": "Pump Wagon (Snotling, Big Guy, Special)",
+        "limit": 2,
+        "cost": 100000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 5,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Dirty Player",
+          "Juggernaut",
+          "Mighty Blow",
+          "Really Stupid",
+          "Stand Firm"
+        ],
+        "primary": "DS",
+        "secondary": "AG",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Trained Troll",
+        "keywords": "Trained Troll (Troll, Big Guy)",
+        "limit": 2,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Bribery and Corruption, Low Cost Linemen, Swarming",
+    "groups": {},
+    "source": "Pagina B-11",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Tomb Kings": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Skeleton Lineman",
+        "keywords": "Skeleton Lineman (Undead, Human, Skeleton, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 5,
+          "st": 3,
+          "ag": 4,
+          "pa": 6,
+          "av": 8
+        },
+        "skills": [
+          "Regeneration",
+          "Thick Skull"
+        ],
+        "primary": "G",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Tomb Kings Thrower",
+        "keywords": "Tomb Kings Thrower (Undead, Human, Skeleton, Thrower)",
+        "limit": 2,
+        "cost": 65000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 4,
+          "pa": 3,
+          "av": 9
+        },
+        "skills": [
+          "Pass",
+          "Regeneration",
+          "Sure Hands",
+          "Thick Skull"
+        ],
+        "primary": "GP",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Tomb Kings Blitzer",
+        "keywords": "Tomb Kings Blitzer (Undead, Human, Skeleton, Blitzer)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 4,
+          "pa": 5,
+          "av": 9
+        },
+        "skills": [
+          "Block",
+          "Regeneration",
+          "Thick Skull"
+        ],
+        "primary": "GS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Tomb Guardian",
+        "keywords": "Tomb Guardian (Undead, Human, Big Guy, Blocker)",
+        "limit": 4,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Brawler",
+          "Decay",
+          "Regeneration"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": false,
+    "special": "Masters of Undeath",
+    "groups": {},
+    "source": "Pagina B-11",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Underwolrd Denizens": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Goblin Lineman",
+        "keywords": "Goblin Lineman (Goblin, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 7,
+          "st": 2,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Dodge",
+          "Right Stuff",
+          "Stunty"
+        ],
+        "primary": "ADM",
+        "secondary": "GPS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Snotling Lineman",
+        "keywords": "Snotling Lineman (Snotling, Lineman)",
+        "limit": 6,
+        "cost": 15000,
+        "stats": {
+          "ma": 5,
+          "st": 1,
+          "ag": 3,
+          "pa": 4,
+          "av": 6
+        },
+        "skills": [
+          "Dodge",
+          "Insignificant",
+          "Right Stuff",
+          "Sidestep",
+          "Stunty",
+          "Titchy"
+        ],
+        "primary": "ADM",
+        "secondary": "G",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Skaven Clanrat",
+        "keywords": "Skaven Clanrat (Skaven, Lineman)",
+        "limit": 3,
+        "cost": 50000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Animosity (Goblin)"
+        ],
+        "primary": "DGM",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Skaven Thrower",
+        "keywords": "Skaven Thrower (Skaven, Thrower)",
+        "limit": 1,
+        "cost": 80000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 3,
+          "pa": 2,
+          "av": 8
+        },
+        "skills": [
+          "Animosity (Goblin)",
+          "Pass",
+          "Sure Hands"
+        ],
+        "primary": "GMP",
+        "secondary": "ADS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Gutter Runner",
+        "keywords": "Gutter Runner (Skaven, Runner)",
+        "limit": 1,
+        "cost": 85000,
+        "stats": {
+          "ma": 9,
+          "st": 2,
+          "ag": 2,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [
+          "Animosity (Goblin)",
+          "Dodge",
+          "Stab"
+        ],
+        "primary": "ADGM",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "5",
+        "name": "Skaven Blitzer",
+        "keywords": "Skaven Blitzer (Skaven, Blitzer)",
+        "limit": 1,
+        "cost": 90000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Animosity (Goblin)",
+          "Block",
+          "Strip Ball"
+        ],
+        "primary": "GMS",
+        "secondary": "AD",
+        "group": null
+      },
+      {
+        "id": "6",
+        "name": "Troll",
+        "keywords": "Troll (Troll, Big Guy)",
+        "limit": 1,
+        "cost": 115000,
+        "stats": {
+          "ma": 4,
+          "st": 5,
+          "ag": 5,
+          "pa": 5,
+          "av": 10
+        },
+        "skills": [
+          "Always Hungry",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Projectile Vomit",
+          "Really Stupid",
+          "Regeneration",
+          "Throw Team-mate"
+        ],
+        "primary": "MS",
+        "secondary": "AGP",
+        "group": "big_guys"
+      },
+      {
+        "id": "7",
+        "name": "Rat Ogre",
+        "keywords": "Rat Ogre (Skaven, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 6,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 9
+        },
+        "skills": [
+          "Animal Savagery",
+          "Frenzy",
+          "Loner (4+)",
+          "Mighty Blow",
+          "Prehensile Tail"
+        ],
+        "primary": "MS",
+        "secondary": "AG",
+        "group": "big_guys"
+      }
+    ],
+    "reroll": 70000,
+    "apothecary": true,
+    "special": "Bribery and Corruption",
+    "groups": {
+      "big_guys": 1
+    },
+    "source": "Pagina B-11",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Vampire": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Thrall Lineman",
+        "keywords": "Thrall Lineman (Human, Thrall, Lineman)",
+        "limit": 16,
+        "cost": 40000,
+        "stats": {
+          "ma": 6,
+          "st": 3,
+          "ag": 3,
+          "pa": 4,
+          "av": 8
+        },
+        "skills": [],
+        "primary": "G",
+        "secondary": "AS",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Vampire Runner",
+        "keywords": "Vampire Runner (Vampire, Undead, Runner)",
+        "limit": 2,
+        "cost": 100000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Bloodlust (2+)",
+          "Hypnotic Gaze",
+          "Regeneration"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Vampire Thrower",
+        "keywords": "Vampire Thrower (Vampire, Undead, Thrower)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 6,
+          "st": 4,
+          "ag": 2,
+          "pa": 2,
+          "av": 9
+        },
+        "skills": [
+          "Bloodlust (2+)",
+          "Hypnotic Gaze",
+          "Pass",
+          "Regeneration"
+        ],
+        "primary": "AGP",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Vampire Blitzer",
+        "keywords": "Vampire Blitzer (Vampire, Undead, Blitzer)",
+        "limit": 2,
+        "cost": 110000,
+        "stats": {
+          "ma": 6,
+          "st": 4,
+          "ag": 2,
+          "pa": 4,
+          "av": 9
+        },
+        "skills": [
+          "Bloodlust (3+)",
+          "Hypnotic Gaze",
+          "Juggernaut",
+          "Regeneration"
+        ],
+        "primary": "AGS",
+        "secondary": "-",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Vargheist",
+        "keywords": "Vargheist (Vampire, Undead, Big Guy)",
+        "limit": 1,
+        "cost": 150000,
+        "stats": {
+          "ma": 5,
+          "st": 5,
+          "ag": 4,
+          "pa": 6,
+          "av": 10
+        },
+        "skills": [
+          "Bloodlust (3+)",
+          "Claws",
+          "Frenzy",
+          "Loner (4+)",
+          "Regeneration"
+        ],
+        "primary": "S",
+        "secondary": "AG",
+        "group": null
+      }
+    ],
+    "reroll": 60000,
+    "apothecary": true,
+    "special": "Masters of Undeath",
+    "groups": {},
+    "source": "Pagina B-12",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  },
+  "Wood Elf": {
+    "positions": [
+      {
+        "id": "0",
+        "name": "Wood Elf Lineman",
+        "keywords": "Wood Elf Lineman (Elf, Lineman)",
+        "limit": 16,
+        "cost": 65000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [],
+        "primary": "AG",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "1",
+        "name": "Wood Elf Thrower",
+        "keywords": "Wood Elf Thrower (Elf, Thrower)",
+        "limit": 2,
+        "cost": 85000,
+        "stats": {
+          "ma": 7,
+          "st": 3,
+          "ag": 2,
+          "pa": 2,
+          "av": 8
+        },
+        "skills": [
+          "Pass",
+          "Safe Pair of Hands"
+        ],
+        "primary": "AGP",
+        "secondary": "S",
+        "group": null
+      },
+      {
+        "id": "2",
+        "name": "Wood Elf Catcher",
+        "keywords": "Wood Elf Catcher (Elf, Catcher)",
+        "limit": 2,
+        "cost": 90000,
+        "stats": {
+          "ma": 8,
+          "st": 2,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Catch",
+          "Dodge",
+          "Sprint"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "3",
+        "name": "Wardancer",
+        "keywords": "Wardancer (Elf, Blitzer)",
+        "limit": 2,
+        "cost": 130000,
+        "stats": {
+          "ma": 8,
+          "st": 3,
+          "ag": 2,
+          "pa": 3,
+          "av": 8
+        },
+        "skills": [
+          "Block",
+          "Dodge",
+          "Leap"
+        ],
+        "primary": "AG",
+        "secondary": "PS",
+        "group": null
+      },
+      {
+        "id": "4",
+        "name": "Loren Forest Treeman",
+        "keywords": "Loren Forest Treeman (Treeman, Big Guy)",
+        "limit": 1,
+        "cost": 120000,
+        "stats": {
+          "ma": 2,
+          "st": 6,
+          "ag": 5,
+          "pa": 5,
+          "av": 11
+        },
+        "skills": [
+          "Loner (4+)",
+          "Mighty Blow",
+          "Stand Firm",
+          "Strong Arm",
+          "Take Root",
+          "Thick Skull",
+          "Throw Team-mate"
+        ],
+        "primary": "S",
+        "secondary": "AGP",
+        "group": null
+      }
+    ],
+    "reroll": 50000,
+    "apothecary": true,
+    "special": "Nessuna",
+    "groups": {},
+    "source": "Pagina B-12",
+    "version": "Revisione editoriale V1.2 — base italiana 2025 con errata ufficiali maggio 2026"
+  }
+}

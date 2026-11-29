@@ -1,0 +1,380 @@
+{
+  "akhorne_the_squirrel": {
+    "name": "Akhorne the Squirrel",
+    "cost": 80000,
+    "slots": 1,
+    "plays_for": "Qualsiasi squadra"
+  },
+  "anqi_panqi": {
+    "name": "Anqi Panqi",
+    "cost": 190000,
+    "slots": 1,
+    "plays_for": "Lustrian Superleague"
+  },
+  "barik_farblast": {
+    "name": "Barik Farblast",
+    "cost": 80000,
+    "slots": 1,
+    "plays_for": "Old World Classic o Worlds Edge Superleague"
+  },
+  "bilerot_vomitflesh": {
+    "name": "Bilerot Vomitflesh",
+    "cost": 180000,
+    "slots": 1,
+    "plays_for": "Favoured of Nurgle"
+  },
+  "boa_kon_ssstriktr": {
+    "name": "Boa Kon'ssstriktr",
+    "cost": 180000,
+    "slots": 1,
+    "plays_for": "Lustrian Superleague"
+  },
+  "bomber_dribblesnot": {
+    "name": "Bomber Dribblesnot",
+    "cost": 80000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Underworld Challenge"
+  },
+  "captain_karina_von_riesz": {
+    "name": "Captain Karina von Riesz",
+    "cost": 230000,
+    "slots": 1,
+    "plays_for": "Sylvanian Spotlight"
+  },
+  "cindy_piewhistle": {
+    "name": "Cindy Piewhistle",
+    "cost": 100000,
+    "slots": 1,
+    "plays_for": "Halfling Thimble Cup o Old World Classic"
+  },
+  "count_luthor_von_drakenborg": {
+    "name": "Count Luthor von Drakenborg",
+    "cost": 300000,
+    "slots": 1,
+    "plays_for": "Sylvanian Spotlight"
+  },
+  "deeproot_strongbranch": {
+    "name": "Deeproot Strongbranch",
+    "cost": 280000,
+    "slots": 1,
+    "plays_for": "Woodland League"
+  },
+  "dribl_drull": {
+    "name": "Dribl / Drull",
+    "cost": 230000,
+    "slots": 2,
+    "plays_for": "Lustrian Superleague"
+  },
+  "eldril_sidewinder": {
+    "name": "Eldril Sidewinder",
+    "cost": 220000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League"
+  },
+  "estelle_la_veneaux": {
+    "name": "Estelle la Veneaux",
+    "cost": 190000,
+    "slots": 1,
+    "plays_for": "Lustrian Superleague"
+  },
+  "fungus_the_loon": {
+    "name": "Fungus the Loon",
+    "cost": 80000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Underworld Challenge"
+  },
+  "glart_smashrip": {
+    "name": "Glart Smashrip",
+    "cost": 175000,
+    "slots": 1,
+    "plays_for": "Underworld Challenge"
+  },
+  "gloriel_summerbloom": {
+    "name": "Gloriel Summerbloom",
+    "cost": 150000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League"
+  },
+  "glotl_stop": {
+    "name": "Glotl Stop",
+    "cost": 260000,
+    "slots": 1,
+    "plays_for": "Lustrian Superleague"
+  },
+  "grak_crumbleberry": {
+    "name": "Grak / Crumbleberry",
+    "cost": 250000,
+    "slots": 2,
+    "plays_for": "Qualsiasi squadra"
+  },
+  "grashnak_blackhoof": {
+    "name": "Grashnak Blackhoof",
+    "cost": 240000,
+    "slots": 1,
+    "plays_for": "Chaos Clash"
+  },
+  "gretchen_wachter": {
+    "name": "Gretchen Wächter",
+    "cost": 180000,
+    "slots": 1,
+    "plays_for": "Sylvanian Spotlight"
+  },
+  "griff_oberwald": {
+    "name": "Griff Oberwald",
+    "cost": 300000,
+    "slots": 1,
+    "plays_for": "Old World Classic"
+  },
+  "grim_ironjaw": {
+    "name": "Grim Ironjaw",
+    "cost": 190000,
+    "slots": 1,
+    "plays_for": "Worlds Edge Superleague"
+  },
+  "grombrindal": {
+    "name": "Grombrindal",
+    "cost": 170000,
+    "slots": 1,
+    "plays_for": "Halfling Thimble Cup, Old World Classic o Worlds Edge Superleague"
+  },
+  "guffle_pusmaw": {
+    "name": "Guffle Pusmaw",
+    "cost": 150000,
+    "slots": 1,
+    "plays_for": "Favoured of Nurgle"
+  },
+  "h_thark_the_unstoppable": {
+    "name": "H'thark the Unstoppable",
+    "cost": 300000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Favoured of Hashut"
+  },
+  "hakflem_skuttlespike": {
+    "name": "Hakflem Skuttlespike",
+    "cost": 200000,
+    "slots": 1,
+    "plays_for": "Underworld Challenge"
+  },
+  "helmut_wulf": {
+    "name": "Helmut Wulf",
+    "cost": 140000,
+    "slots": 1,
+    "plays_for": "Old World Classic"
+  },
+  "ivan_the_animal_deathshroud": {
+    "name": "Ivan 'the Animal' Deathshroud",
+    "cost": 210000,
+    "slots": 1,
+    "plays_for": "Sylvanian Spotlight"
+  },
+  "ivar_eriksson": {
+    "name": "Ivar Eriksson",
+    "cost": 215000,
+    "slots": 1,
+    "plays_for": "Old World Classic"
+  },
+  "jeremiah_kool": {
+    "name": "Jeremiah Kool",
+    "cost": 300000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League"
+  },
+  "jordell_freshbreeze": {
+    "name": "Jordell Freshbreeze",
+    "cost": 280000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League o Woodland League"
+  },
+  "josef_bugman": {
+    "name": "Josef Bugman",
+    "cost": 180000,
+    "slots": 1,
+    "plays_for": "Old World Classic o Worlds Edge Superleague"
+  },
+  "karla_von_kill": {
+    "name": "Karla von Kill",
+    "cost": 210000,
+    "slots": 1,
+    "plays_for": "Lustrian Superleague o Old World Classic"
+  },
+  "kiroth_krakeneye": {
+    "name": "Kiroth Krakeneye",
+    "cost": 160000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League"
+  },
+  "kreek_rustgouger": {
+    "name": "Kreek Rustgouger",
+    "cost": 180000,
+    "slots": 1,
+    "plays_for": "Underworld Challenge"
+  },
+  "lord_borak_the_despoiler": {
+    "name": "Lord Borak the Despoiler",
+    "cost": 270000,
+    "slots": 1,
+    "plays_for": "Chaos Clash"
+  },
+  "lucien_swift_valen_swift": {
+    "name": "Lucien Swift / Valen Swift",
+    "cost": 300000,
+    "slots": 2,
+    "plays_for": "Elven Kingdoms League"
+  },
+  "maple_highgrove": {
+    "name": "Maple Highgrove",
+    "cost": 210000,
+    "slots": 1,
+    "plays_for": "Woodland League"
+  },
+  "max_spleenripper": {
+    "name": "Max Spleenripper",
+    "cost": 130000,
+    "slots": 1,
+    "plays_for": "Favoured of Khorne"
+  },
+  "morg_n_thorg": {
+    "name": "Morg 'n' Thorg",
+    "cost": 340000,
+    "slots": 1,
+    "plays_for": "Qualsiasi squadra tranne quelle di Sylvanian Spotlight"
+  },
+  "nobbla_blackwart": {
+    "name": "Nobbla Blackwart",
+    "cost": 120000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Underworld Challenge"
+  },
+  "puggy_baconbreath": {
+    "name": "Puggy Baconbreath",
+    "cost": 130000,
+    "slots": 1,
+    "plays_for": "Halfling Thimble Cup o Old World Classic"
+  },
+  "rashnak_backstabber": {
+    "name": "Rashnak Backstabber",
+    "cost": 130000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl"
+  },
+  "ripper_bolgrot": {
+    "name": "Ripper Bolgrot",
+    "cost": 250000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Underworld Challenge"
+  },
+  "rodney_roachbait": {
+    "name": "Rodney Roachbait",
+    "cost": 70000,
+    "slots": 1,
+    "plays_for": "Woodland League"
+  },
+  "rowana_forestfoot": {
+    "name": "Rowana Forestfoot",
+    "cost": 160000,
+    "slots": 1,
+    "plays_for": "Woodland League"
+  },
+  "roxanna_darknail": {
+    "name": "Roxanna Darknail",
+    "cost": 270000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League"
+  },
+  "rumbelow_sheepskin": {
+    "name": "Rumbelow Sheepskin",
+    "cost": 170000,
+    "slots": 1,
+    "plays_for": "Halfling Thimble Cup"
+  },
+  "scrappa_sorehead": {
+    "name": "Scrappa Sorehead",
+    "cost": 120000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Underworld Challenge"
+  },
+  "scyla_anfingrimm": {
+    "name": "Scyla Anfingrimm",
+    "cost": 200000,
+    "slots": 1,
+    "plays_for": "Favoured of Khorne"
+  },
+  "skitter_stab_stab": {
+    "name": "Skitter Stab-Stab",
+    "cost": 170000,
+    "slots": 1,
+    "plays_for": "Underworld Challenge"
+  },
+  "skrorg_snowpelt": {
+    "name": "Skrorg Snowpelt",
+    "cost": 240000,
+    "slots": 1,
+    "plays_for": "Old World Classic o Worlds Edge Superleague"
+  },
+  "skrull_halfheight": {
+    "name": "Skrull Halfheight",
+    "cost": 150000,
+    "slots": 1,
+    "plays_for": "Sylvanian Spotlight o Worlds Edge Superleague"
+  },
+  "swiftvine_glimmershard": {
+    "name": "Swiftvine Glimmershard",
+    "cost": 110000,
+    "slots": 1,
+    "plays_for": "Woodland League"
+  },
+  "the_black_gobbo": {
+    "name": "(The) Black Gobbo",
+    "cost": 210000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl o Underworld Challenge"
+  },
+  "the_mighty_zug": {
+    "name": "(The) Mighty Zug",
+    "cost": 220000,
+    "slots": 1,
+    "plays_for": "Old World Classic o Worlds Edge Superleague"
+  },
+  "thorsson_stoutmead": {
+    "name": "Thorsson Stoutmead",
+    "cost": 170000,
+    "slots": 1,
+    "plays_for": "Old World Classic o Worlds Edge Superleague"
+  },
+  "varag_ghoul_chewer": {
+    "name": "Varag Ghoul-Chewer",
+    "cost": 260000,
+    "slots": 1,
+    "plays_for": "Badlands Brawl"
+  },
+  "wilhem_chaney": {
+    "name": "Wilhem Chaney",
+    "cost": 220000,
+    "slots": 1,
+    "plays_for": "Sylvanian Spotlight"
+  },
+  "willow_rosebark": {
+    "name": "Willow Rosebark",
+    "cost": 160000,
+    "slots": 1,
+    "plays_for": "Woodland League"
+  },
+  "withergrasp_doubledrool": {
+    "name": "Withergrasp Doubledrool",
+    "cost": 170000,
+    "slots": 1,
+    "plays_for": "Favoured of Nurgle"
+  },
+  "zolcath_the_zoat": {
+    "name": "Zolcath the Zoat",
+    "cost": 220000,
+    "slots": 1,
+    "plays_for": "Elven Kingdoms League o Lustrian Superleague"
+  },
+  "zzharg_madeye": {
+    "name": "Zzharg Madeye",
+    "cost": 130000,
+    "slots": 1,
+    "plays_for": "Favoured of Hashut"
+  }
+}
