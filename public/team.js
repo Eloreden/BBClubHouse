@@ -130,11 +130,9 @@ if (skillChips.length) {
         tooltip.replaceChildren();
         const heading = document.createElement('strong');
         heading.textContent = chip.textContent;
-        const source = document.createElement('small');
-        source.textContent = `Revisione del progetto V1.2 · p. ${chip.dataset.skillPage}`;
         const description = document.createElement('p');
         description.textContent = chip.dataset.skillDescription;
-        tooltip.append(heading, source, description);
+        tooltip.append(heading, description);
         tooltip.hidden = false;
         chip.setAttribute('aria-describedby', tooltip.id);
         place();
