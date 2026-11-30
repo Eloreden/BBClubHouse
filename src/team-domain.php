@@ -19,6 +19,11 @@ function star_allowed(string $id,string $rosterName,array $roster): bool {
 }
 function team_star_slots(array $state): int { $slots=0;foreach($state['stars']??[] as $star)$slots+=(int)$star['slots'];return $slots; }
 function skill_data(): array { static $r; return $r ??= json_decode(file_get_contents(__DIR__.'/skill-data.json'),true,512,JSON_THROW_ON_ERROR); }
+function skill_category(string $skill): string {
+ static $categories=null;
+ if($categories===null){$categories=[];foreach(skill_data() as $name=>$data)$categories[strtolower($name)]=$data['category'];}
+ return $categories[strtolower($skill)]??'T';
+}
 function new_team_state(): array { return ['phase'=>'draft','treasury'=>1000000,'rerolls'=>0,'assistants'=>0,'cheerleaders'=>0,'apothecary'=>0,'fans'=>1,'next_id'=>1,'players'=>[],'stars'=>[]]; }
 function team_assert(bool $ok,string $message): void { if (!$ok) throw new DomainException(t($message)); }
 function team_int(array $in,string $key,int $min,int $max): int { $n=filter_var($in[$key]??null,FILTER_VALIDATE_INT); team_assert($n!==false && $n>=$min && $n<=$max,'Valore non valido: '.$key); return $n; }

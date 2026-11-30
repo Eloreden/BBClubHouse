@@ -14,6 +14,19 @@ function match_read(int $id):array {
  foreach(['document','snapshot','outcome','roll_log'] as $key)$row[$key]=isset($row[$key])?json_decode($row[$key],true,512,JSON_THROW_ON_ERROR):[];
  $row['revision']=(int)$row['revision'];return $row;
 }
+function match_report_casualties(array $report):array {
+ $totals=['h'=>['for'=>0,'against'=>0],'a'=>['for'=>0,'against'=>0]];
+ foreach(['h','a'] as $side){
+  foreach($report['snapshot'][$side]['state']['players']??[] as $id=>$player){
+   $prefix=$side.'_p'.$id;
+   $totals[$side]['for']+=(int)($report['document'][$prefix.'_cas']??0);
+   $totals[$side]['against']+=(int)($report['document'][$prefix.'_injury_count']??0);
+  }
+  foreach($report['snapshot'][$side]['stars']??[] as $id=>$star)
+   $totals[$side]['for']+=(int)($report['document'][$side.'_star_'.$id.'_cas']??0);
+ }
+ return $totals;
+}
 function match_report_mode(array $report):string {return $report['snapshot']['_workflow_mode']??'guided';}
 function match_team_busy(int $team,int $except=0):array|false {
  if(!match_storage_ready())return false;

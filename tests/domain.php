@@ -84,4 +84,15 @@ check($r[0]['name']==='Orchi' && $r[0]['points']===3 && $r[0]['played']===1,'Vit
 check($r[1]['name']==='Nani' && $r[1]['points']===1,'Spareggio per differenza TD');
 $matches[0]['home_score']=0; $matches[0]['away_score']=3;
 $r=standings($teams,$matches);check($r[0]['name']==='Elfi' && $r[0]['points']===4,'Correzione senza doppio conteggio');
+$casMatches=[
+ ['home_id'=>1,'away_id'=>2,'home_score'=>1,'away_score'=>0,'home_cas_for'=>2,'home_cas_against'=>3,'away_cas_for'=>1,'away_cas_against'=>4],
+ ['home_id'=>2,'away_id'=>1,'home_score'=>0,'away_score'=>1,'home_cas_for'=>3,'home_cas_against'=>2,'away_cas_for'=>4,'away_cas_against'=>1],
+];
+$casRows=standings($teams,$casMatches);
+$casByName=array_column($casRows,null,'name');
+check($casByName['Orchi']['cas_for']===6 && $casByName['Orchi']['cas_against']===4,'Casualty inferte e subite in casa e in trasferta');
+check($casByName['Elfi']['cas_for']===4 && $casByName['Elfi']['cas_against']===6,'Casualty avversarie');
+unset($casMatches[1]['home_cas_for']);
+$casByName=array_column(standings($teams,$casMatches),null,'name');
+check($casByName['Orchi']['cas_for']===null && $casByName['Elfi']['cas_against']===null,'Risultato storico senza referto non vale zero casualty');
 echo "OK: calendari automatici e con vincoli, abbinamenti parziali e multigiornata, riposi, classifica e correzioni.\n";

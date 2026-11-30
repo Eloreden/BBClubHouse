@@ -1,218 +1,454 @@
 {
   "Catch": {
-    "description": null
+    "description": "Questo giocatore può ritirare un singolo Test Agilità fallito quando tenta di Ricevere la palla.",
+    "source_page": "A-5"
   },
   "Dirty Player": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Fallo, può applicare un modificatore di +1 al Tiro Armatura o al Tiro Infortunio. Questo modificatore può essere applicato dopo che il tiro è stato effettuato.",
+    "source_page": "A-6"
   },
   "Block": {
-    "description": null
+    "description": "Un giocatore con questa Abilità può scegliere di non essere Atterrato quando viene applicato un risultato Entrambi a Terra durante un'Azione Blocco di cui fa parte.",
+    "source_page": "A-4"
   },
   "Big Hand": {
-    "description": null
+    "description": "Questo giocatore ignora tutti i modificatori negativi quando tenta di Raccogliere la palla.",
+    "source_page": "A-4"
   },
   "Accurate": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Passaggio, che può essere un Passaggio Rapido o un Passaggio Corto, può applicare un modificatore di +1 al Test Abilità Passaggio.",
+    "source_page": "A-3"
   },
   "Arm Bar": {
-    "description": null
+    "description": "Se un giocatore avversario Cade a Terra dopo aver tentato di Dodgiare, Saltare o Leappare da una casella nella Zona Tackle di questo giocatore, questo giocatore può usare questa Abilità. In tal caso, può applicare un modificatore di +1 al Tiro Armatura o al Tiro Infortunio. Questo modificatore può essere applicato dopo che il tiro è stato effettuato. Se il giocatore avversario subisce una Ferita a causa di un Dodge, Salto o Leap fallito da una casella nella Zona Tackle di questo giocatore, allora questo giocatore sarà considerato responsabile di quella Ferita e riceverà SPP come appropriato. Se un giocatore cerca di lasciare la Zona Tackle di più giocatori con questa Abilità contemporaneamente, solo uno di quei giocatori può usare questa Abilità.",
+    "source_page": "A-3"
   },
   "Diving Catch": {
-    "description": null
+    "description": "Questo giocatore può tentare di Ricevere la palla se questa atterra in una casella della sua Zona Tackle a seguito di un Passaggio, una Rimessa in Gioco o un Kick-off. Non può usare questa Abilità per tentare di Ricevere la palla se questa atterra in una casella della sua Zona Tackle a seguito di un Rimbalzo. Inoltre, questo giocatore può applicare un modificatore di +1 al suo Test Agilità quando tenta di Ricevere la palla come parte di un'Azione Passaggio se si trova nella casella bersaglio.",
+    "source_page": "A-6"
   },
   "Eye Gouge": {
-    "description": null
+    "description": "Quando un giocatore avversario viene Spinto Indietro da questo giocatore, il giocatore avversario non può fornire Assistenze Offensive o Difensive finché non viene attivato di nuovo.",
+    "source_page": "A-7"
   },
   "Dauntless": {
-    "description": null
+    "description": "Quando un giocatore con questa Abilità effettua un'Azione Blocco contro un giocatore avversario con una ST superiore (prima che venga applicato qualsiasi modificatore a entrambi i giocatori), questo giocatore può tirare un D6 e aggiungere la propria ST. Se il risultato è superiore alla ST non modificata del giocatore avversario, allora questo giocatore aumenta la propria ST non modificata per eguagliare quella del giocatore avversario per la durata dell'Azione Blocco. I modificatori vengono poi applicati normalmente. Se questo giocatore possiede anche un'Abilità che gli consente di effettuare più Azioni Blocco, come l'Abilità Frenzy, allora deve effettuare un tiro separato per ogni Azione Blocco.",
+    "source_page": "A-6"
   },
   "Claws": {
-    "description": null
+    "description": "Ogni volta che viene effettuato un Tiro Armatura per un giocatore avversario che è stato Atterrato da questo giocatore durante un'Azione Blocco, anche se pure questo giocatore è Atterrato, qualsiasi tiro di 8+ naturale sul Tiro Armatura romperà l'armatura del giocatore avversario, indipendentemente dal suo Valore Armatura (AV) effettivo.",
+    "source_page": "A-6"
   },
   "Cannoneer": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Passaggio che è un Passaggio Lungo o un Passaggio Bomba, questo giocatore può applicare un modificatore di +1 al Test Abilità Passaggio.",
+    "source_page": "A-5"
   },
   "Brawler": {
-    "description": null
+    "description": "Quando questo giocatore dichiara un'Azione Blocco, può ritirare un singolo risultato Entrambi a Terra.",
+    "source_page": "A-5"
   },
   "Diving Tackle": {
-    "description": null
+    "description": "Quando un giocatore avversario tenta di lasciare la Zona Tackle di questo giocatore a seguito di un Dodge, Salto o Leap, dopo aver effettuato il Test Agilità e aver applicato eventuali modificatori e Re-roll, questo giocatore può usare questa Abilità. Applica immediatamente un modificatore di -2 al Test Agilità del giocatore avversario e posiziona questo giocatore Prono nella casella lasciata libera dal giocatore avversario. Se un giocatore tenta di lasciare la Zona Tackle di più giocatori con questa Abilità contemporaneamente, solo uno di questi giocatori può usare questa Abilità.",
+    "source_page": "A-6"
   },
   "Fumblerooski": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Movimento mentre è in possesso della palla, può scegliere di posizionare la palla a terra in qualsiasi casella da cui esce durante la sua Azione Movimento. Questo non causerà un Turnover.",
+    "source_page": "A-7"
   },
   "Fend": {
-    "description": null
+    "description": "Quando un giocatore con questa Abilità viene Spinto Indietro a seguito di un'Azione Blocco effettuata contro di lui, il giocatore avversario non può Seguire. Questa Abilità non può essere usata contro un giocatore con il Tratto Ball & Chain o contro un giocatore con l'Abilità Juggernaut che sta effettuando un'Azione Blitz.",
+    "source_page": "A-7"
   },
   "Disturbing Presence": {
-    "description": null
+    "description": "Ogni giocatore avversario che effettua un'Azione Passaggio, un'Azione Lanciare un Compagno di Squadra o un'Azione Speciale Lanciare una Bomba, o tenta di Intercettare o Ricevere la palla, applica un modificatore -1 al Test Abilità Passaggio o al Test Agilità per ogni giocatore della tua squadra con questa Abilità entro 3 caselle da esso.",
+    "source_page": "A-6"
   },
   "Cloud Burster": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Passaggio, i giocatori avversari non possono tentare di Intercettare la palla.",
+    "source_page": "A-6"
   },
   "Break Tackle": {
-    "description": null
+    "description": "Una volta per Turno, quando questo giocatore tenta di Dodgiare, può applicare un modificatore di +1 al Test Agilità se ha una ST pari o inferiore a 3, un modificatore di +2 al Test Agilità se ha una ST pari a 4 o un modificatore di +3 al Test Agilità se ha una ST pari o superiore a 5.",
+    "source_page": "A-5"
   },
   "Dodge": {
-    "description": null
+    "description": "Una volta per Turno, questo giocatore può ritirare un singolo Test Agilità fallito quando tenta di Dodgiare. Inoltre, questo giocatore può scegliere di usare questa Abilità quando un giocatore avversario effettua un'Azione Blocco contro di lui, il risultato è Inciampato, annulla quindi l'effetto Colpito e si applica invece l'effetto Spinto Indietro.",
+    "source_page": "A-7"
   },
   "Lethal Flight": {
-    "description": null
+    "description": "Quando questo giocatore viene lanciato come parte di un'Azione Lanciare un Compagno di Squadra, se atterra in una casella che contiene un giocatore avversario, incluso il caso in cui Rimbalzi in una casella che contiene un giocatore avversario, e il giocatore avversario viene Atterrato, può applicare un modificatore di +1 al Tiro Armatura o al Tiro Infortunio. Questo modificatore può essere applicato dopo aver effettuato il tiro. Se un giocatore avversario subisce una Ferita a causa dell'Atterramento da parte del giocatore lanciato con questa Abilità, allora questo giocatore sarà considerato come se avesse causato quella Ferita e riceverà gli SPP come appropriato. Un giocatore senza il Tratto Right Stuff non può avere questa Abilità.",
+    "source_page": "A-9"
   },
   "Frenzy": {
-    "description": null
+    "description": "Ogni volta che questo giocatore effettua un'Azione Blocco, se il bersaglio viene Spinto Indietro, questo giocatore deve Seguire se possibile. Inoltre, se dopo che il bersaglio è stato Spinto Indietro è ancora In Piedi, questo giocatore deve effettuare una seconda Azione Blocco prendendo di mira lo stesso giocatore avversario e deve nuovamente Seguire se il bersaglio viene Spinto Indietro. Se questo giocatore sta effettuando un'Azione di Blitz, effettuare una seconda Azione Blocco gli costerà anche una casella di movimento. Se questo giocatore non ha più movimento, deve effettuare il Rush. Se questo giocatore non può effettuare il Rush, non può effettuare la seconda Azione Blocco. Un giocatore con questa Abilità non può avere le Abilità Grab, Hit and Run o Multiple Block.",
+    "source_page": "A-7"
   },
   "Extra Arms": {
-    "description": null
+    "description": "Questo giocatore applica un modificatore di +1 al Test Agilità ogni volta che tenta di Ricevere, Raccogliere o Intercettare la palla.",
+    "source_page": "A-7"
   },
   "Dump-off": {
-    "description": null
+    "description": "Ogni volta che un giocatore avversario tenta di effettuare un'Azione Blocco contro questo giocatore, o un'Azione Speciale che lo bersaglia direttamente, questo giocatore può usare questa Abilità. Quando lo fa, questo giocatore può immediatamente effettuare un Passaggio Rapido prima che l'Azione che lo bersaglia venga risolta. Questo Passaggio Rapido non può causare un Turnover, ma per il resto segue tutte le normali regole per effettuare un Passaggio Rapido. Una volta risolta la Fase di Passaggio Rapido, l' Azione che bersaglia questo giocatore continua.",
+    "source_page": "A-7"
   },
   "Bullseye": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Lanciare un Compagno di Squadra, se il risultato del lancio è un Lancio Superbo, il giocatore lanciato non si Disperderà prima di atterrare e atterrerà invece nella casella bersaglio. Un giocatore senza il Tratto Throw Team-mate non può avere questa Abilità.",
+    "source_page": "A-5"
   },
   "Defensive": {
-    "description": null
+    "description": "Durante i Turni del tuo avversario, i giocatori avversari Marcati da questo giocatore non possono usare le Abilità Guard o Put the Boot In.",
+    "source_page": "A-6"
   },
   "Lone Fouler": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Fallo, se non ci sono giocatori che forniscono un'Assistenza Offensiva o Difensiva, allora questo giocatore può ritirare un Tiro Armatura fallito.",
+    "source_page": "A-9"
   },
   "Kick": {
-    "description": null
+    "description": "Se questo giocatore viene nominato il giocatore che calcia, quando il calcio Devia, l'Allenatore di questo giocatore può scegliere di farlo Deviare solo di D3 caselle anziché delle solite D6.",
+    "source_page": "A-8"
   },
   "Foul Appearance": {
-    "description": null
+    "description": "Ogni volta che un giocatore avversario tenta di effettuare un'Azione Blocco contro questo giocatore, o un'Azione Speciale che lo prende di mira direttamente, deve tirare un D6 prima di lanciare qualsiasi altro dado. Con un risultato di 2+, l'Azione Blocco continua normalmente. Con un risultato di 1, l'Azione Blocco viene immediatamente annullata e l'attivazione del giocatore avversario termina immediatamente.",
+    "source_page": "A-7"
   },
   "Give and Go": {
-    "description": null
+    "description": "Se questo giocatore effettua un'Azione Passaggio che è un Passaggio Rapido, o effettua un'Azione Hand-off, allora, a meno che non venga causato un Turnover, la sua attivazione non termina una volta che il Passaggio o l'Hand-off sono risolti. Invece, può continuare con la sua Azione Movimento usando qualsiasi movimento gli sia rimasto.",
+    "source_page": "A-7"
   },
   "Grab": {
-    "description": null
+    "description": "Quando questo giocatore dichiara un'Azione Blocco, se il giocatore avversario viene Spinto Indietro, l'Allenatore di questo giocatore può scegliere una qualsiasi casella non occupata adiacente al bersaglio in cui spingere l'avversario. Se non ci sono caselle libere adiacenti, questa Abilità non può essere utilizzata. Inoltre, quando questo giocatore effettua un'Azione Blocco, i giocatori avversari non possono usare l'Abilità Sidestep. Un giocatore con questa Abilità non può avere l'Abilità Frenzy.",
+    "source_page": "A-7"
   },
   "Hit and Run": {
-    "description": null
+    "description": "Quando un giocatore con questa Abilità effettua un'Azione Blocco o un'Azione Speciale Stab, dopo averla risolta completamente, può immediatamente muovere di una casella libera ignorando le Zone Tackle, purché sia ancora fa In Piedi. Il giocatore deve fare in modo che dopo questo movimento libero non sia Marcato o stia Marcando alcun giocatore avversario. Un giocatore con questa Abilità non può avere anche l'Abilità Frenzy.",
+    "source_page": "A-8"
   },
   "Pile Driver": {
-    "description": null
+    "description": "Quando un giocatore avversario viene Atterrato da questo giocatore durante un'Azione Blocco, questo giocatore può effettuare un'Azione Fallo gratuita contro il giocatore avversario, purché sia ancora In Piedi e stia ancora Marcando il giocatore avversario. Questo giocatore viene Posizionato Prono e la sua attivazione termina immediatamente.",
+    "source_page": "A-10"
   },
   "Pro": {
-    "description": null
+    "description": "Durante l'attivazione, il giocatore può tentare di ritirare il tiro di un singolo dado. Può trattarsi di un dado tirato da solo, come parte di un tiro di dadi multipli o come un gruppo di dadi. Per usare questa Abilità, il giocatore deve tirare un D6: con un 3+ il dado può essere ritirato, con un 1-2 il dado non può essere ritirato. L'Abilità non può essere usata per ritirare un dado effettuato come parte di un Tiro Armatura, Tiro Infortunio, Tiro Ferita, un tiro effettuato al di fuori dell'attivazione del giocatore o qualsiasi tiro di dado non effettuato per conto del giocatore (come Contestare la Chiamata del Fallo o se la Folla Interviene). Una volta che un giocatore ha tentato di usare questa Abilità, non può usare un Re-roll da qualsiasi altra fonte per ritirare il tiro di dado.",
+    "source_page": "A-10"
   },
   "Horns": {
-    "description": null
+    "description": "Ogni volta che questo giocatore dichiara un'Azione Blitz, applica un modificatore di +1 alla sua ST per tutte le Azioni Blocco effettuate durante quell'Azione Blitz.",
+    "source_page": "A-8"
   },
   "Hail Mary Pass": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Passaggio o un'Azione Speciale Lanciare una Bomba, può dichiarare qualsiasi casella sul campo come casella bersaglio anziché usare il Lanciometro. Effettua un Test Abilità Passaggio come di consueto, trattando il lancio come un Passaggio Bomba e trattando qualsiasi risultato di Passaggio Accurato come un Passaggio Inaccurato. Un Hail Mary Pass non può essere Intercettato.",
+    "source_page": "A-7"
   },
   "Guard": {
-    "description": null
+    "description": "Questo giocatore può fornire Assistenze Offensive e Difensive quando un giocatore effettua un'Azione Blocco, indipendentemente dal numero di giocatori avversari che lo stanno Marcando.",
+    "source_page": "A-7"
   },
   "Jump Up": {
-    "description": null
+    "description": "Questa Abilità può essere utilizzata mentre un giocatore è Prono. Un giocatore Prono con questa Abilità può rialzarsi gratuitamente senza dover spendere 3 caselle di movimento per farlo. Inoltre, un giocatore Prono con questa Abilità può dichiarare un'Azione Blocco mentre è Prono. In tal caso, deve effettuare un Test Agilità, applicando un modificatore di +1 al risultato. Se il Test Agilità viene superato, può immediatamente rialzarsi ed effettuare l'Azione Blocco. Se il Test Agilità viene llito, il giocatore rimane Prono e la sua attivazione termina immediatamente.",
+    "source_page": "A-8"
   },
   "Put the Boot In": {
-    "description": null
+    "description": "Questo giocatore può fornire Assistenze Offensive quando un compagno di squadra effettua un'Azione Fallo, indipendentemente dal numero di giocatori avversari che stanno Marcando questo giocatore.",
+    "source_page": "A-11"
   },
   "Steady Footing": {
-    "description": null
+    "description": "Ogni volta che questo giocatore viene Atterrato o Cade a Terra, tira un D6. Con un 6, questo giocatore non viene Atterrato o non Cade a Terra. Se ciò accade durante la sua attivazione, può continuare la sua attivazione normalmente e non si verificherà alcun Turnover.",
+    "source_page": "A-12"
   },
   "Iron Hard Skin": {
-    "description": null
+    "description": "I giocatori avversari non possono applicare alcun modificatore quando effettuano un Tiro Armatura contro questo giocatore. Inoltre, l'Abilità Claws non può essere usata contro questo giocatore.",
+    "source_page": "A-8"
   },
   "Leader": {
-    "description": null
+    "description": "Una squadra che ha uno o più giocatori con questa Abilità in campo all'inizio di un tempo può guadagnare un singolo Re-roll di Squadra extra, chiamato Leader Re-roll. Una squadra può usare un Leader Re-roll solo se ha un giocatore con l'Abilità Leader in campo, e se tutti i giocatori con Abilità vengono rimossi dal gioco, per Ferite o per Espulsione, prima che il Leader Re-roll venga usato, allora il Leader Re-roll è perso. Un Leader Re-roll segue tutte le normali regole per i Re-roll di Squadra standard, con l'eccezione che non può essere perso come risultato di un Halfling Master Chef.",
+    "source_page": "A-8"
   },
   "Juggernaut": {
-    "description": null
+    "description": "Quando questo giocatore dichiara un'Azione Blitz, può considerare qualsiasi risultato di Entrambi a Terra come un risultato di Spinto Indietro durante qualsiasi Azione Blocco effettuata durante l'Azione Blitz. Inoltre, quando questo giocatore effettua un'Azione Blocco come parte di un'Azione Blitz, i giocatori avversari non possono usare le Abilità Fend, Stand Firm o Wrestle.",
+    "source_page": "A-8"
   },
   "Leap": {
-    "description": null
+    "description": "Durante la sua Azione Movimento, un giocatore con questa Abilità può tentare di Saltare oltre una singola casella adiacente, indipendentemente da ciò che si trova nella casella. Leap funziona allo stesso modo di Saltare, con l'eccezione che il giocatore che Salta può ridurre di 1 i modificatori negativi che riceverebbe Saltando, fino a un minimo di -1. Un giocatore con questa Abilità non può avere anche il Tratto Pogo.",
+    "source_page": "A-9"
   },
   "Quick Foul": {
-    "description": null
+    "description": "L'attivazione di questo giocatore non termina dopo aver effettuato un'Azione Fallo e può continuare con la sua Azione Movimento con qualsiasi movimento gli sia rimasto.",
+    "source_page": "A-11"
   },
   "Strip Ball": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Blocco contro un giocatore avversario che detiene la palla, se il giocatore avversario viene Spinto Indietro, lascerà cadere la palla nella casella in cui è stato Spinto Indietro, a quel punto Rimbalzerà da quella casella. Questo Rimbalzo avverrà prima che il giocatore avversario diventi Prono (se applicabile) ma dopo che questo giocatore abbia scelto di Seguire.",
+    "source_page": "A-12"
   },
   "Monstrous Mouth": {
-    "description": null
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Mordere; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando questo giocatore dichiara un'Azione Speciale Mordere, può selezionare un giocatore avversario In Piedi che sta Marcando e tirare un D6. Con un risultato di 1-2 non accade nulla. Con un risultato di 3+, il giocatore avversario è considerato Morso (Chomped). Mentre è Morso, il giocatore avversario non può lasciare la casella in cui si trova mentre questo giocatore continua a Marcarlo. Questa condizione termina immediatamente se questo giocatore non sta più Marcando il giocatore avversario per qualsiasi motivo. Questo giocatore può usare l'Azione Speciale Mordere per sostituire l'Azione Blocco effettuata come parte di un'Azione Blitz, se lo desidera. Inoltre, l'Abilità Strip Ball non può essere usata contro questo giocatore.",
+    "source_page": "A-9"
   },
   "Nerves of Steel": {
-    "description": null
+    "description": "Questo giocatore può ignorare qualsiasi modificatore per essere Marcato quando effettua un Test Agilità per Ricevere la palla o quando effettua un Test Abilità Passaggio per Passare la palla.",
+    "source_page": "A-9"
   },
   "Mighty Blow": {
-    "description": null
+    "description": "Ogni volta che questo giocatore Atterra un giocatore avversario durante un'Azione Blocco, anche se questo giocatore è a sua volta Atterrato, può applicare un modificatore di +1 al Tiro Armatura o al Tiro Infortunio. Questo modificatore può essere applicato dopo che il tiro è stato effettuato.",
+    "source_page": "A-9"
   },
   "Safe Pair of Hands": {
-    "description": null
+    "description": "Se questo giocatore viene Atterrato, Cade a Terra o Posizionato Prono mentre è in possesso della palla, prima di diventare Prono può mettere la palla in una qualsiasi casella non occupata adiacente a quella in cui diventerà Prono, invece di far Rimbalzare la palla come di consueto.",
+    "source_page": "A-11"
   },
   "Saboteur": {
-    "description": null
+    "description": "Quando questo giocatore viene Atterrato a seguito di un'Azione Blocco di un giocatore avversario, prima che venga effettuato il Tiro Armatura, può tirare un D6. Con un risultato di 1-3, non accade nulla e il Tiro Armatura viene effettuato normalmente. Con un risultato di 4+, l'Ordigno Esplosivo di questo giocatore esplode e anche il giocatore avversario viene Atterrato, sebbene ciò non causerà un Turnover a meno che il giocatore avversario non fosse in possesso della palla. Se l'Ordigno Esplosivo di questo giocatore esplode, allora viene automaticamente messo KO e il Tiro Armatura non viene effettuato. Un giocatore senza il Tratto Secret Weapon non può avere questa Abilità.",
+    "source_page": "A-11"
   },
   "Sure Hands": {
-    "description": null
+    "description": "Questo giocatore può ritirare il D6 quando tenta di Raccogliere la palla, ma non quando effettua un'Azione Mettere al Sicuro la Palla. Inoltre, l'Abilità Strip Ball non può essere usata contro questo giocatore.",
+    "source_page": "A-12"
   },
   "Prehensile Tail": {
-    "description": null
+    "description": "Quando un giocatore avversario tenta di Dodgiare, Saltare o Leappare via da una casella nella Zona Tackle di questo giocatore, applica un modificatore aggiuntivo di -1 al Test Agilità. Se un giocatore tenta di lasciare la Zona Tackle di più giocatori con questa Abilità contemporaneamente, solo uno di quei giocatori può usare questa Abilità.",
+    "source_page": "A-10"
   },
   "On the Ball": {
-    "description": null
+    "description": "Quando un giocatore avversario effettua un'Azione Passaggio, dopo che la casella bersaglio è stata dichiarata ma prima che venga tirato il Test Abilità Passaggio, questo giocatore può muovere fino a 3 caselle, seguendo tutte le normali regole per un'Azione Movimento, con l'eccezione che non può usare il Rush. Se questo giocatore Cade a Terra durante questo movimento, il suo movimento termina immediatamente e l'Azione Passaggio riprende. Se più giocatori possiedono questa Abilità, possono usarla tutti durante la stessa Azione Passaggio, ma devono farlo uno alla volta, e se uno di loro Cade a Terra prima che gli altri abbiano avuto la possibilità di muovere, gli altri non possono usarla. Inoltre, durante la Sequenza di Inizio Drive, dopo che il Calcio Devia ma prima che venga tirato per il Kick-off, un singolo giocatore della squadra che riceve con questa Abilità può muovere fino a 3 caselle, seguendo tutte le normali regole per un'Azione Movimento, con l'eccezione che non può usare il Rush. Un giocatore non può usare questa Abilità se viene causato un Touchback e non può muovere nella metà campo avversaria. Se il giocatore Cade a Terra durante questa mossa, la sua mossa termina immediatamente e viene lanciato il dado per l'Evento Kick-off.",
+    "source_page": "A-10"
   },
   "Multiple Block": {
-    "description": null
+    "description": "Quando questo giocatore dichiara un'Azione Blocco, può effettuare due Azioni Blocco, prendendo di mira con ciascuna due diversi giocatori avversari che sta Marcando. In tal caso, questo giocatore ridurrà la sua ST di 2 per la durata delle Azioni Blocco. Queste Azioni Blocco avvengono simultaneamente, anche se è consigliabile lanciarle separatamente per maggiore chiarezza. Ciò significa che entrambe le Azioni Blocco vengono risolte per intero, anche se una di esse risulta in un Turnover. Questo giocatore non può Seguire nessuna di queste Azioni Blocco. Un giocatore con questa Abilità non può avere anche l'Abilità Frenzy.",
+    "source_page": "A-9"
   },
   "Sidestep": {
-    "description": null
+    "description": "Ogni volta che questo giocatore viene Spinto Indietro per qualsiasi motivo, anziché essere l'Allenatore avversario a scegliere dove questo giocatore viene Spinto Indietro, l'Allenatore di questo giocatore può scegliere una qualsiasi casella adiacente libera in cui questo giocatore viene Spinto Indietro. Se non ci sono caselle libere adiacenti, questa Abilità non può essere utilizzata.",
+    "source_page": "A-12"
   },
   "Shadowing": {
-    "description": null
+    "description": "Ogni volta che un giocatore avversario tenta il Dodge fuori da una casella all'interno della Zona Tackle di questo giocatore, questo giocatore può usare questa Abilità. Quando questo giocatore usa questa Abilità, tira un D6. Con un risultato di 1-3, non accade nulla. Con un risultato di 4+, questo giocatore viene immediatamente posizionato nella casella che il giocatore avversario ha lasciato libera. Questo giocatore può usare questa Abilità solo un numero di volte per Turno pari alla sua MA. Se un giocatore tenta di lasciare la Zona Tackle di più giocatori con questa Abilità contemporaneamente, solo uno di quei giocatori può usare questa Abilità.",
+    "source_page": "A-12"
   },
   "Tackle": {
-    "description": null
+    "description": "Quando un giocatore avversario tenta di Dodgiare da una casella della Zona Tackle di questo giocatore, non può usare l'Abilità Dodge. Inoltre, quando questo giocatore effettua un'Azione Blocco contro un giocatore avversario, quest'ultimo non conta come se avesse l'Abilità Dodge se viene selezionato un risultato Inciampato.",
+    "source_page": "A-13"
   },
   "Tentacles": {
-    "description": null
+    "description": "Quando un giocatore avversario tenta di Dodgiare, Saltare o Leappare via da una casella nella Zona Tackle di questo giocatore, quest'ultimo può usare questa Abilità. Quando un giocatore usa questa Abilità, tira un D6 e aggiunge la sua ST al tiro; poi sottrae la ST del giocatore avversario dal risultato. Se il risultato è 6 o superiore, o il tiro è un 6 naturale, il giocatore avversario non lascia la casella che ha tentato di lasciare e la sua attivazione termina. Se il risultato è 5 o inferiore, o il tiro è un 1 naturale, questa Abilità non ha effetto. Se un giocatore cerca di lasciare la Zona Tackle di più giocatori con questa Abilità contemporaneamente, solo uno di quei giocatori può usare questa Abilità.",
+    "source_page": "A-13"
   },
   "Pass": {
-    "description": null
+    "description": "Questo giocatore può ritirare qualsiasi Test Abilità Passaggio fallito quando effettua un'Azione Passaggio.",
+    "source_page": "A-10"
   },
   "Stand Firm": {
-    "description": null
+    "description": "Quando questo giocatore viene Spinto Indietro durante un'Azione Blocco, inclusa una Spinta a Catena, può scegliere di non essere Spinto Indietro e rimanere invece nella sua casella attuale. Usare questa Abilità non impedirà a un giocatore con l'Abilità Frenzy di effettuare una seconda Azione Blocco, purché questo giocatore sia ancora In Piedi.",
+    "source_page": "A-12"
   },
   "Sprint": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Movimento, può tentare il Rush una volta in più rispetto a quanto normalmente gli sarebbe consentito.",
+    "source_page": "A-12"
   },
   "Sneaky Git": {
-    "description": null
+    "description": "Questo giocatore non viene Espulso quando effettua un'Azione Fallo se viene ottenuto un doppio naturale per il Tiro Armatura, a meno che l'armatura del giocatore bersaglio non sia rotta, in questo caso, questo giocatore verrà comunque Espulso normalmente.",
+    "source_page": "A-12"
   },
   "Taunt": {
-    "description": null
+    "description": "Quando un giocatore con questa Abilità viene Spinto Indietro a seguito di un'Azione Blocco effettuata contro di lui, l'Allenatore di questo giocatore può scegliere di far Seguire il giocatore avversario. Questa Abilità non può essere usata contro un giocatore avversario con il Tratto Take Root che è diventato Radicato.",
+    "source_page": "A-13"
   },
   "Two Heads": {
-    "description": null
+    "description": "Questo giocatore può applicare un modificatore di +1 al Test Agilità ogni volta che tenta di Dodgiare.",
+    "source_page": "A-14"
   },
   "Punt": {
-    "description": null
+    "description": "Questo giocatore può dichiarare un'Azione Speciale Calciare; solo un singolo giocatore può dichiarare un'Azione Speciale Calciare per Turno. Quando un giocatore dichiara un'Azione Speciale Calciare, gli è prima consentito effettuare un'Azione Movimento, sebbene non possa continuare a muovere dopo che l'Azione Speciale Calciare è stata risolta. Se dopo la sua Azione Movimento questo giocatore è in possesso della palla, può Calciarla verso il campo. Posiziona la Sagoma della Rimessa in Gioco su questo giocatore in modo che sia rivolto verso una delle due Zone di Meta o una delle due Linee Laterali. Tira un D6 per determinare la direzione in cui la palla viene calciata, e poi un secondo D6 per determinare di quante caselle in quella direzione si sposterà la palla. Se questo giocatore ha l'Abilità Kick, può ritirare il tiro di uno o entrambi questi dadi, anche se deve decidere se ritirare il tiro della direzione o meno prima di tirare per la distanza. Se la palla atterra in una casella contenente un giocatore, allora deve tentare di Ricevere la palla, altrimenti Rimbalzerà. Quando si effettua un'Azione Speciale Calciare, non si verifica alcun Turnover se la palla si ferma a terra; Tuttavia, se dopo la risoluzione dell'Azione Speciale Calciare la palla è in possesso di un giocatore avversario o tra la Folla, si verifica un Turnover.",
+    "source_page": "A-11"
   },
   "Strong Arm": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Lanciare un Compagno di Squadra, può applicare un modificatore di +1 al Test Abilità Passaggio. Un giocatore senza il Tratto Throw Team-mate non può avere questa Abilità.",
+    "source_page": "A-12"
   },
   "Sure Feet": {
-    "description": null
+    "description": "Una volta per Turno, questo giocatore può ritirare il tiro di un singolo D6 quando tenta di usare il Rush.",
+    "source_page": "A-12"
   },
   "Violent Innovator": {
-    "description": null
+    "description": "Se un giocatore avversario subisce una Ferita a seguito di un'Azione Speciale da lui effettuata, quest'ultimo guadagnerà SPP per aver causato una Ferita, come appropriato. Un giocatore può avere questa Abilità solo se possiede un Tratto che gli consente di effettuare un'Azione Speciale.",
+    "source_page": "A-14"
   },
   "Wrestle": {
-    "description": null
+    "description": "Quando questo giocatore effettua un'Azione Blocco, o è il bersaglio di un'Azione Blocco, se viene selezionato il risultato Entrambi a Terra, questo giocatore può scegliere di usare questa Abilità. In tal caso, entrambi i giocatori nell'Azione Blocco vengono Posizionati Proni, indipendentemente da qualsiasi altra Abilità che possano possedere.",
+    "source_page": "A-14"
   },
   "Very Long Legs": {
-    "description": null
+    "description": "Questo giocatore può applicare un modificatore di +1 al Test Agilità ogni volta che tenta di Saltare o Leappare, e può applicare un modificatore di +2 al Test Agilità ogni volta che tenta di Intercettare la palla. Inoltre, questo giocatore ignora l'Abilità Cloud Burster.",
+    "source_page": "A-14"
   },
   "Safe Pass": {
-    "description": null
+    "description": "Se questo giocatore ottiene un 1 naturale quando effettua un Test Abilità Passaggio, non si verificherà un Passaggio Fumble. Invece, il giocatore mantiene il possesso della palla e la sua attivazione termina immediatamente. Non si verifica alcun Turnover.",
+    "source_page": "A-11"
   },
   "Thick Skull": {
-    "description": null
+    "description": "Quando questo giocatore effettua un Tiro Infortunio, verrà messo KO solo con un 9; un 8 sarà considerato un risultato Stunnato. Se questo giocatore ha anche il Tratto Stunty, verrà messo KO solo con un 8; un 7 sarà considerato un risultato Stunnato.",
+    "source_page": "A-13"
+  },
+  "Always Hungry": {
+    "description": "Ogni volta che questo giocatore effettua un'Azione Lanciare un Compagno di Squadra, prima di effettuare il Test Abilità Passaggio, deve tirare un D6. Con un 2+, può continuare con l'Azione Lanciare un Compagno di Squadra normalmente. Con un 1, il giocatore tenterà di mangiare il suo compagno di squadra - deve tirare un altro D6. Con un 2+, il compagno di squadra si divincola e l'Azione Lanciare un Compagno di Squadra risulterà automaticamente in un Lancio Fumble. Con un 1, il giocatore mangerà il suo compagno di squadra - rimuoverlo immediatamente dal Roster di Squadra. Non è possibile usare il Medico per cercare di salvarlo e non è possibile effettuare Tiri Rigenerazione. Se il compagno di squadra era in possesso della palla, questa Rimbalzerà dalla casella occupata da questo giocatore. Si verifica quindi un Turnover.",
+    "source_page": "A-3"
+  },
+  "Animal Savagery": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la sua azione deve tirare un D6. Può applicare un modificatore di +2 al tiro se ha dichiarato un'Azione Blocco o un'Azione Blitz. Con un 4+, il giocatore può effettuare l'azione dichiarata normalmente. Con un risultato di 1-3, questo giocatore attacca uno dei suoi compagni di squadra. Scegli un compagno di squadra In Piedi adiacente a questo giocatore; il giocatore scelto viene immediatamente Atterrato. Questo non causerà un Turnover a meno che il giocatore non fosse in possesso della palla. Se questo giocatore ha l'Abilità Claws o Mighty Blow, deve usarle quando effettua il Tiro Armatura per il giocatore Atterrato. Se questo giocatore ottiene un 1-3 e non ci sono compagni di squadra In Piedi adiacenti a lui, allora è Distratto.",
+    "source_page": "A-3"
+  },
+  "Animosity (Goblin)": {
+    "description": "Ogni volta che questo giocatore tenta di effettuare un'Azione Passaggio o un'Azione Hand-off a un compagno di squadra con la stessa Keyword di quello mostrato tra parentesi, tira un D6. Con un risultato di 1, il giocatore si rifiuta di effettuare l'azione e la sua attivazione termina immediatamente. Alcuni giocatori potrebbero avere il Tratto Animosity (all), nel qual caso applicheranno questa regola a tutti i loro compagni di squadra, indipendentemente dalla Keyword in loro possesso.",
+    "source_page": "A-3"
+  },
+  "Animosity (all)": {
+    "description": "Ogni volta che questo giocatore tenta di effettuare un'Azione Passaggio o un'Azione Hand-off a un compagno di squadra con la stessa Keyword di quello mostrato tra parentesi, tira un D6. Con un risultato di 1, il giocatore si rifiuta di effettuare l'azione e la sua attivazione termina immediatamente. Alcuni giocatori potrebbero avere il Tratto Animosity (all), nel qual caso applicheranno questa regola a tutti i loro compagni di squadra, indipendentemente dalla Keyword in loro possesso.",
+    "source_page": "A-3"
+  },
+  "Ball & Chain": {
+    "description": "Quando questo giocatore viene attivato, l'unica azione che può dichiarare è un'Azione Speciale Ball & Chain; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando un giocatore effettua un'Azione Speciale Ball & Chain, posiziona la Sagoma della Rimessa in Gioco sopra questo giocatore in modo che sia rivolto verso una delle due Zone di Meta o una delle due Linee Laterali. Quindi tira un D6 e sposta questo giocatore nella casella indicata dalla Sagoma della Rimessa in Gioco. Un giocatore che si muove in questo modo non deve effettuare un Test Agilità per Dodgiare dalla Zona Tackle di un altro giocatore; passerà automaticamente. I giocatori avversari non possono usare le Abilità Shadowing o Tentacles contro un giocatore che effettua un'Azione Speciale Ball & Chain. Chomped non impedisce il movimento di Ball & Chain. • Se questa mossa porta questo giocatore fuori dal campo, rischierà di essere Infortunato dalla Folla. • Se questa mossa porta questo giocatore in una casella contenente un giocatore In Piedi (di entrambe le squadre), effettua automaticamente un'Azione Blocco contro quel giocatore; questa Azione Blocco ignorerà l'Abilità Foul Appearance. Se si tratta di un compagno di squadra, l'Allenatore di questo giocatore sceglierà quale risultato applicare dopo aver lanciato i Dadi Blocco. • Se questa mossa porta questo giocatore in una casella contenente un giocatore Prono o Stunnato, quel giocatore viene Spinto Indietro e viene effettuato un Tiro Armatura contro di lui. • Se questa mossa porta questo giocatore in una casella contenente la palla, questa Rimbalzerà immediatamente. Questo non causerà un Turnover. Un giocatore che effettua un'Azione Speciale Ball & Chain può muovere di un certo numero di caselle fino alla sua MA. Può fare il Rush, ma se ottiene un 1, si muoverà nella casella normalmente per primo, incluso effettuare qualsiasi Azione Blocco, Spintonare qualsiasi giocatore o far Rimbalzare la palla, prima di Cadere a Terra nella casella in cui si è mosso. Se questo giocatore viene Atterrato, Cade a Terra o Posizionato Prono per qualsiasi motivo, effettua immediatamente un Tiro Infortunio per lui, considerando qualsiasi risultato Stunnato come KO. Un giocatore con questo Tratto non può avere nessuna delle seguenti Abilità: Diving Tackle, Eye Gouge, Frenzy, Grab, Hit and Run, Leap, Multiple Block, On the Ball, Shadowing, Steady Footing. ad esempio: Il Fanatico ha il Tratto Ball & Chain e ha dichiarato un'Azione Speciale Ball & Chain. Posiziona la Sagoma della Rimessa in Gioco rivolta verso la Zona di Meta avversaria e tira un D6, ottenendo un 1 e muovendosi nello spazio come mostrato. Quindi desidera muoversi di nuovo e punta la Sagoma della Rimessa in Gioco verso la Linea Laterale in fondo al campo, questa volta ottenendo un 3 e muovendosi come mostrato. Quando si sposta il Fanatico in una casella contenente un giocatore avversario, effettuerà immediatamente un'Azione Blocco contro di lui, che in questo caso risulta in Colpito. Per l'ultimo punto di MA del Fanatico, posiziona la Sagoma della Rimessa in Gioco rivolta verso la Zona di Meta avversaria ancora una volta, e questa volta ottiene un 5. Questo fa sì che il Fanatico si sposti nella casella di un giocatore avversario a terra, e quindi viene Spinto Indietro immediatamente ed effettua un Tiro Armatura per lui. Se il Fanatico desidera continuare a muoversi, deve tentare di usare il Rush.",
+    "source_page": "A-3–A-4"
+  },
+  "Bloodlust (2+)": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la propria azione, deve tirare un D6, aggiungendo 1 al tiro se ha dichiarato un'Azione Blocco o un'Azione Blitz. Se ottiene un risultato uguale o superiore al numero indicato tra parentesi, può attivare normalmente. Se il giocatore ottiene un risultato inferiore al numero indicato tra parentesi, o ottiene un 1 naturale, può continuare la sua attivazione normalmente, sebbene possa modificare l'azione dichiarata in un'Azione Movimento, se lo desidera. Se il giocatore ha dichiarato un'Azione che può essere effettuata solo una volta per Turno (come un'Azione Blitz), questa conterà comunque come un'unica Azione Blitz per quel Turno. Al termine della sua attivazione, questo giocatore può mordere un compagno di squadra Thrall Lineman adiacente, indipendentemente dallo status del Thrall Lineman. In tal caso, effettua immediatamente un Tiro Infortunio per il Thrall Lineman, considerando qualsiasi risultato di Ferita come Gravemente Ferito (Badly Hurt); questo non causerà un Turnover a meno che il Thrall Lineman non fosse in possesso della palla. Se questo giocatore non morde un Thrall Lineman per qualsiasi motivo, si verifica un Turnover, il giocatore diventa Distratto e lascerà cadere immediatamente la palla se la stava tenendo. Se questo giocatore si trovava nella Zona di Meta avversaria, non viene segnato alcun Touchdown. Se un giocatore che ha fallito questo tiro desidera effettuare un'Azione Passaggio, un'Azione Hand-off o segnare, deve mordere un Thrall Lineman prima di effettuare l'Azione o segnare.",
+    "source_page": "A-4"
+  },
+  "Bloodlust (3+)": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la propria azione, deve tirare un D6, aggiungendo 1 al tiro se ha dichiarato un'Azione Blocco o un'Azione Blitz. Se ottiene un risultato uguale o superiore al numero indicato tra parentesi, può attivare normalmente. Se il giocatore ottiene un risultato inferiore al numero indicato tra parentesi, o ottiene un 1 naturale, può continuare la sua attivazione normalmente, sebbene possa modificare l'azione dichiarata in un'Azione Movimento, se lo desidera. Se il giocatore ha dichiarato un'Azione che può essere effettuata solo una volta per Turno (come un'Azione Blitz), questa conterà comunque come un'unica Azione Blitz per quel Turno. Al termine della sua attivazione, questo giocatore può mordere un compagno di squadra Thrall Lineman adiacente, indipendentemente dallo status del Thrall Lineman. In tal caso, effettua immediatamente un Tiro Infortunio per il Thrall Lineman, considerando qualsiasi risultato di Ferita come Gravemente Ferito (Badly Hurt); questo non causerà un Turnover a meno che il Thrall Lineman non fosse in possesso della palla. Se questo giocatore non morde un Thrall Lineman per qualsiasi motivo, si verifica un Turnover, il giocatore diventa Distratto e lascerà cadere immediatamente la palla se la stava tenendo. Se questo giocatore si trovava nella Zona di Meta avversaria, non viene segnato alcun Touchdown. Se un giocatore che ha fallito questo tiro desidera effettuare un'Azione Passaggio, un'Azione Hand-off o segnare, deve mordere un Thrall Lineman prima di effettuare l'Azione o segnare.",
+    "source_page": "A-4"
+  },
+  "Bombardier": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Lanciare una Bomba; solo un giocatore può dichiarare questa Azione Speciale per Turno. Quando un giocatore effettua un'Azione Speciale Lanciare una Bomba, lancia una bomba nello stesso modo in cui effettuerebbe un'Azione Passaggio, seguendo tutte le normali regole per un'Azione Passaggio. Sebbene questa non sia un'Azione Passaggio in sé, tutte le Abilità o i Tratti che entrano in gioco quando un giocatore effettua un'Azione Passaggio si applicheranno anche a un'Azione Speciale Lanciare una Bomba, ad eccezione dell'Abilità On the Ball. Un giocatore che ha dichiarato un'Azione Speciale Lanciare una Bomba non può effettuare un'Azione Movimento prima di lanciare la bomba. Se in qualsiasi momento una bomba si ferma a terra, esploderà immediatamente in quella casella. Se una bomba viene persa come Fumble dal lanciatore, o lasciata cadere quando un giocatore tenta di Riceverla, non Rimbalzerà ed esploderà invece nella casella di quel giocatore. Quando una bomba esplode, qualsiasi giocatore nella casella in cui è esplosa viene colpito dall'esplosione. Inoltre, tira un D6 per ogni giocatore adiacente alla casella in cui è esplosa la bomba. Con un risultato di 4+, vengono colpiti dall'esplosione. Qualsiasi giocatore In Piedi colpito dall'esplosione viene immediatamente Atterrato. Inoltre, effettua un Tiro Armatura per qualsiasi giocatore Prono o Stunnato colpito dall'esplosione. Se un giocatore Riceve o Intercetta con successo una bomba lanciata, il giocatore che ha catturato la bomba deve immediatamente lanciarla di nuovo, seguendo le stesse regole per effettuare un'Azione Speciale Lanciare una Bomba descritte sopra. ad esempio: Bomma ha dichiarato un'Azione Speciale Lanciare una Bomba e ha dichiarato la casella contenente il Bretonnian Squire come casella bersaglio di un Passaggio Corto. Il Bomma effettua il Test Abilità Passaggio, ottenendo un 5 e ottenendo un Passaggio Accurato. Dato che non ci sono avversari sotto il Lanciometro, non c'è alcun tentativo di Intercettare la bomba, che atterra nella casella del Bretonnian Squire che deve cercare di Riceverla. il Bretonnian Squire tira un 4 per Ricevere la bomba, che è un successo. Poiché il Bretonnian Squire ha preso la bomba, deve immediatamente lanciarla di nuovo. Sfortunatamente, il Bretonnian Squire tira un 1 e sbaglia il tiro, facendola esplodere nella sua casella.",
+    "source_page": "A-4–A-5"
+  },
+  "Bone Head": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la sua Azione deve tirare un D6. Con un risultato di 2+, il giocatore può effettuare l'Azione dichiarata normalmente. Con un risultato di 1, il giocatore diventa Distratto.",
+    "source_page": "A-5"
+  },
+  "Bonehead": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la sua Azione deve tirare un D6. Con un risultato di 2+, il giocatore può effettuare l'Azione dichiarata normalmente. Con un risultato di 1, il giocatore diventa Distratto.",
+    "source_page": "A-5"
+  },
+  "Breathe Fire": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Sputare Fuoco; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando un giocatore effettua un'Azione Speciale Sputare Fuoco, può scegliere un giocatore avversario In Piedi che sta Marcando e tirare un D6, applicando un modificatore di -1 se il bersaglio ha una ST pari o superiore a 5. Con un risultato di 1, il giocatore che sputa fuoco viene immediatamente Atterrato. Con un risultato di 2-3, non accade nulla. Con un risultato di 4+, il giocatore avversario viene immediatamente Posizionato Prono. Se il tiro è un 6 naturale, il giocatore avversario viene invece Atterrato. Dopo che l'Azione Speciale Sputare Fuoco è stata risolta, l'attivazione di questo giocatore termina immediatamente. Questo giocatore può usare l'Azione Speciale Sputare Fuoco per sostituire l'Azione Blocco effettuata come parte di un'Azione Blitz, se lo desidera, sebbene la sua attivazione terminerà comunque non appena avrà effettuato l'Azione Speciale Sputare Fuoco.",
+    "source_page": "A-5"
+  },
+  "Chainsaw": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Chainsaw; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando un giocatore effettua un'Azione Speciale Chainsaw, tira un D6. Con 2+, questo giocatore può immediatamente effettuare un Tiro Armatura contro un giocatore avversario adiacente, applicando un modificatore di +3 al Tiro Armatura. Con 1, la Motosega avrà un Contraccolpo e questo giocatore verrà invece Atterrato. Se questo giocatore viene Atterrato o Cade a Terra per qualsiasi motivo, indipendentemente da come si è verificato, viene applicato un modificatore di +3, quando l'Allenatore avversario effettua un Tiro Armatura per questo giocatore. Questo modificatore di +3 deve essere sempre applicato. Se lo desidera, questo giocatore può anche usare la sua motosega per effettuare un'Azione Fallo, nel qual caso può applicare un modificatore di +3 quando effettua il Tiro Armatura per il giocatore avversario. Dovrà comunque tirare per il Contraccolpo come di consueto. Se lo desidera, questo giocatore può usare l'Azione Speciale Chainsaw per sostituire l'Azione Blocco effettuata come parte di un'Azione Blitz, anche se la sua attivazione terminerà non appena avrà effettuato l'Azione Speciale Chainsaw.",
+    "source_page": "A-6"
+  },
+  "Decay": {
+    "description": "Applica un modificatore di +1 a qualsiasi Tiro Ferita effettuato contro questo giocatore.",
+    "source_page": "A-6"
+  },
+  "Drunkard": {
+    "description": "Questo giocatore applica un modificatore -1 al test ogni volta che tenta il Rush.",
+    "source_page": "A-7"
+  },
+  "Hatred (Troll)": {
+    "description": "Ogni volta che questo giocatore effettua un'Azione Blocco contro un giocatore con la stessa Keyword indicata tra parentesi, questo giocatore può ritirare un singolo risultato Giocatore a Terra.",
+    "source_page": "A-8"
+  },
+  "Hypnotic Gaze": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Hypnotic Gaze; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando un giocatore dichiara un'Azione Speciale Hypnotic Gaze, gli è prima consentito effettuare un'Azione Movimento, sebbene non possa continuare a muovere dopo aver tentato l'Azione Speciale Hypnotic Gaze. Quando un giocatore effettua un'Azione Speciale Hypnotic Gaze, seleziona un giocatore avversario In Piedi adiacente a sé e tira un D6. Con un risultato di 1-2, non accade nulla e l'attivazione di questo giocatore termina immediatamente. Con un risultato di 3+, il giocatore avversario selezionato diventa Distratto e l'attivazione di questo giocatore termina immediatamente.",
+    "source_page": "A-8"
+  },
+  "Insignificant": {
+    "description": "Quando si crea un Roster di Squadra, non è possibile includere più giocatori con questo Tratto rispetto ai giocatori senza questo Tratto.",
+    "source_page": "A-8"
+  },
+  "Jump up": {
+    "description": "Questa Abilità può essere utilizzata mentre un giocatore è Prono. Un giocatore Prono con questa Abilità può rialzarsi gratuitamente senza dover spendere 3 caselle di movimento per farlo. Inoltre, un giocatore Prono con questa Abilità può dichiarare un'Azione Blocco mentre è Prono. In tal caso, deve effettuare un Test Agilità, applicando un modificatore di +1 al risultato. Se il Test Agilità viene superato, può immediatamente rialzarsi ed effettuare l'Azione Blocco. Se il Test Agilità viene llito, il giocatore rimane Prono e la sua attivazione termina immediatamente.",
+    "source_page": "A-8"
+  },
+  "Kick Team-mate": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Calciare un Compagno di Squadra; solo un giocatore può dichiarare questa Azione Speciale per Turno. Un'Azione Speciale Calciare un Compagno di Squadra funziona esattamente come un'Azione Lanciare un Compagno di Squadra, con le seguenti eccezioni: Effettuare un'Azione Speciale Calciare un Compagno di Squadra non conta come Azione Lanciare un Compagno di Squadra per il Turno, quindi una squadra può effettuare sia un'Azione Speciale Calciare un Compagno di Squadra che un'Azione Lanciare un Compagno di Squadra nello stesso Turno, se lo desidera. Invece, se un'Azione Speciale Calciare un Compagno di Squadra ottiene un risultato di un Lancio Fumble, effettua immediatamente un Tiro Infortunio per il compagno di squadra calciato, considerando qualsiasi risultato Stunnato come KO. Se il giocatore calciato stava tenendo la palla in mano, questa Rimbalzerà dalla casella in cui si trovava. Qualsiasi Abilità o Tratto che entra in gioco quando un giocatore effettua un'Azione Lanciare un Compagno di Squadra si applicherà anche all'Azione Speciale Calciare un Compagno di Squadra. Questo giocatore guadagnerà anche SPP allo stesso modo di un'Azione Lanciare un Compagno di Squadra.",
+    "source_page": "A-8"
+  },
+  "Loner (3+)": {
+    "description": "Ogni volta che questo giocatore desidera utilizzare un Re-roll di Squadra, deve tirare un D6. Se ottiene un risultato uguale o superiore al numero mostrato tra parentesi, può utilizzare il Re-roll di Squadra normalmente. Se ottiene un risultato inferiore al numero mostrato tra parentesi, non può rilanciare i dadi e il Re-roll di Squadra viene perso esattamente come se fosse stato utilizzato.",
+    "source_page": "A-9"
+  },
+  "Loner (4+)": {
+    "description": "Ogni volta che questo giocatore desidera utilizzare un Re-roll di Squadra, deve tirare un D6. Se ottiene un risultato uguale o superiore al numero mostrato tra parentesi, può utilizzare il Re-roll di Squadra normalmente. Se ottiene un risultato inferiore al numero mostrato tra parentesi, non può rilanciare i dadi e il Re-roll di Squadra viene perso esattamente come se fosse stato utilizzato.",
+    "source_page": "A-9"
+  },
+  "My Ball": {
+    "description": "Un giocatore con questo Tratto non può cedere volontariamente la palla quando ne è in possesso, e quindi non può dichiarare Azioni Passaggio, Azioni Hand-off o usare qualsiasi altra Abilità o Tratto che gli consenta di cedere il possesso della palla. L'unico modo in cui può perdere il possesso della palla è essere Atterrato, Piazzato Prono, Cadere a Terra o per effetto di un'Abilità, Tratto o una Regola Speciale di un modello avversario.",
+    "source_page": "A-9"
+  },
+  "No Ball": {
+    "description": "Un giocatore con questo Tratto non può mai avere il possesso della palla. Se a questo giocatore fosse richiesto di tentare di Ricevere o Raccogliere la palla, fallirà automaticamente come se avesse ottenuto un 1 naturale. Un giocatore con questo Tratto non può tentare di Intercettare un Passaggio.",
+    "source_page": "A-10"
+  },
+  "Pick-me-up": {
+    "description": "Alla fine di ogni Turno avversario, tira un D6 per ogni compagno di squadra Prono entro 3 caselle da uno o più giocatori In Piedi con questo Tratto. Con un risultato di 5+, il giocatore Prono può immediatamente alzare. Se un giocatore con questo Tratto si alza in piedi a causa dell'uso di questo Tratto da parte di un compagno di squadra, non può usare questo Tratto durante lo stesso Turno.",
+    "source_page": "A-10"
+  },
+  "Plague Ridden": {
+    "description": "Una volta per partita, quando un giocatore con questo Tratto causa una Ferita contro un giocatore avversario a seguito di un'Azione Blocco, e quel giocatore subisce un risultato Morto sul suo Tiro Ferita e non viene salvato da un Medico, puoi immediatamente aggiungere un nuovo giocatore Lineman al tuo Roster di Squadra e posizionato nello Spazio Riserve. Questo potrebbe far sì che la tua squadra abbia più di 16 giocatori per il resto della partita. Durante la Sequenza Post-partita, questo giocatore può essere ingaggiato allo stesso modo di qualsiasi Giocatore Vagabondo (Journeymen). Questo Tratto non può essere usato contro giocatori Big Guy o giocatori con i Tratti Decay, Regeneration o Stunty.",
+    "source_page": "A-10"
+  },
+  "Pogo": {
+    "description": "Durante il movimento, un giocatore con questo Tratto può tentare di effettuare un Salto con il Bastone Pogo in una singola casella adiacente, indipendentemente da ciò che si trova nella casella. Il Pogo funziona allo stesso modo del Salto, con l'eccezione che il giocatore che effettua il Salto con il Bastone Pogo può ignorare tutti i modificatori negativi che riceverebbe Saltando. Un giocatore con questo Tratto non può avere anche l'Abilità Leap.",
+    "source_page": "A-10"
+  },
+  "Projectile Vomit": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Projectile Vomit; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando questo giocatore effettua un'Azione Speciale Projectile Vomit, seleziona un giocatore avversario In Piedi adiacente a questo giocatore e tira un D6. Con un 2+, questo giocatore vomita sul suo bersaglio; effettua un Tiro Armatura per il giocatore selezionato. Questo Tiro Armatura non può essere modificato in alcun modo. Se l'armatura del giocatore è rotta, effettua un Tiro Infortunio per lui, altrimenti non succede nulla. Con un 1, questo giocatore si ricopre di bile acida; effettua un Tiro Armatura per se stesso. Questo Tiro Armatura non può essere modificato in alcun modo. Se l'armatura di questo giocatore è rotta, effettua un Tiro Infortunio per se stesso, altrimenti non succede nulla. Questo giocatore può usare l'Azione Speciale Projectile Vomit per sostituire l'Azione Blocco effettuata come parte di un'Azione Blitz, se lo desidera, sebbene la sua attivazione terminerà comunque non appena avrà effettuato l'Azione Speciale Projectile Vomit.",
+    "source_page": "A-11"
+  },
+  "Really Stupid": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la sua Azione, deve tirare un D6. Può applicare un modificatore di +2 al tiro se ha compagni di squadra In Piedi adiacenti a sé che non sono Distratti e non hanno il Tratto Really Stupid. Con un risultato di 4+, il giocatore può effettuare l'Azione dichiarata normalmente. Con un risultato di 1-3, questo giocatore diventa Distratto.",
+    "source_page": "A-11"
+  },
+  "Regeneration": {
+    "description": "Ogni volta che questo giocatore subisce una Ferita, prima di effettuare il Tiro Ferita per lui, tira un D6. Con un risultato di 1-3, questo giocatore subisce la Ferita; effettua il Tiro Ferita normalmente. Con un risultato di 4+, questo giocatore si rigenera e ignora la Ferita (anche se tutti i SPP guadagnati per aver causato la Ferita vengono comunque guadagnati) e viene invece piazzato nello Spazio Riserve della sua squadra.",
+    "source_page": "A-11"
+  },
+  "Right Stuff": {
+    "description": "Questo giocatore può essere lanciato da un compagno di squadra con il Tratto Throw Team-mate, anche se questo giocatore è Prono.",
+    "source_page": "A-11"
+  },
+  "Secret Weapon": {
+    "description": "Al termine di un Drive a cui ha preso parte questo giocatore, anche se non è in campo al termine del Drive, viene Espulso per aver commesso un Fallo.",
+    "source_page": "A-12"
+  },
+  "Stab": {
+    "description": "Quando questo giocatore viene attivato, può dichiarare un'Azione Speciale Stab; non c'è limite al numero di giocatori che possono dichiarare questa Azione Speciale ogni Turno. Quando questo giocatore effettua un'Azione Speciale Stab, seleziona un giocatore avversario In Piedi adiacente a questo giocatore ed effettua un Tiro Armatura per il giocatore selezionato. Questo Tiro Armatura non può essere modificato in alcun modo. Se l'armatura del giocatore è rotta, effettua un Tiro Infortunio per lui, altrimenti non succede nulla. Questo giocatore può usare l'Azione Speciale Stab per sostituire l'Azione Blocco effettuata come parte di un'Azione Blitz, se lo desidera, sebbene la sua attivazione terminerà comunque non appena avrà effettuato l'Azione Speciale Stab.",
+    "source_page": "A-12"
+  },
+  "Stunty": {
+    "description": "Quando questo giocatore tenta di Dodgiare, non subisce alcun modificatore negativo al suo Test Agilità per essere Marcato dai giocatori avversari. Inoltre, questo giocatore applica un modificatore di -1 al Test Agilità quando tenta di Intercettare la palla. Un giocatore con questo Tratto è più soggetto a infortuni, quindi se viene effettuato un Tiro Infortunio per lui, tirare sulla Tabella degli Infortuni Stunty.",
+    "source_page": "A-12"
+  },
+  "Swoop": {
+    "description": "Quando questo giocatore viene lanciato usando un'Azione Lanciare un Compagno di Squadra, può scegliere di non Disperdere prima di atterrare normalmente. In tal caso, posiziona la Sagoma della Rimessa in Gioco sopra questo giocatore in modo che sia rivolto verso una delle due Zone di Meta o una delle due Linee Laterali. Tira un D6 per determinare la direzione in cui si muoverà questo giocatore, e poi un secondo D6 per determinare di quante caselle si muoverà in quella direzione. Inoltre, se sceglie di non Disperdere normalmente, questo giocatore può ritirare il Test Agilità quando tenta di atterrare.",
+    "source_page": "A-13"
+  },
+  "Take Root": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la sua Azione, se è In Piedi deve tirare un D6. Con un 2+, il giocatore può effettuare l'Azione dichiarata normalmente. Con un 1, il giocatore diventa Radicato. Mentre è Radicato, un giocatore non può effettuare Azioni Movimento, non può Seguire dopo aver effettuato un'Azione Blocco, non può essere Spinto Indietro e non può lasciare la sua casella attuale per nessun motivo, ad eccezione di subire un KO o subire una Ferita. Un giocatore Radicato cesserà immediatamente di essere Radicato al termine di un Drive, o se viene Atterrato o Posizionato Prono.",
+    "source_page": "A-13"
+  },
+  "Throw Team-mate": {
+    "description": "Questo giocatore può dichiarare l'Azione Lanciare un Compagno di Squadra come descritto a pagina 37.",
+    "source_page": "A-13"
+  },
+  "Timmm-ber!": {
+    "description": "Se questo giocatore ha una MA pari o inferiore a 2 e tenta di rialzarsi, applica un modificatore di +1 al tiro per rialzarsi per ogni compagno di squadra In Piedi Libero adiacente a questo giocatore. Un tiro di 1 naturale fallirà comunque normalmente.",
+    "source_page": "A-13"
+  },
+  "Titchy": {
+    "description": "Un giocatore con questo Tratto può applicare un modificatore di +1 al Test Agilità quando tenta di Dodgiare. Tuttavia, quando un giocatore avversario tenta di Dodgiare in una casella all'interno della sua Zona Tackle, questo giocatore non applicherà un modificatore di -1 al Test Agilità del giocatore avversario per aver Marcato il giocatore avversario.",
+    "source_page": "A-13"
+  },
+  "Trickster": {
+    "description": "Ogni volta che un giocatore avversario tenta di effettuare un'Azione Blocco o un'Azione Speciale che prende di mira direttamente questo giocatore (ad eccezione di un'Azione Blocco causata dall'Azione Speciale Ball & Chain), questo giocatore può usare questo Tratto. Prima di determinare quanti dadi vengono lanciati, questo giocatore può essere riposizionato in qualsiasi altra casella non occupata adiacente al giocatore che effettua l'Azione. L'Azione si svolge quindi normalmente. Se il giocatore che usa questo Tratto è in possesso della palla e si posiziona nella Zona di Meta avversaria, l'Azione verrà comunque risolta completamente prima che venga risolto qualsiasi Touchdown. Se questo giocatore usa questo Tratto per essere posizionato sulla palla, può tentare di Raccoglierla prima che vengano lanciati i dadi.",
+    "source_page": "A-14"
+  },
+  "Unchannelled Fury": {
+    "description": "Ogni volta che questo giocatore viene attivato, dopo aver dichiarato la sua Azione, deve tirare un D6. Può applicare un modificatore di +2 al tiro se ha dichiarato un'Azione Blocco o un'Azione Blitz. Con un risultato di 4+, il giocatore può effettuare l'Azione dichiarata normalmente. Con un risultato di 1-3, questo giocatore si infuria in modo incoerente, ma non succede nulla di concreto. La sua attivazione termina immediatamente.",
+    "source_page": "A-14"
+  },
+  "Unsteady": {
+    "description": "Questo giocatore non può dichiarare Azioni Mettere al Sicuro la Palla.",
+    "source_page": "A-14"
   }
 }

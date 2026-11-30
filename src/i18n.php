@@ -28,6 +28,10 @@ function skill_description(string $originalName): ?string {
     }
     return null;
 }
+function skill_source_page(string $originalName): ?string {
+    $page=i18n_catalog('it','skills')[$originalName]['source_page']??null;
+    return is_string($page) && $page!==''?$page:null;
+}
 function localized_skill(string $originalName): array {
     return ['name'=>$originalName,'description'=>skill_description($originalName)];
 }

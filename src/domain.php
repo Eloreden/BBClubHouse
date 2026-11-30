@@ -112,17 +112,28 @@ function schedule_plan_digest(array $teams,array $plan,string $key):string {
 }
 function standings(array $teams, array $matches): array {
     $rows = [];
-    foreach ($teams as $t) $rows[$t['id']] = ['name'=>$t['name'],'played'=>0,'points'=>0,'for'=>0,'against'=>0];
+    foreach ($teams as $t) $rows[$t['id']] = ['name'=>$t['name'],'played'=>0,'points'=>0,'for'=>0,'against'=>0,'cas_for'=>0,'cas_against'=>0,'cas_complete'=>true];
     foreach ($matches as $m) {
         if ($m['home_score'] === null) continue;
         $h = &$rows[$m['home_id']]; $a = &$rows[$m['away_id']];
         $hs = (int)$m['home_score']; $as = (int)$m['away_score'];
         $h['played']++; $a['played']++; $h['for'] += $hs; $h['against'] += $as;
         $a['for'] += $as; $a['against'] += $hs;
+        if (isset($m['home_cas_for'], $m['home_cas_against'], $m['away_cas_for'], $m['away_cas_against'])) {
+            $h['cas_for'] += (int)$m['home_cas_for']; $h['cas_against'] += (int)$m['home_cas_against'];
+            $a['cas_for'] += (int)$m['away_cas_for']; $a['cas_against'] += (int)$m['away_cas_against'];
+        } else {
+            $h['cas_complete'] = $a['cas_complete'] = false;
+        }
         $h['points'] += $hs > $as ? 3 : ($hs === $as ? 1 : 0);
         $a['points'] += $as > $hs ? 3 : ($hs === $as ? 1 : 0);
         unset($h, $a);
     }
+    foreach ($rows as &$row) {
+        if (!$row['cas_complete']) $row['cas_for'] = $row['cas_against'] = null;
+        unset($row['cas_complete']);
+    }
+    unset($row);
     usort($rows, fn($a,$b) => [$b['points'],$b['for']-$b['against'],$b['for']] <=> [$a['points'],$a['for']-$a['against'],$a['for']] ?: strcmp($a['name'],$b['name']));
     return $rows;
 }

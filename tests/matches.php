@@ -3,6 +3,9 @@ require dirname(__DIR__).'/src/match-domain.php';
 require dirname(__DIR__).'/src/match-store.php';
 function check(bool $ok,string $name):void{if(!$ok)throw new RuntimeException($name);}
 function denied(callable $f,string $name):void{try{$f();}catch(DomainException){return;}throw new RuntimeException('Expected rejection: '.$name);}
+$casReport=['document'=>['h_p1_cas'=>2,'h_p1_injury_count'=>1,'h_p2_cas'=>1,'h_p2_injury_count'=>3,'h_star_bomber_cas'=>3,'a_p7_cas'=>4,'a_p7_injury_count'=>2],
+ 'snapshot'=>['h'=>['state'=>['players'=>[1=>[],2=>[]]],'stars'=>['bomber'=>[]]],'a'=>['state'=>['players'=>[7=>[]]],'stars'=>[]]]];
+check(match_report_casualties($casReport)===['h'=>['for'=>6,'against'=>4],'a'=>['for'=>4,'against'=>2]],'Casualty inferte e subite dal referto, inclusi gli Star Player');
 $r=roster_data()['Orc'];$s=new_team_state();
 for($i=1;$i<=12;$i++)$s=team_apply($s,$r,'hire',['position'=>0,'name'=>'Player '.$i,'number'=>$i],true,false);
 $s['phase']='ready';$s['players'][12]['status']='mng';

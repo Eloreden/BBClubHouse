@@ -29,7 +29,7 @@ On systems with Bash, `bash bin/start-local.sh` checks the database and creates 
 - Public and private leagues. Each league has a unique random six-character sharing code. The creator manages their league without gaining privileges in other leagues.
 - Self-service team enrollment, limited to one coach per league.
 - Single or double round-robin schedules, including byes when the number of teams is odd. Enrollment closure and schedule creation are atomic.
-- Match results applied after both coaches confirm the report, or after direct approval by the league organizer. Standings use 3/1/0 points, touchdown difference, and touchdowns scored. Earlier results remain available in read-only form.
+- Match results applied after both coaches confirm the report, or after direct approval by the league organizer. Standings use 3/1/0 points, touchdown difference, and touchdowns scored. They also show casualties inflicted from player and Star Player match events, and casualties suffered from the post-match injury counts. Matches with a score but no detailed closed report show an unavailable casualty total. Earlier results remain available in read-only form.
 - Public leagues appear in listings. Private leagues are accessible through their sharing code or link. Only the organizer sees the code on the league page. Detailed match reports and revision history are limited to the coaches involved and the organizer.
 
 These are application choices for the prototype, not statements of Blood Bowl rules. Player profiles and prices are bundled in local catalogs. The High Elf roster uses the project's separate 2026 editorial update.
@@ -61,7 +61,7 @@ Open a team from its name on the home or league page. The `team.php` page suppor
 - Local catalogs with 31 rosters and 72 Skills. The catalog includes the May 2026 corrections for Chaos Renegade Ogre, Dwarf Runner, Altern Forest Treeman, and Orc Goblin Lineman. High Elf 2026 is marked as a separate editorial update.
 - A draft with a 1,000,000 gp budget, purchases and removals with refunds, unique shirt numbers, positional limits, and shared Big Guy limits. A team needs 11 to 16 players before it can be confirmed, enrolled, or used to start a league.
 - Staff purchases, initial Dedicated Fans, and team rerolls at double cost after confirmation. In-season dismissals have no refund, must leave at least 11 available players, and cannot remove rerolls.
-- Profiles, Skills and Traits, available SPP, up to six advancements, rising costs, Elite Skills, eligible categories, and key incompatibilities and prerequisites. Players enter D6 and D8 results, which remain stored with spent SPP.
+- Profiles, Skills and Traits with hover and keyboard-focus descriptions from the project V1.2 appendix (printed pages A-3–A-14), available SPP, up to six advancements, rising costs, Elite Skills, eligible categories, and key incompatibilities and prerequisites. Players enter D6 and D8 results, which remain stored with spent SPP.
 - Permanent and recurring injuries, MNG, manual return after a missed match, death, temporary retirement, and an archive of removed players. Characteristic limits and a maximum of two increases per characteristic are enforced.
 - TV/CTV, Low Cost Linemen, Brawlin' Brutes, and Team Captain.
 - Organizer entries for SPP events, injury results, treasury adjustments, and Dedicated Fans, with a required reason. Coaches cannot award themselves SPP or money unless they are also the organizer.
