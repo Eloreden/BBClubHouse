@@ -18,6 +18,7 @@ AGENTS.md
 
 # Local credentials
 /.aws/
+/.secrets/
 
 # Local-only notes and tools
 DEPLOY-*.md
