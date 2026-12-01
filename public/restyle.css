@@ -29,6 +29,21 @@ label input,label select,label textarea{color:var(--ink);letter-spacing:0;text-t
 .eyebrow{color:var(--accent)!important;text-transform:uppercase;letter-spacing:3px}
 table th{background:#1b1611;color:var(--accent);font-size:12px;letter-spacing:1px;text-transform:uppercase}
 table td{color:var(--ink)}.match{border-color:var(--line)}
+.league-schedule .round-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.round-card{min-width:0;padding:18px;border:1px solid #554538;border-radius:8px;background:#2b231c}
+.round-card:nth-child(even){background:#34291f;border-color:#604c3b}
+.round-card h3{margin:0 0 8px;padding:0 0 14px;border-bottom:1px solid #66513e;color:var(--accent);font-size:28px;font-weight:900;letter-spacing:1.2px;text-align:center;text-transform:uppercase}
+.round-match{padding:10px 0}.round-match+.round-match{border-top:1px solid #544437}
+.round-match-main{display:grid;grid-template-columns:minmax(0,1fr) 142px 80px;gap:10px;align-items:center;min-height:48px}
+.round-match-teams{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.2;overflow-wrap:anywhere}.round-match-names{min-width:0}.round-match-teams .vs{margin:0 5px;color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase}
+.round-match-toggle{display:inline-grid;flex:none;place-items:center;vertical-align:middle;width:25px;height:25px;padding:0;border:1px solid #85705b;border-radius:4px;background:transparent;box-shadow:none;color:var(--accent);font-size:16px;line-height:1}
+.round-match-toggle::before{content:'▾';transition:transform .15s}.round-match-toggle[aria-expanded="true"]::before{transform:rotate(180deg)}
+.round-match-toggle:hover:not(:disabled){background:#4b3929;border-color:var(--accent)}.round-match-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.round-match-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 8px;border-color:#785d42;background:#3a2c20;font-size:13px;line-height:1.1;text-align:center}
+.round-match-score{grid-column:3;text-align:right;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.2}
+.match-events{margin-top:8px;padding:8px 11px;border-left:2px solid var(--accent);border-radius:0 5px 5px 0;background:rgba(0,0,0,.18);font-size:14px;overflow-wrap:anywhere}.match-events[hidden]{display:none}.match-events p{margin:4px 0}
+@media(max-width:980px){.league-schedule .round-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.round-card{padding:14px}.round-match-main{grid-template-columns:minmax(0,1fr) 78px;grid-template-areas:'teams score' 'link score';gap:7px}.round-match-teams{grid-area:teams}.round-match-link{grid-area:link;justify-self:start}.round-match-score{grid-area:score;grid-column:auto}.round-card h3{font-size:25px}}
 .player-skills{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:max-content}.player-skills-detail{margin:12px 0}.skill-chip{display:inline-block;max-width:100%;padding:3px 8px;border:1px solid #56616b;border-radius:6px;background:#38434d;color:#fff;font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap}
 .skill-chip[data-category="A"]{background:#287b46;border-color:#42a766;color:#fff}
 .skill-chip[data-category="D"]{background:#34383e;border-color:#69717a;color:#fff}
