@@ -31,7 +31,6 @@ table th{background:#1b1611;color:var(--accent);font-size:12px;letter-spacing:1p
 table td{color:var(--ink)}.match{border-color:var(--line)}
 .league-schedule .round-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .round-card{min-width:0;padding:18px;border:1px solid #554538;border-radius:8px;background:#2b231c}
-.round-card:nth-child(even){background:#34291f;border-color:#604c3b}
 .round-card h3{margin:0 0 8px;padding:0 0 14px;border-bottom:1px solid #66513e;color:var(--accent);font-size:28px;font-weight:900;letter-spacing:1.2px;text-align:center;text-transform:uppercase}
 .round-match{padding:10px 0}.round-match+.round-match{border-top:1px solid #544437}
 .round-match-main{display:grid;grid-template-columns:minmax(0,1fr) 142px 80px;gap:10px;align-items:center;min-height:48px}
