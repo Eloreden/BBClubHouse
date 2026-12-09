@@ -938,5 +938,18 @@
   "Saldo": "Balance",
   "Conferma la pre-partita e termina il gioco prima di gestire la rosa.": "Complete the pre-match phase and finish the game before managing the roster.",
   "Termina la fase di gioco per sbloccare gli acquisti post-partita.": "Finish the game phase to unlock post-match purchases.",
-  "Dopo la vincita e gli avanzamenti, completa gli ingaggi, i licenziamenti e le scelte di staff. Gli acquisti vengono pagati prima degli Errori Costosi.": "After winnings and advancements, complete player hires, dismissals and staff choices. Purchases are paid before Costly Mistakes."
+  "Dopo la vincita e gli avanzamenti, completa gli ingaggi, i licenziamenti e le scelte di staff. Gli acquisti vengono pagati prima degli Errori Costosi.": "After winnings and advancements, complete player hires, dismissals and staff choices. Purchases are paid before Costly Mistakes.",
+  "Filtra le Skill": "Filter Skills",
+  "Seleziona una o più abilità o tratti. Senza selezione sono visibili tutti.": "Select one or more Skills or Traits. With none selected, all are shown.",
+  "tabelle": "tables",
+  "voci": "entries",
+  "visibili": "visible",
+  "Glossario": "Glossary",
+  "Regole e dati di riferimento per le partite di Blood Bowl.": "Rules and reference data for Blood Bowl matches.",
+  "Consulta i roster disponibili nel catalogo ClubHouse.": "Browse the rosters available in the ClubHouse catalog.",
+  "Le Abilità e i Tratti mantengono i nomi inglesi. Seleziona un nome per leggere la sua descrizione.": "Skills and Traits keep their English names. Select a name to read its description.",
+  "Tabelle di consultazione delle regole, escluse le tabelle dei roster.": "Rules reference tables, excluding roster tables.",
+  "Sequenza Pre-partita in ordine. I passaggi 3 e 4 si applicano alle Partite di Lega.": "Pre-match steps in order. Steps 3 and 4 apply to league matches.",
+  "Sequenza Post-partita delle Partite di Lega. Completa i passaggi nell’ordine indicato.": "Post-match steps for league matches. Complete them in the listed order.",
+  "Informazioni e regole": "Information and rules"
 }

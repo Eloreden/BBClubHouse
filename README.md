@@ -124,7 +124,7 @@ The `users_nickname_unique` constraint protects against simultaneous duplicate r
 
 ## Information glossary
 
-The **Informazioni** tab contains read-only roster and Skill/Trait references, filtered rule tables, and pre-match/post-match procedure summaries. Roster and Skill data come from the same local catalogs used by team management. The table bundle in `src/information-tables.json` is generated from the V1.2 thematic files in `../consultazione/tabelle/`; after changing those sources, run `python3 scripts/build-information-tables.py` from the ClubHouse directory and include the updated JSON in the deployment. The Italian V1.0 PDF remains unchanged. The Casualty table uses the editorial D16 correction documented at printed p. 30.
+The **Informazioni** tab contains read-only roster and Skill/Trait references, filters for both Skills/Traits and rule tables, and pre-match/post-match procedure summaries. Roster and Skill data come from the same local catalogs used by team management. The table bundle in `src/information-tables.json` is generated from the V1.2 thematic files in `../consultazione/tabelle/`; after changing those sources, run `python3 scripts/build-information-tables.py` from the ClubHouse directory and include the updated JSON in the deployment. The Italian V1.0 PDF remains unchanged. The Casualty table uses the editorial D16 correction documented at printed p. 30.
 
 ## License
 
