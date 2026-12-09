@@ -1,7 +1,7 @@
 <header class="site-header">
 <a class="brand" href="index.php"><span class="brand-mark">BB</span><span class="brand-lockup"><strong>Clubhouse</strong><small><?=e(t('IL TUO CLUB · LA TUA LEGA'))?></small></span></a>
 <nav class="primary-nav" aria-label="<?=e(t('Navigazione principale'))?>" data-section="<?=e($navSection??'home')?>">
-<?php foreach(['home'=>['Home','index.php'],'leagues'=>['Leghe','index.php?view=leagues'],'teams'=>['Squadre','index.php?view=teams']] as $section=>[$label,$url]): ?>
+<?php foreach(['home'=>['Home','index.php'],'leagues'=>['Leghe','index.php?view=leagues'],'teams'=>['Squadre','index.php?view=teams'],'information'=>['Informazioni','information.php']] as $section=>[$label,$url]): ?>
 <a href="<?=e($url)?>" data-section="<?=e($section)?>"<?=($navSection??'home')===$section?' aria-current="location"':''?>><?=e(t($label))?></a>
 <?php endforeach ?>
 </nav>

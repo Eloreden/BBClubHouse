@@ -10,7 +10,7 @@ if($league && isset($_GET['code']))$_SESSION['league_access'][(int)$league['id']
 if ($leagueRequested && !$league) http_response_code(404);
 $myTeams=$me ? query('SELECT * FROM teams WHERE user_id=? ORDER BY id DESC',[$me['id']])->fetchAll() : [];
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?=e(t("Clubhouse · Blood Bowl"))?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=4"><script src="register.js" defer></script><?php if($league):?><script src="league.js?v=1" defer></script><?php endif ?></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?=e(t("Clubhouse · Blood Bowl"))?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=6"><script src="register.js" defer></script><?php if($league):?><script src="league.js?v=1" defer></script><?php endif ?></head><body>
 <?php $navSection=$league?'leagues':(in_array($_GET['view']??'home',['home','leagues','teams'],true)?($_GET['view']??'home'):'home');require dirname(__DIR__).'/src/site-header.php'; ?>
 <main>
 <?php if(isset($error)): ?><p class="notice error" role="alert"><?=e(t($error))?></p><?php endif ?>

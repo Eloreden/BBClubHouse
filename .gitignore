@@ -24,5 +24,4 @@ AGENTS.md
 DEPLOY-*.md
 bin/build-*.py
 bin/import-*.py
-bin/setup-local.sh
 database/schema-*.sql

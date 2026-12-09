@@ -1,8 +1,8 @@
 # BBClubHouse
 
-A Blood Bowl league manager built with PHP and MySQL. It has no Composer or Node dependencies. It requires PHP 8.2 or newer with PDO MySQL and mbstring, plus MySQL 8 or MariaDB with InnoDB. Use HTTPS for any installation exposed to the internet.
+A Blood Bowl league manager built with PHP and MySQL. It has no Composer or Node dependencies. The hosted application requires PHP 8.2 or newer with PDO MySQL and mbstring, plus a MySQL-compatible database with InnoDB. Use HTTPS for any installation exposed to the internet.
 
-## Quick start
+## Server installation
 
 1. Install the requirements above.
 2. Create an empty database and a dedicated user. The application user needs SELECT, INSERT, UPDATE, and DELETE permissions on that database. Import `database/schema.sql`, for example:
@@ -11,16 +11,9 @@ A Blood Bowl league manager built with PHP and MySQL. It has no Composer or Node
    mysql -u ADMIN_USER -p DATABASE_NAME < database/schema.sql
    ```
 
-3. Copy `config.example.php` to `config.php`. Replace the placeholders with your database host, name, user, and password. Set `secure_cookie` to `false` when running locally over HTTP. Git ignores `config.php`.
-4. From the repository directory, start the PHP development server:
-
-   ```bash
-   php -S 127.0.0.1:8080 -t public
-   ```
-
-5. Open http://127.0.0.1:8080 and register the first account. There are no default credentials.
-
-On systems with Bash, `bash bin/start-local.sh` checks the database and creates a private session directory before starting the server. For an internet-facing installation, use HTTPS and set `secure_cookie` to `true`.
+3. Copy `config.example.php` to `config.php` on the server. Replace the placeholders with your database host, name, user, and password. Git ignores `config.php`.
+4. Configure the web server to serve `public/` over HTTPS. Keep `config.php`, `src/`, and `locales/` outside the document root, and set `secure_cookie` to `true`.
+5. Open the hosted site and register the first account. There are no default credentials.
 
 ## Features
 
@@ -67,7 +60,7 @@ Open a team from its name on the home or league page. The `team.php` page suppor
 - Organizer entries for SPP events, injury results, treasury adjustments, and Dedicated Fans, with a required reason. Coaches cannot award themselves SPP or money unless they are also the organizer.
 - A history showing the actor, reason, and state before and after each change. Transactions and revision checks prevent partial changes and overwrites from stale pages.
 
-For an existing database, run `bash bin/migrate-teams.sh` from the repository directory. It creates a backup and adds two tables without deleting accounts or teams; it requires local sudo access. In other environments, back up the database and apply `database/migrations/002-team-management.sql`. Existing teams start as drafts without players because the earlier application did not store a roster.
+For an existing database, back it up and apply `database/migrations/002-team-management.sql`. This adds two tables without deleting accounts or teams. Existing teams start as drafts without players because the earlier application did not store a roster.
 
 Run `php tests/teams.php` for roster rules, budgets, ownership, shirt numbers, staff, shared limits, the captain, SPP, advancements, injuries, and CTV.
 
@@ -87,7 +80,7 @@ Settlement runs in a transaction, and rosters remain locked from report opening 
 
 Eligible Star Players can be chosen during pre-match inducements, subject to the inducement budget. A Star Player retained by one team cannot be hired by another team in the same league. Retained Star Players participate automatically, count toward TV/CTV, and occupy roster slots. Before final confirmation, each coach chooses whether to retain or release each one. Retention charges the **full cost** in advance from treasury after income and Expensive Mistakes. If funds are insufficient, the player is removed when the report is approved and the summary explains why. Their touchdowns and casualties appear in the report, but they receive no SPP or MVP. Retention is a league rule requested for this application.
 
-For databases already updated through migration 005, run `bash bin/migrate-match-workflow.sh` from the repository directory. It creates a backup and requires local sudo access. In other environments, back up the database and apply `database/migrations/006-match-workflow.sql`. Installations older than migration 005 must apply that migration first. Fresh installations already have the required columns. Run `php tests/matches.php` and `python3 tests/matches-http.py`; the HTTP test uses an isolated temporary database.
+For databases already updated through migration 005, back up the database and apply `database/migrations/006-match-workflow.sql`. Installations older than migration 005 must apply that migration first. Fresh installations already have the required columns. Run `php tests/matches.php` and `python3 tests/matches-http.py`; the HTTP test uses an isolated temporary database.
 
 ## Operational limits
 
@@ -115,9 +108,9 @@ Run `php tests/i18n.php`. No database migration is needed.
 
 ## Remembered login
 
-Apply `bash bin/migrate-login.sh` to an existing database from the repository directory. The script backs up the database before adding `remembered_logins`. In other environments, apply `database/migrations/003-remember-login.sql`. Without this table, ordinary sessions still work.
+Back up an existing database and apply `database/migrations/003-remember-login.sql` to add `remembered_logins`. Without this table, ordinary sessions still work.
 
-Login and registration issue a `clubhouse_remember` cookie valid for 90 days, renewed on each valid authenticated request. Existing sessions also receive it after migration. The cookie contains a selector and a random 256-bit secret, not an email address or password. The database stores a SHA-256 hash of the secret. A password fingerprint invalidates tokens after a password change. A valid token can restore a lost PHP session while regenerating the session ID and CSRF token. Logout revokes the device token and clears the cookie. Devices have independent tokens. HTTPS with `secure_cookie=true` is required for internet-facing use; HttpOnly, SameSite=Lax, and path=/ are always set. Local HTTP development needs `secure_cookie=false`.
+Login and registration issue a `clubhouse_remember` cookie valid for 90 days, renewed on each valid authenticated request. Existing sessions also receive it after migration. The cookie contains a selector and a random 256-bit secret, not an email address or password. The database stores a SHA-256 hash of the secret. A password fingerprint invalidates tokens after a password change. A valid token can restore a lost PHP session while regenerating the session ID and CSRF token. Logout revokes the device token and clears the cookie. Devices have independent tokens. HTTPS with `secure_cookie=true` is required for internet-facing use; HttpOnly, SameSite=Lax, and path=/ are always set.
 
 A token expires after 90 days without site use. Deleting the cookie or logging out requires a new login. Renewal happens during use, not while a device is offline. Expired tokens are removed when new tokens are issued.
 
@@ -125,9 +118,13 @@ Run `php tests/remember-login.php` for token duration, formatting, hashing, expi
 
 ## Nickname login
 
-Login and registration require a coach name or nickname and a password; email is no longer required. Existing email addresses remain stored. Apply `bash bin/migrate-nickname.sh` once to an existing database. It makes a backup and requires local sudo access. In other environments, back up the database and apply `database/migrations/004-nickname-login.sql`. Fresh installations already include the change. Registration is blocked until migration is complete.
+Login and registration require a coach name or nickname and a password; email is no longer required. Existing email addresses remain stored. Back up an existing database and apply `database/migrations/004-nickname-login.sql` once. Fresh installations already include the change. Registration is blocked until migration is complete.
 
 The `users_nickname_unique` constraint protects against simultaneous duplicate registrations. Its generated key trims surrounding whitespace and ignores case. The `utf8mb4_unicode_ci` collation also considers some accented variants equivalent. Login uses the same comparison. If duplicate names already exist, the ALTER fails without renaming or deleting accounts; resolve the duplicates before retrying. Passwords, teams, and remembered-login tokens remain unchanged.
+
+## Information glossary
+
+The **Informazioni** tab contains read-only roster and Skill/Trait references, filtered rule tables, and pre-match/post-match procedure summaries. Roster and Skill data come from the same local catalogs used by team management. The table bundle in `src/information-tables.json` is generated from the V1.2 thematic files in `../consultazione/tabelle/`; after changing those sources, run `python3 scripts/build-information-tables.py` from the ClubHouse directory and include the updated JSON in the deployment. The Italian V1.0 PDF remains unchanged. The Casualty table uses the editorial D16 correction documented at printed p. 30.
 
 ## License
 

@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "caratteristiche-massimo-e-minimo",
+    "title": "Caratteristiche — massimo e minimo",
+    "page": "12",
+    "headers": [
+      "caratteristica",
+      "ma",
+      "st",
+      "ag",
+      "pa",
+      "av"
+    ],
+    "rows": [
+      [
+        "MASSIMO",
+        "9",
+        "8",
+        "1+",
+        "1+",
+        "11+"
+      ],
+      [
+        "MINIMO",
+        "1",
+        "1",
+        "6+",
+        "6+",
+        "3+"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-condizioni-meteo",
+    "title": "Tabella — condizioni meteo",
+    "page": "16",
+    "headers": [
+      "2d6",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "2",
+        "caldo soffocante (sweltering heat)<br>Alla fine di ogni Drive, mentre questa Condizione Meteo<br>è in vigore, un Allenatore tira un D3 e ogni Allenatore<br>seleziona casualmente quel numero dei propri giocatori<br>che erano in campo al termine del Drive. I giocatori<br>selezionati vengono piazzati nello Spazio delle Riserve<br>e non possono essere schierati in campo per il Drive<br>successivo."
+      ],
+      [
+        "3",
+        "molto soleggiato (very sunny)<br>Ogni volta che un giocatore effettua un Test Abilità<br>Passaggio, applica un modificatore di -1 al tiro."
+      ],
+      [
+        "4-10",
+        "condizioni perfette (perfect conditions)<br>Non ci sono effetti collaterali."
+      ],
+      [
+        "11",
+        "pioggia battente (pouring rain)<br>Ogni volta che un giocatore tenta di Raccogliere o<br>Ricevere la palla, o di Intercettare un'Azione Passaggio,<br>subisce un modificatore di -1 al tiro."
+      ],
+      [
+        "12",
+        "bufera di neve (blizzard)<br>Ogni volta che un giocatore tenta di effettuare il Rush<br>applica un modificatore aggiuntivo di -1 al tiro. Inoltre,<br>quando un giocatore effettua un'Azione Passaggio, può<br>tentare solo un Passaggio Rapido o un Passaggio Corto."
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-eventi-kick-off",
+    "title": "Tabella — eventi kick-off",
+    "page": "18",
+    "headers": [
+      "2d6",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "2",
+        "chiama l'arbitro (get the ref)<br>Ogni squadra riceve immediatamente una Mazzetta gratuita. Questa Mazzetta deve essere utilizzata entro la fine della partita,<br>altrimenti verrà persa."
+      ],
+      [
+        "3",
+        "tempo scaduto (time-out)<br>Se il Segnalino Turno della squadra che calcia è al turno 6, 7 o 8 del tempo, sposta indietro di uno spazio il Segnalino Turno di<br>entrambe le squadre. Altrimenti, sposta in avanti di uno spazio il Segnalino Turno di entrambe le squadre."
+      ],
+      [
+        "4",
+        "difesa solida (solid defence)<br>L'Allenatore della squadra che calcia seleziona fino a D3+3 giocatori Liberi della propria squadra. I giocatori selezionati vengono<br>quindi rischierati nuovamente seguendo tutte le consuete restrizioni per la preparazione della squadra."
+      ],
+      [
+        "5",
+        "calcio alto (high kick)<br>Un giocatore Libero della squadra che riceve può essere posizionato immediatamente nella casella in cui sta per atterrare la<br>palla."
+      ],
+      [
+        "6",
+        "tifosi scatenati (cheering fans)<br>Entrambi gli Allenatori tirano un D6 e sommano il numero di Cheerleader presenti nella loro Squadra. La prima Azione Blocco<br>effettuata durante il turno successivo dall'Allenatore con il risultato più alto riceve un’Assistenza Offensiva addizionale. Se<br>entrambi gli Allenatori ottengono lo stesso risultato, entrambi riceveranno questo beneficio durante il loro turno successivo."
+      ],
+      [
+        "7",
+        "allenamento brillante (brilliant coaching)<br>Entrambi gli Allenatori tirano un D6 e sommano il numero di Assistenti Allenatori presenti nella loro Squadra. L'Allenatore con<br>il totale più alto, o entrambi gli Allenatori in caso di pareggio, ottengono immediatamente un Re-roll di Squadra gratuito per il<br>Drive in corso. Se questo Re-roll di Squadra gratuito non è stato utilizzato entro la fine del Drive, è perso."
+      ],
+      [
+        "8",
+        "cambiamento del tempo (changing weather)<br>Effettua immediatamente un nuovo tiro sulla Tabella delle Condizioni Meteo. Se il nuovo risultato è Condizioni Perfette, la palla<br>si Disperderà (3) in aria prima di atterrare."
+      ],
+      [
+        "9",
+        "scatto rapido (quick snap)<br>L'Allenatore della squadra che riceve seleziona fino a D3+3 giocatori Liberi della propria squadra. I giocatori selezionati possono<br>muoversi immediatamente di una casella in qualsiasi direzione, anche se questo li porta nella metà campo avversaria."
+      ],
+      [
+        "10",
+        "carica! (charge!)<br>L'Allenatore della squadra che calcia seleziona fino a D3+3 giocatori Liberi della propria squadra. I giocatori selezionati possono<br>quindi essere attivati uno alla volta, esattamente come se fosse il turno della loro squadra, ed effettuare un'Azione Movimento<br>gratuita. Uno dei giocatori selezionati può invece effettuare un'Azione Blitz gratuita, uno può effettuare un'Azione Lanciare un<br>Compagno di Squadra gratuita e uno può effettuare un'Azione Calciare un Compagno di Squadra gratuita. Se un giocatore<br>selezionato Cade a Terra o è Atterrato durante la sua attivazione, non è possibile attivare altri giocatori selezionati e la Carica<br>termina."
+      ],
+      [
+        "11",
+        "spuntino avariato (dodgy snack)<br>Entrambi gli Allenatori tirano un D6. L'Allenatore che ha ottenuto il risultato più basso, o entrambi gli Allenatori in caso di<br>parità, sceglie a caso uno dei suoi giocatori in campo e tira un D6. Con un 2+, lo spuntino pre-drive del giocatore non è andato<br>giù bene e per tutta la durata del Drive il giocatore riduce la sua MA e AV di 1. Con un risultato di 1, lo spuntino pre-drive ha<br>manifestato un forte disaccordo con il giocatore; metti il giocatore nello Spazio delle Riserve mentre trascorre il resto del Drive<br>chiuso in bagno!"
+      ],
+      [
+        "12",
+        "invasione di campo (pitch invasion)<br>Entrambi gli Allenatori tirano un D6 e sommano il loro Fattore Tifosi. L'Allenatore che ha ottenuto il risultato più basso, o<br>entrambi gli Allenatori in caso di parità, selezionano casualmente D3 dei loro giocatori in campo. I giocatori selezionati vengono<br>immediatamente Posizionati Proni e diventano Stunnati."
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-infortuni",
+    "title": "Tabella — infortuni",
+    "page": "30",
+    "headers": [
+      "2d6",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "2-7",
+        "stunnato (stunned)<br>Il giocatore diventa immediatamente Stunnato."
+      ],
+      [
+        "8-9",
+        "ko<br>Il giocatore viene immediatamente messo KO.<br>Rimuoverlo dal campo e posizionarlo nello Spazio dei KO<br>della sua Panchina."
+      ],
+      [
+        "10-12",
+        "ferita (casualty)<br>Il giocatore subisce una Ferita. Rimuoverlo dal campo<br>e posizionarlo nello Spazio degli Infortunati della sua<br>Panchina. L'Allenatore della squadra avversaria effettua<br>quindi un Tiro Ferita contro di lui."
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-ferite",
+    "title": "Tabella — ferite",
+    "page": "30",
+    "headers": [
+      "D16",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "1-8",
+        "ferito gravemente (badly hurt)<br>Il giocatore non subisce effetti a lungo termine, salta il<br>resto della partita"
+      ],
+      [
+        "9-10",
+        "ferita seria (seriously hurt)<br>Il giocatore deve saltare la prossima partita (MNG)."
+      ],
+      [
+        "11-12",
+        "infortunio serio (serious injury)<br>il giocatore subisce un Infortunio Cronico (NI) e deve<br>saltare la prossima partita (MNG)."
+      ],
+      [
+        "13-14",
+        "infortunio permanente (lasting injury)<br>Il giocatore subisce una riduzione di Caratteristica e<br>deve saltare la prossima partita (MNG)."
+      ],
+      [
+        "15-16",
+        "morto (dead)<br>il giocatore è morto!"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": [
+      "il PDF italiano V1.0 reca «2d6» nell’intestazione. Qui è corretto in «D16», come prescrive il testo della stessa p. 30 e come richiedono i risultati 1–16. Non è una nuova errata ufficiale; il PDF resta invariato."
+    ]
+  },
+  {
+    "id": "tabella-infortuni-stunty",
+    "title": "Tabella — infortuni stunty",
+    "page": "30",
+    "headers": [
+      "2d6",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "2-6",
+        "stunnato (stunned)<br>Il giocatore diventa immediatamente Stunnato."
+      ],
+      [
+        "7-8",
+        "ko<br>Il giocatore viene immediatamente messo KO.<br>Rimuoverlo dal campo e posizionarlo nello Spazio dei KO<br>della sua Panchina."
+      ],
+      [
+        "9",
+        "ferito gravemente (badly hurt)<br>Il giocatore subisce una Ferita. Rimuoverlo dal campo<br>e posizionarlo nello Spazio degli Infortunati della sua<br>Panchina. Nelle Partite di Lega, non viene effettuato<br>alcun Tiro Ferita per lui, ma subisce automaticamente<br>il risultato Ferito Gravemente sulla Tabella delle Ferite."
+      ],
+      [
+        "10-12",
+        "ferita (casualty)<br>Il giocatore subisce una Ferita. Rimuoverlo dal campo<br>e posizionarlo nello Spazio degli Infortunati della sua<br>Panchina. L'Allenatore della squadra avversaria effettua<br>quindi un Tiro Ferita contro di lui."
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-riduzioni-di-caratteristica",
+    "title": "Tabella — riduzioni di caratteristica",
+    "page": "31",
+    "headers": [
+      "d6",
+      "infortunio<br>permanente",
+      "riduzione di<br>caratteristica"
+    ],
+    "rows": [
+      [
+        "1-2",
+        "trauma cranico",
+        "-1 AV"
+      ],
+      [
+        "3",
+        "ginocchio fracassato",
+        "-1 MA"
+      ],
+      [
+        "4",
+        "braccio rotto",
+        "+1 PA"
+      ],
+      [
+        "5",
+        "anca lussata",
+        "+1 AG"
+      ],
+      [
+        "6",
+        "spalla rotta",
+        "-1 ST"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-contestare-la-chiamata-del-fallo",
+    "title": "Tabella — contestare la chiamata del fallo",
+    "page": "32",
+    "headers": [
+      "d6",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "1",
+        "sei fuori di qui!<br>L'Arbitro non ci sta e ha Espulso anche l'Allenatore per<br>aver osato mettere in discussione la sua autorità in<br>campo! Il giocatore è comunque Espulso e l'Allenatore<br>che lo controlla non può più tentare di Contestare la<br>Chiamata del Fallo per il resto della partita."
+      ],
+      [
+        "2-5",
+        "non mi interessa!<br>L'Arbitro non è interessato alle tue argomentazioni e si<br>attiene alla sua decisione. Il giocatore viene comunque<br>Espulso."
+      ],
+      [
+        "6",
+        "beh, se la metti così...<br>Hai delle buone argomentazioni e l'Arbitro viene convinto.<br>Il giocatore viene rimesso nella casella in cui si trovava<br>e non viene Espulso, anche se viene comunque causato<br>un Turnover."
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-della-distanza-del-passaggio",
+    "title": "Tabella della Distanza del Passaggio",
+    "page": "34",
+    "headers": [],
+    "rows": [],
+    "diagram": " y\\x  0  1  2  3  4  5  6  7  8  9 10 11 12 13\n  13  B  B  B  .  .  .  .  .  .  .  .  .  .  .\n  12  B  B  B  B  B  .  .  .  .  .  .  .  .  .\n  11  B  B  B  B  B  B  B  .  .  .  .  .  .  .\n  10  L  L  L  B  B  B  B  B  B  .  .  .  .  .\n   9  L  L  L  L  L  B  B  B  B  B  .  .  .  .\n   8  L  L  L  L  L  L  L  B  B  B  B  .  .  .\n   7  L  L  L  L  L  L  L  L  B  B  B  .  .  .\n   6  S  S  S  S  L  L  L  L  L  B  B  B  .  .\n   5  S  S  S  S  S  L  L  L  L  B  B  B  .  .\n   4  S  S  S  S  S  S  L  L  L  L  B  B  B  .\n   3  Q  Q  S  S  S  S  S  L  L  L  B  B  B  .\n   2  Q  Q  Q  S  S  S  S  L  L  L  L  B  B  B\n   1  Q  Q  Q  Q  S  S  S  L  L  L  L  B  B  B\n   0  P  Q  Q  Q  S  S  S  L  L  L  L  B  B  B",
+    "caption": "Titolo redazionale tratto dal richiamo nel testo. Trascrizione delle caselle della figura: gli assi mantengono la numerazione originale. I codici sostituiscono i colori; «.» indica una casella priva di categoria colorata nella figura, non un valore numerico.",
+    "legend": "P = PASSING PLAYER; Q = QUICK PASS; S = SHORT PASS; L = LONG PASS; B = LONG BOMB.",
+    "notes": []
+  },
+  {
+    "id": "tabella-della-distanza-del-lancio-del-compagno",
+    "title": "Tabella della Distanza del Lancio del Compagno",
+    "page": "38",
+    "headers": [],
+    "rows": [],
+    "diagram": " y\\x  0  1  2  3  4  5  6\n   6  S  S  S  S  .  .  .\n   5  S  S  S  S  S  .  .\n   4  S  S  S  S  S  S  .\n   3  Q  Q  S  S  S  S  S\n   2  Q  Q  Q  S  S  S  S\n   1  Q  Q  Q  Q  S  S  S\n   0  P  Q  Q  Q  S  S  S",
+    "caption": "Titolo redazionale tratto dal richiamo nel testo. Trascrizione delle caselle della figura: gli assi mantengono la numerazione originale. I codici sostituiscono i colori; «.» indica una casella priva di categoria colorata nella figura, non un valore numerico.",
+    "legend": "P = THROWING PLAYER; Q = QUICK THROW; S = SHORT THROW.",
+    "notes": []
+  },
+  {
+    "id": "tabella-avanzamenti",
+    "title": "Tabella — avanzamenti",
+    "page": "47",
+    "headers": [
+      "",
+      "abilità primaria<br>selezionata a caso",
+      "abilità primaria<br>scelta",
+      "abilità secondaria<br>scelta",
+      "aumento di<br>caratteristica"
+    ],
+    "rows": [
+      [
+        "esperto<br>Primo Avanzamento",
+        "3 SPP",
+        "6 SPP",
+        "10 SPP",
+        "14 SPP"
+      ],
+      [
+        "veterano<br>Secondo Avanzamento",
+        "4 SPP",
+        "8 SPP",
+        "12 SPP",
+        "16 SPP"
+      ],
+      [
+        "star emergente<br>Terzo Avanzamento",
+        "6 SPP",
+        "12 SPP",
+        "16 SPP",
+        "20 SPP"
+      ],
+      [
+        "star<br>Quarto Avanzamento",
+        "8 SPP",
+        "16 SPP",
+        "20 SPP",
+        "24 SPP"
+      ],
+      [
+        "superstar<br>Quinto Avanzamento",
+        "10 SPP",
+        "20 SPP",
+        "24 SPP",
+        "28 SPP"
+      ],
+      [
+        "leggenda<br>Sesto Avanzamento",
+        "15 SPP",
+        "30 SPP",
+        "34 SPP",
+        "38 SPP"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-aumenti-di-caratteristica",
+    "title": "Tabella — aumenti di caratteristica",
+    "page": "48",
+    "headers": [
+      "d8",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "1",
+        "Aumento di Caratteristica AV di 1"
+      ],
+      [
+        "2",
+        "Aumento di Caratteristica AV o PA di 1"
+      ],
+      [
+        "3-4",
+        "Aumento di Caratteristica AV, MA o PA di 1"
+      ],
+      [
+        "5",
+        "Aumento di Caratteristica MA o PA di 1"
+      ],
+      [
+        "6",
+        "Aumento di Caratteristica AG o MA di 1"
+      ],
+      [
+        "7",
+        "Aumento di Caratteristica AG o ST di 1"
+      ],
+      [
+        "8",
+        "Aumento di Caratteristica a tua scelta di 1"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-aumenti-di-valore",
+    "title": "Tabella — aumenti di valore",
+    "page": "48",
+    "headers": [
+      "tipo di avanzamento",
+      "aumento di valore"
+    ],
+    "rows": [
+      [
+        "Abilità Primaria",
+        "+20.000 pezzi d'oro"
+      ],
+      [
+        "Abilità Secondaria",
+        "+40.000 pezzi d'oro"
+      ],
+      [
+        "+1 AV",
+        "+10.000 pezzi d'oro"
+      ],
+      [
+        "+1 MA",
+        "+20.000 pezzi d'oro"
+      ],
+      [
+        "+1 PA",
+        "+20.000 pezzi d'oro"
+      ],
+      [
+        "+1 AG",
+        "+30.000 pezzi d'oro"
+      ],
+      [
+        "+1 ST",
+        "+60.000 pezzi d'oro"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-errori-costosi",
+    "title": "Tabella — errori costosi",
+    "page": "49",
+    "headers": [
+      "d6",
+      "100.000 - 195.000<br>pezzi d'oro",
+      "200.000 - 295.000<br>pezzi d'oro",
+      "300.000 - 395.000<br>pezzi d'oro",
+      "400.000 - 495.000<br>pezzi d'oro",
+      "500.000 - 595.000<br>pezzi d'oro",
+      "600.000+<br>pezzi d'oro"
+    ],
+    "rows": [
+      [
+        "1",
+        "Incidente Minore",
+        "Incidente Minore",
+        "Incidente Grave",
+        "Incidente Grave",
+        "Catastrofe",
+        "Catastrofe"
+      ],
+      [
+        "2",
+        "Crisi Evitata",
+        "Incidente Minore",
+        "Incidente Minore",
+        "Incidente Grave",
+        "Incidente Grave",
+        "Catastrofe"
+      ],
+      [
+        "3",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Incidente Minore",
+        "Incidente Minore",
+        "Incidente Grave",
+        "Incidente Grave"
+      ],
+      [
+        "4",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Incidente Minore",
+        "Incidente Minore",
+        "Incidente Grave"
+      ],
+      [
+        "5",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Incidente Minore",
+        "Incidente Minore"
+      ],
+      [
+        "6",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Crisi Evitata",
+        "Incidente Minore"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "punti-lega-risultati",
+    "title": "Punti Lega — risultati",
+    "page": "51",
+    "headers": [
+      "",
+      ""
+    ],
+    "rows": [
+      [
+        "Vittoria",
+        "3 Punti Lega"
+      ],
+      [
+        "pareggio",
+        "1 Punto Lega"
+      ],
+      [
+        "sconfitta",
+        "0 Punti Lega"
+      ]
+    ],
+    "diagram": "",
+    "caption": "La fonte non presenta intestazioni di colonna.",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "punti-lega-punti-bonus",
+    "title": "Punti Lega — punti bonus",
+    "page": "51",
+    "headers": [
+      "",
+      ""
+    ],
+    "rows": [
+      [
+        "Segnare 3 o più Touchdown",
+        "1 Punto Lega"
+      ],
+      [
+        "Subire 0 Touchdown",
+        "1 Punto Lega"
+      ],
+      [
+        "Causare 3 o più Ferite",
+        "1 Punto Lega"
+      ]
+    ],
+    "diagram": "",
+    "caption": "La fonte non presenta intestazioni di colonna.",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-punti-abilita",
+    "title": "Tabella — punti abilità",
+    "page": "55",
+    "headers": [
+      "tier di squadra",
+      "numero di punti abilità"
+    ],
+    "rows": [
+      [
+        "Tier 1",
+        "6"
+      ],
+      [
+        "Tier 2",
+        "8"
+      ],
+      [
+        "Tier 3",
+        "9"
+      ],
+      [
+        "Tier 4",
+        "10"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": [
+      "«Abilità Aecondarie» nella nota del Tier 3, conservato."
+    ]
+  },
+  {
+    "id": "tabella-star-player",
+    "title": "Tabella — star player",
+    "page": "56",
+    "headers": [
+      "",
+      "abilità primaria<br>1 punto abilità",
+      "abilità secondaria<br>2 punti abilità",
+      "star player<br>2 punti abilità",
+      "mega-star<br>4 punti abilità"
+    ],
+    "rows": [
+      [
+        "tier 1",
+        "Nessun Limite",
+        "Massimo 1",
+        "Massimo 1",
+        "Massimo 1"
+      ],
+      [
+        "tier 2",
+        "Nessun Limite",
+        "Massimo 2",
+        "Massimo 2",
+        "Massimo 1"
+      ],
+      [
+        "tier 3",
+        "Nessun Limite",
+        "Massimo 3",
+        "Massimo 2",
+        "Massimo 1"
+      ],
+      [
+        "tier 4",
+        "Nessun Limite",
+        "Massimo 4",
+        "Massimo 2",
+        "Massimo 1"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-preghiere-per-nuffle",
+    "title": "Tabella — preghiere per nuffle",
+    "page": "59",
+    "headers": [
+      "d16",
+      "risultato"
+    ],
+    "rows": [
+      [
+        "1",
+        "botola insidiosa (treacherous trapdoor)<br>Ogni volta che un giocatore di una delle due squadre entra in una casella contenente una Botola Trappola per qualsiasi<br>motivo, tira un D6. Con un 1, la Botola Trappola si apre e il giocatore cade in essa. Effettua un Tiro Infortunio per il giocatore<br>esattamente come se fosse stato Spinto tra la Folla. Se il giocatore aveva la palla in mano, questa Rimbalzerà dalla casella<br>della Botola Trappola."
+      ],
+      [
+        "2",
+        "amici dell'arbitro (friends with the ref)<br>Ogni volta che tenti di Contestare la Chiamata del Fallo, considera ogni tiro di 5 o 6 come un risultato \"Beh, se la metti così...”."
+      ],
+      [
+        "3",
+        "stiletto<br>Seleziona casualmente un giocatore della tua squadra che sta giocando la partita. Il giocatore selezionato acquisisce il Tratto<br>Stab per tutta la durata della partita."
+      ],
+      [
+        "4",
+        "uomo di ferro (iron man)<br>Seleziona un giocatore della tua squadra che sta giocando la partita. Il giocatore selezionato migliora la sua AV di 1 (fino a un<br>massimo di 11+) per tutta la durata della partita."
+      ],
+      [
+        "5",
+        "tirapugni (knuckle dusters)<br>Seleziona un giocatore della tua squadra che sta giocando la partita. Il giocatore selezionato acquisisce l'Abilità Mighty Blow<br>per tutta la durata della partita."
+      ],
+      [
+        "6",
+        "cattive abitudini (bad habits)<br>Seleziona casualmente D3 giocatori avversari che stanno giocando la partita. I giocatori selezionati acquisiscono il Tratto Loner<br>(2+) per tutta la durata della partita."
+      ],
+      [
+        "7",
+        "scarponi unti (greasy cleats)<br>Seleziona casualmente un giocatore avversario che sta giocando la partita. Il giocatore selezionato riduce la sua MA di 1 (fino<br>a un minimo di 1) per tutta la durata della partita."
+      ],
+      [
+        "8",
+        "benedizione di nuffle (blessing of nuffle)<br>Seleziona casualmente un giocatore della tua squadra che sta giocando la partita. Il giocatore selezionato acquisisce l'Abilità<br>Pro per tutta la durata della partita."
+      ],
+      [
+        "9",
+        "talpe sotto il campo (moles under the pitch)<br>I giocatori avversari applicano un modificatore -1 al tiro quando tentano di effettuare il Rush."
+      ],
+      [
+        "10",
+        "passaggio perfetto (perfect passing)<br>Qualsiasi giocatore della tua squadra che esegue un Completo guadagnerà 2 SPP invece del solito 1."
+      ],
+      [
+        "11",
+        "presa straordinaria (dazzling catching)<br>Qualsiasi giocatore della tua squadra che Riceve la palla con successo grazie a un'Azione Passaggio guadagnerà 1 SPP."
+      ],
+      [
+        "12",
+        "interazione con i tifosi (fan interaction)<br>Se un giocatore avversario subisce una Ferita perché Spinto tra la Folla, il giocatore che lo ha Spinto tra la Folla guadagnerà 2<br>SPP."
+      ],
+      [
+        "13",
+        "fallo frenetico (fouling frenzy)<br>Qualsiasi giocatore della tua squadra che causi una Ferita a seguito di un'Azione Fallo guadagnerà 2 SPP."
+      ],
+      [
+        "14",
+        "lancio di un sasso (throw a rock)<br>Una volta per partita, all'inizio di un qualsiasi tuo Turno prima che vengano attivati i giocatori, puoi selezionare casualmente<br>un giocatore avversario in campo e tirare un D6. Con un risultato di 4+, un tifoso arrabbiato lancia un sasso e il giocatore<br>selezionato viene immediatamente Atterrato."
+      ],
+      [
+        "15",
+        "sotto esame (under scrutiny)<br>Qualsiasi giocatore avversario che compie un'Azione Fallo verrà automaticamente Espulso se rompe l'Armatura,<br>indipendentemente dal fatto che venga ottenuto un doppio naturale."
+      ],
+      [
+        "16",
+        "allenamento intensivo (intensive training)<br>Seleziona casualmente un giocatore della tua squadra che sta giocando la partita. Il giocatore selezionato acquisirà un'Abilità<br>Primaria a tua scelta per tutta la durata della partita."
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "rana-zap",
+    "title": "Rana — Zap!",
+    "page": "62",
+    "headers": [
+      "POSIZIONE",
+      "MA",
+      "ST",
+      "AG",
+      "PA",
+      "AV"
+    ],
+    "rows": [
+      [
+        "Rana<br>(Frog, Special)",
+        "5",
+        "1",
+        "2+",
+        "-",
+        "5+"
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-delle-abilita",
+    "title": "Tabella delle Abilità",
+    "page": "A-2",
+    "headers": [
+      "1° D6",
+      "2° D6",
+      "AGILITY",
+      "DEVIOUS",
+      "GENERAL",
+      "MUTATION",
+      "PASSING",
+      "STRENGTH"
+    ],
+    "rows": [
+      [
+        "1-3",
+        "1",
+        "Catch",
+        "Dirty Player",
+        "Block (E)",
+        "Big Hand",
+        "Accurate",
+        "Arm Bar"
+      ],
+      [
+        "1-3",
+        "2",
+        "Diving Catch",
+        "Eye Gouge",
+        "Dauntless",
+        "Claws",
+        "Cannoneer",
+        "Brawler"
+      ],
+      [
+        "1-3",
+        "3",
+        "Diving Tackle",
+        "Fumblerooski",
+        "Fend",
+        "Disturbing Presence*",
+        "Cloud Burster",
+        "Break Tackle"
+      ],
+      [
+        "1-3",
+        "4",
+        "Dodge (E)",
+        "Lethal Flight",
+        "Frenzy*",
+        "Extra Arms",
+        "Dump-off",
+        "Bullseye"
+      ],
+      [
+        "1-3",
+        "5",
+        "Defensive",
+        "Lone Fouler",
+        "Kick",
+        "Foul Appearance*",
+        "Give and Go",
+        "Grab"
+      ],
+      [
+        "1-3",
+        "6",
+        "Hit and Run",
+        "Pile Driver",
+        "Pro",
+        "Horns",
+        "Hail Mary Pass",
+        "Guard (E)"
+      ],
+      [
+        "4-6",
+        "1",
+        "Jump Up",
+        "Put the Boot In",
+        "Steady Footing",
+        "Iron Hard Skin",
+        "Leader",
+        "Juggernaut"
+      ],
+      [
+        "4-6",
+        "2",
+        "Leap",
+        "Quick Foul",
+        "Strip Ball",
+        "Monstrous Mouth",
+        "Nerves of Steel",
+        "Mighty Blow (E)"
+      ],
+      [
+        "4-6",
+        "3",
+        "Safe Pair of Hands",
+        "Saboteur",
+        "Sure Hands",
+        "Prehensile Tail",
+        "On the Ball",
+        "Multiple Block"
+      ],
+      [
+        "4-6",
+        "4",
+        "Sidestep",
+        "Shadowing",
+        "Tackle",
+        "Tentacles",
+        "Pass",
+        "Stand Firm"
+      ],
+      [
+        "4-6",
+        "5",
+        "Sprint",
+        "Sneaky Git",
+        "Taunt",
+        "Two Heads",
+        "Punt",
+        "Strong Arm"
+      ],
+      [
+        "4-6",
+        "6",
+        "Sure Feet",
+        "Violent Innovator",
+        "Wrestle",
+        "Very Long Legs",
+        "Safe Pass",
+        "Thick Skull"
+      ]
+    ],
+    "diagram": "",
+    "caption": "Nota di trascrizione: le celle unite «1-3» e «4-6» sono ripetute nelle sei righe corrispondenti. Gli asterischi e «(E)» sono conservati.",
+    "legend": "",
+    "notes": []
+  },
+  {
+    "id": "tabella-dei-tier",
+    "title": "Tabella dei Tier",
+    "page": "B-1",
+    "headers": [
+      "TIER 1",
+      "TIER 2",
+      "TIER 3",
+      "TIER 4"
+    ],
+    "rows": [
+      [
+        "Amazon",
+        "Bretonnian",
+        "Black Orc",
+        "Gnome"
+      ],
+      [
+        "Chaos Dwarf",
+        "Dwarf",
+        "Chaos Chosen",
+        "Goblin"
+      ],
+      [
+        "Dark Elf",
+        "Elven Union",
+        "Chaos Renegade",
+        "Halfling"
+      ],
+      [
+        "High Elf",
+        "Human",
+        "Khorne",
+        "Ogre"
+      ],
+      [
+        "Lizardmen",
+        "Imperial Nobility",
+        "Nurgle",
+        "Snotling"
+      ],
+      [
+        "Norse",
+        "Necromantic Horror",
+        "",
+        ""
+      ],
+      [
+        "Old World Alliance",
+        "Orc",
+        "",
+        ""
+      ],
+      [
+        "Underworld Denizens",
+        "Shambling Undead",
+        "",
+        ""
+      ],
+      [
+        "Wood Elf",
+        "Skaven",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Tomb Kings",
+        "",
+        ""
+      ],
+      [
+        "",
+        "Vampire",
+        "",
+        ""
+      ]
+    ],
+    "diagram": "",
+    "caption": "",
+    "legend": "",
+    "notes": [
+      "il PDF V1.0 riporta «Halfing»; la tabella qui aggiornata usa «Halfling», come la lista ufficiale maggio 2026, p. 1."
+    ]
+  }
+]

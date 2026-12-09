@@ -129,7 +129,7 @@ function mclose():void{echo '</fieldset></section>';}
 function mg(int $n):string{return number_format($n,0,',','.').' gp';}
 $names=['h'=>$m['home_name'],'a'=>$m['away_name']];
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Partita e referto'))?> · <?=e($m['home_name'])?> / <?=e($m['away_name'])?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=1"><link rel="stylesheet" href="match.css?v=6"><script src="match.js?v=14" defer></script></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Partita e referto'))?> · <?=e($m['home_name'])?> / <?=e($m['away_name'])?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=6"><link rel="stylesheet" href="match.css?v=6"><script src="match.js?v=14" defer></script></head><body>
 <?php $navSection='leagues';require dirname(__DIR__).'/src/site-header.php'; ?><main>
 <a class="back" href="index.php?league=<?=(int)$m['league_id']?>"><?=e(t('Torna alla lega'))?></a>
 <section class="hero match-hero"><p class="eyebrow"><?=e($m['league_name'])?> · <?=e(t('Giornata'))?> <?=(int)$m['round_no']?></p><h1><?=e($m['home_name'])?><span class="match-vs">vs</span><?=e($m['away_name'])?></h1><p><?=e(t('Per ogni tiro puoi inserire il risultato dei dadi fisici o scegliere Automatizza.'))?></p></section>

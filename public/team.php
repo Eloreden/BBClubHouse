@@ -68,9 +68,9 @@ function skill_chip(string $skill):string {
 }
 
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e($team['name'])?> · Clubhouse</title><link rel="stylesheet" href="style.css?v=roster-5"><link rel="stylesheet" href="restyle.css?v=5"><script defer src="team.js?v=roster-8"></script></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e($team['name'])?> · Clubhouse</title><link rel="stylesheet" href="style.css?v=roster-5"><link rel="stylesheet" href="restyle.css?v=6"><script defer src="team.js?v=roster-8"></script><script defer src="skill-tooltips.js?v=1"></script></head><body>
 <?php $navSection='teams';require dirname(__DIR__).'/src/site-header.php'; ?><main>
-<?php if(!$ready): ?><p class="notice error"><?=e(t("La gestione è pronta: va applicata la migrazione del database. Esegui"))?> <code><?=e(t("bash bin/migrate-teams.sh"))?></code> <?=e(t("nel terminale del progetto, poi ricarica."))?></p><?php endif ?>
+<?php if(!$ready): ?><p class="notice error"><?=e(t("La gestione squadre richiede un aggiornamento del database. Contatta l'amministratore del sito."))?></p><?php endif ?>
 <?php if(isset($error)):?><p role="alert" class="notice error"><?=e(t($error))?></p><?php endif ?>
 <?php if(isset($_SESSION['flash'])):?><p role="status" class="notice"><?=e(t($_SESSION['flash']))?></p><?php unset($_SESSION['flash']);endif ?>
 <?php if($busy):?><p class="notice" role="status"><strong><?=e(t('Rosa bloccata fino alla conclusione della partita.'))?></strong> <?php if($busyMode==='posthumous'):?><?=e(t('Il master della lega compilerà e convaliderà il referto postumo.'))?><?php else:?><?=e(t('Completa il referto e le conferme per sbloccare la gestione della squadra.'))?><?php endif ?> <a class="button quiet" href="match.php?id=<?=(int)$busy['match_id']?><?=in_array($busy['phase'],['post','review'],true)?'#conferme':''?>"><?=e(t(in_array($busy['phase'],['post','review'],true)?'Vai alla conferma del referto':'Apri il referto'))?></a></p><?php endif ?>

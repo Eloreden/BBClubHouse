@@ -26,7 +26,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     }catch(DomainException $ex){$error=$ex->getMessage();}
 }
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Abbinamenti obbligati'))?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=1"></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Abbinamenti obbligati'))?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=6"></head><body>
 <?php $navSection='leagues';require dirname(__DIR__).'/src/site-header.php'; ?><main>
 <a class="back" href="index.php?league=<?=(int)$leagueId?>"><?=e(t('Torna alla lega'))?></a>
 <section class="hero"><p class="eyebrow"><?=e($league['name'])?></p><h1><?=e(t('Abbinamenti obbligati'))?></h1><p><?=e(t($format==='double'?'Fissa gli incontri già giocati nell’andata. Completeremo le giornate mancanti e genereremo poi il ritorno con casa e trasferta invertite.':'Scegli gli incontri da fissare nelle giornate del campionato. Completeremo automaticamente il calendario di sola andata.'))?></p></section>
