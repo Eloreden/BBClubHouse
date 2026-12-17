@@ -29,6 +29,14 @@ label input,label select,label textarea{color:var(--ink);letter-spacing:0;text-t
 .eyebrow{color:var(--accent)!important;text-transform:uppercase;letter-spacing:3px}
 table th{background:#1b1611;color:var(--accent);font-size:12px;letter-spacing:1px;text-transform:uppercase}
 table td{color:var(--ink)}.match{border-color:var(--line)}
+.reference-card{border-top:3px solid var(--red)}
+.reference-card table{width:100%;font-size:12px}
+.reference-card th,.reference-card td{padding:8px 7px;vertical-align:top}
+.reference-card table td{min-width:54px}
+.reference-card table th:first-child,.reference-card table td:first-child{min-width:48px}
+.card-heading{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.card-heading h2,.card-heading h3{margin:0;font-size:23px;font-weight:900;text-transform:uppercase}
+@media(max-width:560px){.reference-card{padding:18px}}
 .league-schedule .round-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .round-card{min-width:0;padding:18px;border:1px solid #554538;border-radius:8px;background:#2b231c}
 .round-card h3{margin:0 0 8px;padding:0 0 14px;border-bottom:1px solid #66513e;color:var(--accent);font-size:28px;font-weight:900;letter-spacing:1.2px;text-align:center;text-transform:uppercase}

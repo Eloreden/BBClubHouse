@@ -1,5 +1,6 @@
 <?php
 $teamSummary = [];
+$journeysLabel = 'Journeymen e reclutamenti speciali';
 $staffLabels = ['rerolls'=>'Reroll', 'assistants'=>'Assistenti', 'cheerleaders'=>'Cheerleader', 'apothecary'=>'Apotecario'];
 $contractLabels = ['retained'=>'Riconfermato e pagato', 'left'=>'Ha lasciato la rosa', 'insufficient'=>'Fondi insufficienti: ha lasciato la rosa'];
 foreach (array_keys($names) as $side) {
@@ -14,18 +15,7 @@ foreach (array_keys($names) as $side) {
         $inducements[] = $item['count'].' × '.t($item['name']).' ('.mg($item['cost']).')';
     }
 
-    $journeys = [];
-    foreach (array_merge($changes['journeymen'] ?? [], $changes['special_recruits'] ?? []) as $journey) {
-        $line = $journey['name'];
-        if (!empty($journey['kind'])) {
-            $line .= ' · '.($journey['kind'] === 'undeath' ? 'Masters of Undeath' : 'Plague Ridden');
-        }
-        $line .= ' · '.t($journey['status'] === 'hired' ? 'Ingaggiato' : 'Lasciato andare');
-        if ($journey['status'] === 'hired') {
-            $line .= ' · '.mg((int)$journey['cost']);
-        }
-        $journeys[] = $line;
-    }
+    $journeys = array_merge($changes['journeymen'] ?? [], $changes['special_recruits'] ?? []);
     $staff = [];
     foreach ($changes['staff'] ?? [] as $kind => $count) {
         $staff[] = t($staffLabels[$kind]).' '.$count;
@@ -47,14 +37,16 @@ foreach (array_keys($names) as $side) {
     }
     $values = team_values($state, $rosters[$side]);
     $statusCounts = array_count_values(array_column($state['players'], 'status'));
+    $treasurySpent = (int)$snapshot['spent'];
 
     $teamSummary[$side] = [
         'Pre-partita' => [
             'Fattore Tifosi' => (int)$snapshot['factor'],
             'CTV' => mg((int)$snapshot['ctv']),
-            'Fondo cassa' => mg((int)$snapshot['petty']),
-            'Tesoreria spesa' => mg((int)$snapshot['spent']),
+            'Cassa disponibile' => mg((int)$snapshot['state']['treasury'] + $treasurySpent),
+            'Fondocassa' => mg((int)$snapshot['petty']),
             'Incentivi' => $inducements ?: t('Nessuno'),
+            'Tesoreria spesa' => mg($treasurySpent),
             'Note sugli incentivi' => $notes !== '' ? $notes : null,
         ],
         'Incassi e tifosi' => [
@@ -69,7 +61,7 @@ foreach (array_keys($names) as $side) {
             'Tesoreria prima degli Errori Costosi' => isset($result['treasury_before_expenses']) ? mg((int)$result['treasury_before_expenses']) : null,
             'Nuovi giocatori' => $changes['hired'] ?? [],
             'Giocatori licenziati' => $changes['fired'] ?? [],
-            'Journeymen e reclutamenti speciali' => $journeys,
+            $journeysLabel => $journeys,
             'Staff aggiornato' => $staff,
             'Contratti Star Player' => $contracts,
         ],
@@ -87,7 +79,7 @@ foreach (array_keys($names) as $side) {
     ];
 }
 ?>
-<div class="report-box report-overview">
+<div class="panel reference-card report-box">
     <div class="report-score">
         <strong><?=e($names['h'])?></strong>
         <strong class="report-score-number"><?=(int)$summaryOutcome['h']['score']?> : <?=(int)$summaryOutcome['a']['score']?></strong>
@@ -98,12 +90,12 @@ foreach (array_keys($names) as $side) {
         <div><dt><?=e(t('Squadra che calcia'))?></dt><dd><?=e($names[$report['snapshot']['kicking'] ?? 'h'])?></dd></div>
     </dl>
 </div>
-<div class="report-box">
+<div class="panel reference-card report-box">
     <table class="report-team-table" aria-label="<?=e(t('Confronto fra squadre'))?>">
         <colgroup><col class="report-label-column"><col><col></colgroup>
         <thead>
             <tr>
-                <td></td>
+                <th aria-hidden="true"></th>
                 <?php foreach ($names as $name): ?><th scope="col"><?=e($name)?></th><?php endforeach ?>
             </tr>
         </thead>
@@ -118,7 +110,18 @@ foreach (array_keys($names) as $side) {
                         <th scope="row"><?=e(t($label))?></th>
                         <?php foreach ([$home, $away] as $value): ?>
                             <td>
-                                <?php if (is_array($value) && $value): ?>
+                                <?php if ($label === $journeysLabel && $value): ?>
+                                    <ul>
+                                        <?php foreach ($value as $journey): $hired = $journey['status'] === 'hired'; ?>
+                                            <li>
+                                                <?=e($journey['name'])?>
+                                                <?php if (!empty($journey['kind'])): ?> · <?=e($journey['kind'] === 'undeath' ? 'Masters of Undeath' : 'Plague Ridden')?><?php endif ?>
+                                                · <strong class="report-journey-status <?=$hired ? 'is-hired' : 'is-released'?>"><?=e(t($hired ? 'Ingaggiato' : 'Lasciato andare'))?></strong>
+                                                <?php if ($hired): ?> · <?=mg((int)$journey['cost'])?><?php endif ?>
+                                            </li>
+                                        <?php endforeach ?>
+                                    </ul>
+                                <?php elseif (is_array($value) && $value): ?>
                                     <ul><?php foreach ($value as $item): ?><li><?=e($item)?></li><?php endforeach ?></ul>
                                 <?php else: ?>
                                     <?=e($value === null || $value === [] ? '—' : $value)?>
@@ -131,8 +134,8 @@ foreach (array_keys($names) as $side) {
         <?php endforeach ?>
     </table>
 </div>
-<section class="report-box" aria-labelledby="report-events-title">
-    <h3 id="report-events-title"><?=e(t('Eventi dei giocatori'))?></h3>
+<section class="panel reference-card report-box" aria-labelledby="report-events-title">
+    <div class="card-heading"><h3 id="report-events-title"><?=e(t('Eventi dei giocatori'))?></h3></div>
     <div class="scroll" tabindex="0" role="region" aria-labelledby="report-events-title">
         <table class="report-player-table">
             <thead>
@@ -203,8 +206,8 @@ foreach (array_keys($names) as $side) {
 <?php foreach (['live_notes'=>'Diario della partita', 'post_notes'=>'Note post-partita'] as $key => $label):
     if (trim($d[$key] ?? '') === '') continue;
 ?>
-    <section class="report-box report-notes">
-        <h3><?=e(t($label))?></h3>
+    <section class="panel reference-card report-box report-notes">
+        <div class="card-heading"><h3><?=e(t($label))?></h3></div>
         <p><?=nl2br(e($d[$key]))?></p>
     </section>
 <?php endforeach ?>
