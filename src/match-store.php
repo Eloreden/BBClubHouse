@@ -50,11 +50,11 @@ function match_field_phase(string $key):string {
  if(preg_match('/^(h|a)_(fans_d3|weather_d6|kick_d6|journey|spend|inducement_total|inducements|star_[12]|ind_[a-z_]+|prayer_[1-3]_d16|rookies_d3_[12]|merc_[1-3]_(position|skill))$/D',$key)||$key==='kicking')return 'pre';
  if(preg_match('/^(h|a)_(score|stall|p[0-9]+_(td|cas|completions|throws|landings|interceptions|prayer_spp)|star_[a-z0-9_]+_(td|cas))$/D',$key)||$key==='live_notes')return 'live';
  if(preg_match('/^(h|a)_p[0-9]+_advance_[1-6]_(?:type|skill|stat|category|d8|d6_[12]_[12])$/D',$key))return 'post';
- if(preg_match('/^(h|a)_(fans_post_d6|mvp_[1-6]|mvp_d6|expenses_d6|expenses_d3|safe_d6_[12]|star_[a-z0-9_]+_decision|hire_(?:[1-9]|1[0-6])_(?:position|name|number)|fire_[0-9]+|retire_[0-9]+|staff_(?:rerolls|assistants|cheerleaders|apothecary)|journey_keep_[0-9]+|p[0-9]+_(injury_count|injury(?:_[2-4])?_d16|injury(?:_[2-4])?_d6|healed(?:_[2-4])?))$/D',$key)||$key==='post_notes')return 'post';
+ if(preg_match('/^(h|a)_(fans_post_d6|mvp_(?:[1-6]|d6|mode|player)|expenses_d6|expenses_d3|safe_d6_[12]|star_[a-z0-9_]+_decision|hire_(?:[1-9]|1[0-6])_(?:position|name|number)|fire_[0-9]+|retire_[0-9]+|staff_(?:rerolls|assistants|cheerleaders|apothecary)|journey_keep_[0-9]+|p[0-9]+_(injury_count|injury(?:_[2-4])?_d16|injury(?:_[2-4])?_d6|healed(?:_[2-4])?))$/D',$key)||$key==='post_notes')return 'post';
  throw new DomainException(t('Campo del referto non valido.'));
 }
 function match_roster_input(string $key):bool {
- return preg_match('/^(h|a)_(?:fans_post_d6|mvp_[1-6]|mvp_d6|hire_|fire_|retire_|staff_|journey_keep_|p[0-9]+_injury|p[0-9]+_healed|p[0-9]+_advance_)/D',$key)===1;
+ return preg_match('/^(h|a)_(?:fans_post_d6|mvp_|hire_|fire_|retire_|staff_|journey_keep_|p[0-9]+_injury|p[0-9]+_healed|p[0-9]+_advance_)/D',$key)===1;
 }
 function match_roll_values(string $phase,string $step,array $doc,array $report):array {
  $fields=[];
@@ -82,8 +82,26 @@ function match_roll_values(string $phase,string $step,array $doc,array $report):
     }
    }
    team_assert((bool)$fields,'Indica prima quali giocatori hanno subito una ferita.');
+  }elseif($step==='mvp' || preg_match('/^mvp_([ha])$/D',$step,$mvpStep)){
+   $sides=$step==='mvp'?['h','a']:[$mvpStep[1]];
+   foreach($sides as $side){
+    $prefix=$side.'_mvp_';
+    $alreadyRolled=isset($report['roll_log']['mvp']['values'][$prefix.'d6']) || isset($report['roll_log']['mvp_'.$side]);
+    $locked=!empty($report['snapshot']['_roster_locks'][$side]);
+    $dice=match_mvp_mode($doc,$side)==='dice';
+    if($step==='mvp' && ($alreadyRolled || $locked || !$dice))continue;
+    team_assert(!$alreadyRolled,'Questo tiro è già stato automatizzato.');
+    team_assert(!$locked,'Le scelte di rosa e i risultati precedenti sono già confermati.');
+    team_assert($dice,'Seleziona il sorteggio MVP per usare il D6.');
+    $active=array_filter($report['snapshot'][$side]['state']['players'],fn($p)=>$p['status']==='active');
+    $candidates=match_mvp_candidates($doc,$side,$active);
+    foreach($candidates as $face=>$id)$fields[$prefix.$face]=$id;
+    $fields[$prefix.'mode']='dice';
+    $fields[$prefix.'d6']=random_int(1,6);
+   }
+   team_assert((bool)$fields,'Seleziona il sorteggio MVP per usare il D6.');
   }else{
-   $suffix=match($step){'mvp'=>'mvp_d6','fans_post'=>'fans_post_d6','expenses'=>'expenses_d6',default=>''};team_assert($suffix!=='','Tiro non disponibile in questa fase.');
+   $suffix=match($step){'fans_post'=>'fans_post_d6','expenses'=>'expenses_d6',default=>''};team_assert($suffix!=='','Tiro non disponibile in questa fase.');
    foreach(['h','a'] as $side){
     if($step!=='expenses' && !empty($report['snapshot']['_roster_locks'][$side]))continue;
     if($step==='expenses' && isset($report['snapshot']['_roster_banks'][$side]) && $report['snapshot']['_roster_banks'][$side]<100000)continue;
@@ -232,6 +250,9 @@ function match_mutate(int $id,array $user,array $input):array {
    }
    if(preg_match('/^(h|a)_(?:hire_|fire_|retire_|staff_|journey_keep_|p[0-9]+_advance_)/D',$key,$rosterSide) && ($doc[$key]??'')!==$value)team_assert($isMaster || (int)$user['id']===(int)$m[$rosterSide[1]==='h'?'home_user':'away_user'],'Le scelte di rosa spettano al relativo allenatore.');
    if(match_roster_input($key) && !empty($report['snapshot']['_roster_locks'][$key[0]]))team_assert(($doc[$key]??'')===$value,'Le scelte di rosa e i risultati precedenti sono già confermati.');
+   if(preg_match('/^([ha])_mvp_mode$/D',$key,$mvpSide) && isset($report['roll_log']['mvp']['values'][$mvpSide[1].'_mvp_d6'])){
+    team_assert($value==='dice','Un tiro già automatizzato non può essere modificato.');
+   }
    if(preg_match('/^(h|a)_star_([a-z0-9_]+)_decision$/D',$key,$starSide)){
     team_assert(isset($report['snapshot'][$starSide[1]]['stars'][$starSide[2]]),'Star Player non presente in questa partita.');
     if(($doc[$key]??'')!==$value)team_assert((int)$user['id']===(int)$m[$starSide[1]==='h'?'home_user':'away_user'] || (int)$user['id']===(int)$m['owner_id'],'La scelta dello Star Player spetta al suo allenatore.');

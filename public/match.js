@@ -26,7 +26,17 @@
    show(steps.indexOf(el.closest('[data-step]')));const details=el.closest('details');if(details)details.open=true;el.reportValidity();return false;
   }return true;
  }
- function apply(data){for(const el of form.querySelectorAll('input[name],select[name],textarea[name]'))if(Object.hasOwn(data,el.name))el.value=data[el.name];document.querySelectorAll('[data-advance-row]').forEach(row=>{if(data[row.dataset.prefix+'type'] && data[row.dataset.prefix+'type']!=='none'){row.hidden=false;row.querySelector('fieldset').disabled=false;}});document.querySelectorAll('[data-injury-for]').forEach(row=>revealInjuries(row.dataset.injuryFor));}
+ function apply(data){
+  for(const el of form.querySelectorAll('input[name],select[name],textarea[name]'))if(Object.hasOwn(data,el.name))el.value=data[el.name];
+  document.querySelectorAll('[data-advance-row]').forEach(row=>{if(data[row.dataset.prefix+'type'] && data[row.dataset.prefix+'type']!=='none'){row.hidden=false;row.querySelector('fieldset').disabled=false;}});
+  document.querySelectorAll('[data-injury-for]').forEach(row=>revealInjuries(row.dataset.injuryFor));
+  document.querySelectorAll('[data-mvp-side]').forEach(section=>{
+   const mode=section.querySelector('[data-mvp-mode]');
+   const prefix=section.dataset.mvpSide+'_mvp_';
+   if(!Object.hasOwn(data,mode.name) && ['d6',1,2,3,4,5,6].some(field=>data[prefix+field]))mode.value='dice';
+   syncMvp(section);
+  });
+ }
  async function save(){
   if(cfg.phase==='scheduled')return true;
   if(!cfg.editable || blocked || acting)return false;
@@ -47,6 +57,8 @@
   const ok=await request;request=null;if(ok && dirty)timer=setTimeout(save,600);return ok;
  }
  function changed(e){if(!cfg.editable||blocked||e?.target&&!e.target.name)return;
+  const mvpSection=e?.target?.closest('[data-mvp-side]');
+  if(mvpSection)syncMvp(mvpSection);
   if(e?.target?.name && /^(h|a)_(p[0-9]+|star_[a-z0-9_]+)_td$/.test(e.target.name)){
    const side=e.target.name[0],total=[...form.querySelectorAll(`input[name^="${side}_p"][name$="_td"],input[name^="${side}_star_"][name$="_td"]`)].reduce((n,el)=>n+(Number(el.value)||0),0);
    const score=form.elements.namedItem(side+'_score');if(score)score.value=total;
@@ -97,6 +109,24 @@
  const number=name=>value(name)===''?NaN:Number(value(name));
  const money=n=>new Intl.NumberFormat(document.documentElement.lang).format(n)+' gp';
  const out=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
+ function syncMvp(section){
+  const dice=section.querySelector('[data-mvp-mode]').value==='dice';
+  for(const panel of section.querySelectorAll('[data-mvp-panel]')){
+   const hidden=(panel.dataset.mvpPanel==='dice')!==dice;
+   panel.hidden=hidden;
+   panel.disabled=hidden;
+  }
+  const candidates=[...section.querySelectorAll('.match-mvp-candidates select')];
+  const seen=new Set();
+  for(const select of candidates){
+   select.setCustomValidity(select.value && seen.has(select.value)?cfg.ui.mvpDuplicate:'');
+   if(select.value)seen.add(select.value);
+  }
+  const winner=candidates[number(section.dataset.mvpSide+'_mvp_d6')-1];
+  const result=section.querySelector('[data-mvp-result]');
+  result.hidden=!dice || seen.size!==candidates.length || !winner?.value;
+  result.textContent=result.hidden?'':cfg.ui.mvpResult.replace('{player}',()=>winner.selectedOptions[0].textContent);
+ }
  function previewAdvanceRow(row){
   const prefix=row.dataset.prefix,type=row.querySelector('[data-advance-type]')?.value||'none',pendingDie=Number(row.dataset.pendingDie||0);
   const pendingRandom=type==='pending' && !!row.dataset.pendingOptions,pendingStat=type==='pending' && pendingDie>0;
@@ -121,8 +151,8 @@
  function previewCurrentSpp(){
   document.querySelectorAll('[data-current-spp]').forEach(output=>{
    const player=output.closest('[data-advance-player]'),prefix=player.dataset.advancePlayer,side=prefix[0];
-   const mvpFace=number(side+'_mvp_d6');
-   const mvp=Number.isInteger(mvpFace) && mvpFace>=1 && mvpFace<=6 && value(`${side}_mvp_${mvpFace}`)===player.dataset.sppId?4:0;
+   const mvpField=value(side+'_mvp_mode')==='dice'?value(side+'_mvp_d6'):'player';
+   const mvp=value(`${side}_mvp_${mvpField}`)===player.dataset.sppId?4:0;
    const total=Number(player.dataset.sppBase)
     +(number(prefix+'_td')||0)*Number(player.dataset.sppTd)
     +(number(prefix+'_cas')||0)*Number(player.dataset.sppCas)
@@ -257,7 +287,13 @@
  document.getElementById('step-prev').addEventListener('click',()=>show(current-1));document.getElementById('step-next').addEventListener('click',()=>show(current+1));
  document.querySelectorAll('[data-save-now]').forEach(b=>b.addEventListener('click',()=>{dirty=true;cache();save();}));
  document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action,b.dataset.side?{side:b.dataset.side}:{})));
- document.querySelectorAll('[data-roll]').forEach(b=>b.addEventListener('click',()=>action('roll',{step:b.dataset.roll})));
+ document.querySelectorAll('[data-roll]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.hasAttribute('data-mvp-roll')){
+   const invalid=[...b.closest('[data-mvp-side]').querySelectorAll('.match-mvp-candidates select')].find(select=>!select.checkValidity());
+   if(invalid){invalid.reportValidity();return;}
+  }
+  action('roll',{step:b.dataset.roll});
+ }));
  document.querySelectorAll('[data-special-recruit]').forEach(b=>b.addEventListener('click',()=>{
   const side=b.dataset.specialRecruit,kind=b.dataset.specialKind,prefix=`special-${side}-${kind}`;
   action('special_recruit',{side,kind,source:kind==='undeath'?0:Number(document.getElementById(prefix+'-source')?.value),target:Number(document.getElementById(prefix+'-target')?.value),position:Number(document.getElementById(prefix+'-position')?.value)});
@@ -282,6 +318,7 @@
   for(const name of Object.keys(roll.values||{})){const el=form.elements.namedItem(name);if(el){el.disabled=true;el.closest('label')?.classList.add('locked-roll');}}
  }
  document.querySelectorAll('[data-injury-for]').forEach(row=>revealInjuries(row.dataset.injuryFor));
+ document.querySelectorAll('[data-mvp-side]').forEach(syncMvp);
  form.querySelectorAll('[name$="_injury_count"]').forEach(el=>el.addEventListener('change',()=>revealInjuries(el.name.replace(/_injury_count$/,''))));
  const hashStep=({'#conferme':'review','#referto':'report'})[location.hash]||location.hash.slice(1);
  if(hashStep){const index=steps.findIndex(s=>s.dataset.step===hashStep);if(index>=0 && available(steps[index].dataset.phase))current=index;}

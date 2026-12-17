@@ -11,7 +11,8 @@ $brutes=str_contains($r['special'],"Brawlin' Brutes");
 $tdSpp=$brutes?2:3;$casSpp=$brutes?3:2;
 $completionSpp=in_array(10,$report['snapshot'][$side]['inducements']['items']['prayers']['rolls']??[],true)?2:1;
 $mvpFace=(int)($d[$side.'_mvp_d6']??0);
-$mvpSpp=$mvpFace>=1 && $mvpFace<=6 && (string)($d[$side.'_mvp_'.$mvpFace]??'')===(string)$pid?4:0;
+$mvpPlayer=match_mvp_mode($d,$side)==='direct'?($d[$side.'_mvp_player']??''):($d[$side.'_mvp_'.$mvpFace]??'');
+$mvpSpp=(string)$mvpPlayer===(string)$pid?4:0;
 $currentSpp=(int)$p['spp']+(int)($d[$sppPrefix.'_td']??0)*$tdSpp+(int)($d[$sppPrefix.'_cas']??0)*$casSpp
  +(int)($d[$sppPrefix.'_completions']??0)*$completionSpp+(int)($d[$sppPrefix.'_throws']??0)
  +(int)($d[$sppPrefix.'_interceptions']??0)*2+(int)($d[$sppPrefix.'_landings']??0)

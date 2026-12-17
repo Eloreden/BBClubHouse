@@ -50,6 +50,8 @@ if($hasStars)$navSteps['stars']='13 · Star Player';
 $navSteps['review']=$hasStars?'14 · Conferme':'13 · Conferme';$navSteps['final']=$hasStars?'15 · Riepilogo':'14 · Riepilogo';
 $ui=[
  'weather'=>array_map('t',['Caldo soffocante','Molto soleggiato','Condizioni perfette','Pioggia battente','Bufera di neve']),'ctv'=>t('CTV con Journeymen'),'fund'=>t('Fondo cassa'),'budget'=>t('Budget incentivi'),'inducementCost'=>t('Costo selezionato'),'remaining'=>t('Disponibile'),'winnings'=>t('Incasso previsto'),'postCash'=>t('Cassa residua'),'postWinnings'=>t('Vincita della partita'),'postSpend'=>t('Acquisti post-partita'),'postBalance'=>t('Saldo'),'bankBeforeExpenses'=>t('Tesoreria prima degli Errori Costosi'),'expenseKinds'=>array_map('t',['Crisi evitata','Incidente minore','Incidente grave','Catastrofe']),'extraDice'=>t('Inserisci i dadi aggiuntivi richiesti.'),'finalBank'=>t('Tesoreria dopo gli Errori Costosi'),'noRoll'=>t('Nessun tiro necessario'),'starCanStay'=>t('Può restare: costo anticipato'),'starMustLeave'=>t('Fondi insufficienti: lascerà la rosa'),'starLeaves'=>t('Lascerà la rosa'),
+ 'mvpDuplicate'=>t('Seleziona sei candidati MVP diversi.'),
+ 'mvpResult'=>t('MVP estratto · {player}'),
  'rolledSkills'=>t('Abilità estratte'),'allowedStats'=>t('Caratteristiche consentite'),'invalidSkillRoll'=>t('Un tiro indica un’abilità già posseduta o incompatibile: ritira quel risultato.'),'journeyPrice'=>t('Costo per mantenere il giocatore'),
  'saved'=>t('Bozza salvata nel browser e sul server.'),'local'=>t('Bozza salvata sul dispositivo. Sincronizzazione in corso…'),
  'offline'=>t('Server non raggiungibile. Bozza conservata sul dispositivo: riproveremo automaticamente.'),
@@ -129,7 +131,7 @@ function mclose():void{echo '</fieldset></section>';}
 function mg(int $n):string{return number_format($n,0,',','.').' gp';}
 $names=['h'=>$m['home_name'],'a'=>$m['away_name']];
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Partita e referto'))?> · <?=e($m['home_name'])?> / <?=e($m['away_name'])?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=6"><link rel="stylesheet" href="match.css?v=7"><script src="match.js?v=14" defer></script></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Partita e referto'))?> · <?=e($m['home_name'])?> / <?=e($m['away_name'])?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=6"><link rel="stylesheet" href="match.css?v=8"><script src="match.js?v=15" defer></script></head><body>
 <?php $navSection='leagues';require dirname(__DIR__).'/src/site-header.php'; ?><main>
 <a class="back" href="index.php?league=<?=(int)$m['league_id']?>"><?=e(t('Torna alla lega'))?></a>
 <section class="hero match-hero"><p class="eyebrow"><?=e($m['league_name'])?> · <?=e(t('Giornata'))?> <?=(int)$m['round_no']?></p><h1><?=e($m['home_name'])?><span class="match-vs">vs</span><?=e($m['away_name'])?></h1><p><?=e(t('Per ogni tiro puoi inserire il risultato dei dadi fisici o scegliere Automatizza.'))?></p></section>
@@ -182,7 +184,51 @@ for($ix=1;$ix<=4;$ix++):$suffix=$ix===1?'':'_'.$ix;$injuryKey=$prefix.'_injury'.
 </div>
 <?php if($phase==='post'):?><button type="button" class="quiet" data-roll="casualties"><?=e(t('Automatizza le ferite indicate'))?></button><?php endif ?>
 <?php mclose();
- mopen('awards','post','Incassi, tifosi e MVP');?><p><?=e(t('Gli incassi si calcolano dai Fattori Tifosi, dai touchdown e dallo Stallo. In caso di vittoria o sconfitta inserisci il D6 per i Tifosi Sfegatati; in pareggio non serve. Per MVP assegna sei giocatori diversi alle facce del D6, poi inserisci il tiro effettuato.'))?></p><div class="grid"><?php foreach($names as $side=>$name):$choices=[];foreach(($report['snapshot'][$side]['state']??$states[$side])['players'] as $pid=>$p)if($p['status']==='active')$choices[$pid]='#'.$p['number'].' '.$p['name'];?><div><h3><?=e($name)?></h3><output id="<?=$side?>-winnings"></output><?php mdie($side.'_fans_post_d6','Tifosi Sfegatati: D6',6,false);for($i=1;$i<=6;$i++)ms($side.'_mvp_'.$i,t('Candidato MVP · faccia {face}',['face'=>$i]),$choices);mdie($side.'_mvp_d6','MVP: risultato D6',6);?></div><?php endforeach ?></div><p><?=e(t('La convalida registra risultato, SPP, incassi, tifosi e infortuni una sola volta. I giocatori che hanno saltato questa partita rientrano; i nuovi MNG salteranno la prossima.'))?></p><?php if($phase==='post'):?><button type="button" class="quiet" data-roll="mvp"><?=e(t('Automatizza i D6 MVP'))?></button> <button type="button" class="quiet" data-roll="fans_post"><?=e(t('Automatizza i D6 dei tifosi'))?></button><?php endif ?><?php mclose();
+ mopen('awards','post','Incassi, tifosi e MVP');?>
+<div class="grid match-awards">
+<?php foreach($names as $side=>$name):
+    $choices=[];
+    foreach(($report['snapshot'][$side]['state']??$states[$side])['players'] as $pid=>$player){
+        if($player['status']==='active')$choices[$pid]='#'.$player['number'].' '.$player['name'];
+    }
+    $mvpMode=match_mvp_mode($d,$side);
+    $rolled=isset($report['roll_log']['mvp_'.$side]) || isset($report['roll_log']['mvp']['values'][$side.'_mvp_d6']);
+    $sideLocked=!empty($report['snapshot']['_roster_locks'][$side]);
+?>
+    <section class="match-award-side" data-mvp-side="<?=$side?>">
+        <h3><?=e($name)?></h3>
+        <output id="<?=$side?>-winnings"></output>
+        <fieldset <?=$sideLocked?'disabled':''?>>
+            <?php mdie($side.'_fans_post_d6','Tifosi Sfegatati: D6',6,false); ?>
+            <label>
+                <?=e(t('Assegnazione MVP'))?>
+                <select name="<?=$side?>_mvp_mode" data-mvp-mode <?=$rolled?'disabled':''?>>
+                    <option value="direct" <?=$mvpMode==='direct'?'selected':''?>><?=e(t('Assegnazione diretta'))?></option>
+                    <option value="dice" <?=$mvpMode==='dice'?'selected':''?>><?=e(t('Assegnazione automatica (D6)'))?></option>
+                </select>
+            </label>
+            <fieldset data-mvp-panel="direct" <?=$mvpMode!=='direct'?'hidden disabled':''?>>
+                <?php ms($side.'_mvp_player','Giocatore MVP',$choices); ?>
+            </fieldset>
+            <fieldset data-mvp-panel="dice" <?=$mvpMode!=='dice'?'hidden disabled':''?>>
+                <div class="stat-grid match-mvp-candidates">
+                    <?php for($face=1;$face<=6;$face++)ms($side.'_mvp_'.$face,t('Candidato MVP · faccia {face}',['face'=>$face]),$choices); ?>
+                </div>
+                <div class="match-mvp-die">
+                    <?php mdie($side.'_mvp_d6','MVP: risultato D6',6); ?>
+                    <?php if($phase==='post'): ?>
+                        <button type="button" class="quiet" data-roll="mvp_<?=$side?>" data-mvp-roll <?=$rolled?'disabled':''?>><?=e(t('Randomizza risultato'))?></button>
+                    <?php endif ?>
+                </div>
+                <output data-mvp-result aria-live="polite" hidden></output>
+            </fieldset>
+        </fieldset>
+    </section>
+<?php endforeach ?>
+</div>
+<p class="muted"><?=e(t('In caso di vittoria o sconfitta inserisci il D6 per i Tifosi Sfegatati. In pareggio il tiro si salta.'))?></p>
+<?php if($phase==='post'): ?><button type="button" class="quiet" data-roll="fans_post"><?=e(t('Automatizza i D6 dei tifosi'))?></button><?php endif ?>
+<?php mclose();
  mopen('advancements','post','Avanzamenti dei giocatori');?><p><?=e(t('Gli SPP della partita sono già conteggiati. Puoi conservarli, ma se bastano per un aumento di caratteristica devi effettuare un avanzamento. I Journeymen possono avanzare qui; se li ingaggi, pagherai anche l’aumento del loro valore.'))?></p>
 <div class="match-team-grid match-advancement-teams">
 <?php foreach($names as $side=>$name):$snapState=$report['snapshot'][$side]['state']??$states[$side];$r=$rosters[$side];$own=$comm || ($me && (int)$me['id']===(int)$m[$side==='h'?'home_user':'away_user']);$sideLocked=!empty($report['snapshot']['_roster_locks'][$side]);?>

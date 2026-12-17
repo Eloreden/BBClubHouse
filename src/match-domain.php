@@ -173,16 +173,38 @@ function match_injury(array $d,string $prefix,array $p,int $index=1):string {
   'dead'=>'dead',
  };
 }
+function match_mvp_mode(array $doc,string $side):string {
+ $prefix=$side.'_mvp_';
+ if(isset($doc[$prefix.'mode']))return $doc[$prefix.'mode'];
+ // Older drafts only stored the candidates and the die result.
+ foreach(['d6',1,2,3,4,5,6] as $field)if(($doc[$prefix.$field]??'')!=='')return 'dice';
+ return 'direct';
+}
+function match_mvp_candidates(array $doc,string $side,array $active):array {
+ $candidates=[];
+ for($face=1;$face<=6;$face++){
+  $id=match_number($doc,$side.'_mvp_'.$face,1,PHP_INT_MAX);
+  team_assert(isset($active[$id]),'I candidati MVP devono aver partecipato alla partita.');
+  $candidates[$face]=$id;
+ }
+ team_assert(count(array_unique($candidates))===6,'Seleziona sei candidati MVP diversi.');
+ return $candidates;
+}
 function match_report_result(array $d,array $snap,array $rosters,?string $onlySide=null):array {
  match_validate_special_recruits($d,$snap,$rosters,$onlySide);
  $result=[];$scores=[];
  foreach(['h','a'] as $side)$scores[$side]=match_number($d,$side.'_score',0,99);
  foreach($onlySide===null?['h','a']:[$onlySide] as $side){
   $s=$snap[$side]['state'];$r=$rosters[$side];$other=$side==='h'?'a':'h';$active=array_filter($s['players'],fn($p)=>$p['status']==='active');
-  $candidates=[];
-  for($i=1;$i<=6;$i++){$pid=match_number($d,$side.'_mvp_'.$i,1,PHP_INT_MAX);team_assert(isset($active[$pid]),'I candidati MVP devono aver partecipato alla partita.');$candidates[]=$pid;}
-  team_assert(count(array_unique($candidates))===6,'Seleziona sei candidati MVP diversi.');
-  $mvp=$candidates[match_number($d,$side.'_mvp_d6',1,6)-1];
+  $mvpMode=match_mvp_mode($d,$side);
+  team_assert(in_array($mvpMode,['direct','dice'],true),'Modalità di assegnazione MVP non valida.');
+  if($mvpMode==='direct'){
+   $mvp=filter_var($d[$side.'_mvp_player']??null,FILTER_VALIDATE_INT);
+   team_assert($mvp!==false && isset($active[$mvp]),'Scegli un MVP che ha partecipato alla partita.');
+  }else{
+   $candidates=match_mvp_candidates($d,$side,$active);
+   $mvp=$candidates[match_number($d,$side.'_mvp_d6',1,6)];
+  }
   $td=0;$cas=0;$gains=[];$temps=[];
   // Players absent for this match recover; new injuries are applied afterwards.
   foreach($s['players'] as &$p)if($p['status']==='mng')$p['status']='active';unset($p);
