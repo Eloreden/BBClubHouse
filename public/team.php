@@ -68,7 +68,7 @@ function skill_chip(string $skill):string {
 }
 
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e($team['name'])?> · Clubhouse</title><link rel="stylesheet" href="style.css?v=roster-5"><link rel="stylesheet" href="restyle.css?v=6"><script defer src="team.js?v=roster-8"></script><script defer src="skill-tooltips.js?v=1"></script></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e($team['name'])?> · Clubhouse</title><link rel="stylesheet" href="style.css?v=roster-6"><link rel="stylesheet" href="restyle.css?v=6"><script defer src="team.js?v=roster-8"></script><script defer src="skill-tooltips.js?v=1"></script></head><body>
 <?php $navSection='teams';require dirname(__DIR__).'/src/site-header.php'; ?><main>
 <?php if(!$ready): ?><p class="notice error"><?=e(t("La gestione squadre richiede un aggiornamento del database. Contatta l'amministratore del sito."))?></p><?php endif ?>
 <?php if(isset($error)):?><p role="alert" class="notice error"><?=e(t($error))?></p><?php endif ?>
