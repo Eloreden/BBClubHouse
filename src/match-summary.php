@@ -35,8 +35,6 @@ foreach (array_keys($names) as $side) {
             $advances[] = $advance['name'].' · '.$ability.' · −'.(int)$advance['spp_spent'].' SPP · +'.mg((int)$advance['value_gained']);
         }
     }
-    $values = team_values($state, $rosters[$side]);
-    $statusCounts = array_count_values(array_column($state['players'], 'status'));
     $treasurySpent = (int)$snapshot['spent'];
 
     $teamSummary[$side] = [
@@ -68,13 +66,6 @@ foreach (array_keys($names) as $side) {
         'Avanzamenti e ritiro temporaneo' => [
             'Avanzamenti' => $advances ?: t('Nessuno'),
             'Ritiro temporaneo' => $changes['retired'] ?? [],
-        ],
-        'Preparazione della prossima partita' => [
-            'TV' => mg($values['tv']),
-            'CTV' => mg($values['ctv']),
-            'Disponibili' => (int)($statusCounts['active'] ?? 0),
-            'MNG' => (int)($statusCounts['mng'] ?? 0),
-            'Ritiro temporaneo' => (int)($statusCounts['tr'] ?? 0),
         ],
     ];
 }
