@@ -18,6 +18,9 @@ foreach(['h','a'] as $side){$d[$side.'_score']=$side==='h'?'2':'1';$d[$side.'_st
 $d['h_p1_td']='2';$d['a_p1_td']='1';$d['h_p1_landings']='1';$d['h_p2_injury_count']='2';$d['h_p2_injury_d16']='11';$d['h_p2_injury_2_d16']='11';$d['a_p2_injury_count']='1';$d['a_p2_injury_d16']='16';$d['a_p2_healed']='1';
 $o=match_report_result($d,$snap,['h'=>$r,'a'=>$r]);
 check($o['h']['winnings']===65000 && $o['a']['winnings']===45000,'Fractional fan income and stalling');
+$lateStalling=match_report_result($d+['h_stall_post'=>'1','a_stall_post'=>'1'],$snap,['h'=>$r,'a'=>$r]);
+check($lateStalling['h']['winnings']===55000 && $lateStalling['a']['winnings']===45000,'Post-match stalling removes the bonus once');
+check(match_field_phase('h_stall_post')==='post' && match_roster_input('h_stall_post'),'Late stalling uses the post-match roster lock');
 $mixedMvp=$d;
 $mixedMvp['h_mvp_mode']='direct';
 $mixedMvp['h_mvp_player']='2';

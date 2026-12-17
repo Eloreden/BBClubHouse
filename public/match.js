@@ -107,7 +107,8 @@
  }
  const value=name=>form.elements.namedItem(name)?.value??'';
  const number=name=>value(name)===''?NaN:Number(value(name));
- const money=n=>new Intl.NumberFormat(document.documentElement.lang).format(n)+' gp';
+ const formatNumber=new Intl.NumberFormat(document.documentElement.lang,{useGrouping:'always'}).format;
+ const money=n=>formatNumber(n)+' gp';
  const out=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
  function syncMvp(section){
   const dice=section.querySelector('[data-mvp-mode]').value==='dice';
@@ -210,9 +211,48 @@
   if(rookieDetail){rookieDetail.hidden=rookies===0;for(let i=1;i<=2;i++){const el=form.elements.namedItem(`${side}_rookies_d3_${i}`);if(el)el.required=rookies>0;}}
   out(side+'-inducement-cost',cfg.ui.inducementCost+': '+money(cost)+' · '+cfg.ui.remaining+': '+money(budget-cost));
  }
+ function previewWinnings(){
+  const sides=['h','a'];
+  const factors={},scores={},winnings={};
+  for(const side of sides){
+   const {fans,factor}=cfg.preview[side];
+   factors[side]=factor??fans+number(side+'_fans_d3');
+   scores[side]=number(side+'_score');
+   const total=factors[side];
+   out(side+'-match-fans',Number.isFinite(total)?`${fans} + ${total-fans} = ${total}`:'—');
+  }
+  const attendance=factors.h+factors.a;
+  out('match-attendance',Number.isFinite(attendance)?`${factors.h} + ${factors.a} = ${attendance}`:'—');
+  const spectators=document.getElementById('match-spectators');
+  if(spectators)spectators.textContent=Number.isFinite(attendance)?cfg.ui.spectators.replace('{number}',formatNumber(attendance*1000)):'';
+  for(const side of sides){
+   const liveStall=value(side+'_stall')==='1';
+   const stallCell=document.querySelector(`[data-stall-side="${side}"]`);
+   if(stallCell){
+    const fieldset=stallCell.querySelector('[data-stall-post]');
+    fieldset.hidden=fieldset.disabled=liveStall;
+    stallCell.querySelector('[data-stall-recorded]').hidden=!liveStall;
+   }
+   const bonus=liveStall||value(side+'_stall_post')==='1'?0:1;
+   const winningsTotal=(attendance/2+scores[side]+bonus)*10000;
+   winnings[side]=winningsTotal;
+   out(side+'-winnings-formula',Number.isFinite(winningsTotal)?`(${attendance} ÷ 2 + ${scores[side]} + ${bonus}) × ${formatNumber(10000)}`:'—');
+   out(side+'-winnings',Number.isFinite(winningsTotal)?money(winningsTotal):'—');
+  }
+  const resultKnown=sides.every(side=>Number.isFinite(scores[side]));
+  const draw=resultKnown && scores.h===scores.a;
+  const fanRolls=document.getElementById('match-dedicated-fans-rolls');
+  if(fanRolls){
+   fanRolls.hidden=fanRolls.disabled=draw;
+   document.getElementById('match-dedicated-fans-draw').hidden=!draw;
+   for(const die of fanRolls.querySelectorAll('select'))die.required=resultKnown&&!draw;
+  }
+  return winnings;
+ }
  function preview(){
   previewAdvances();
   previewCurrentSpp();
+  const winnings=previewWinnings();
   document.querySelectorAll('[data-count]').forEach(el=>{const prefix=el.dataset.count;el.textContent=`TD ${number(prefix+'_td')||0} · CAS ${number(prefix+'_cas')||0}`;});
   const sum=number('h_weather_d6')+number('a_weather_d6');
   out('weather-result',Number.isFinite(sum)?cfg.ui.weather[sum===2?0:sum===3?1:sum===11?3:sum===12?4:2]:'');
@@ -222,14 +262,11 @@
    const budget=fund+(number(s+'_spend')||0);
    out(s+'-inducement-budget',cfg.ui.ctv+': '+money(ctv[s])+' · '+cfg.ui.fund+': '+money(fund)+' · '+cfg.ui.budget+': '+money(budget));
    previewInducements(s,budget);
-   const factor=(cfg.preview.h.factor??(cfg.preview.h.fans+number('h_fans_d3')))+(cfg.preview.a.factor??(cfg.preview.a.fans+number('a_fans_d3')));
-   const winnings=(factor/2+number(s+'_score')+(1-number(s+'_stall')))*10000;
-   out(s+'-winnings',Number.isFinite(winnings)?cfg.ui.winnings+': '+money(winnings):'');
-   const rosterSpend=rosterCost(s,p),bank=p.treasury+winnings-rosterSpend;
+   const rosterSpend=rosterCost(s,p),bank=p.treasury+winnings[s]-rosterSpend;
    const moneyLine=document.getElementById(s+'-roster-money');
    if(moneyLine){
     moneyLine.textContent=Number.isFinite(bank)
-     ?`${cfg.ui.postCash}: ${money(p.treasury)} + ${cfg.ui.postWinnings}: ${money(winnings)} − ${cfg.ui.postSpend}: ${money(rosterSpend)} = ${cfg.ui.postBalance}: ${money(bank)}`
+     ?`${cfg.ui.postCash}: ${money(p.treasury)} + ${cfg.ui.postWinnings}: ${money(winnings[s])} − ${cfg.ui.postSpend}: ${money(rosterSpend)} = ${cfg.ui.postBalance}: ${money(bank)}`
      :`${cfg.ui.postCash}: ${money(p.treasury)}`;
     moneyLine.classList.toggle('overspent',Number.isFinite(bank) && bank<0);
    }

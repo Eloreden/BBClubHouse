@@ -19,6 +19,7 @@
 .match-report-team .match-players{margin-bottom:0}
 .match-toolbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
+.match-awards { margin-bottom: 24px; }
 .match-award-side {
     min-width: 0;
     padding: 14px;
@@ -31,6 +32,18 @@
 .match-mvp-die { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; }
 .match-mvp-die label { flex: 1; min-width: 110px; margin: 0; }
 .match-mvp-die button { margin-bottom: 5px; }
+
+.reference-card .match-awards-table {
+    table-layout: fixed;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+.match-awards-table th small, .match-awards-table td small { margin: 3px 0 0; }
+.match-awards-table td { font-variant-numeric: tabular-nums; }
+.match-awards-table select, .match-awards-table output { margin: 0; }
+.match-awards-table output { font-weight: 800; }
+.match-winnings-note { margin: 12px 0 0; }
+#match-dedicated-fans-rolls[hidden], [data-stall-post][hidden] { display: none; }
 
 .report-box { margin: 0 0 18px; }
 .report-score {

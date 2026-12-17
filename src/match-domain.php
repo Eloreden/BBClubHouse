@@ -235,7 +235,9 @@ function match_report_result(array $d,array $snap,array $rosters,?string $onlySi
   $starEvents=[];
   foreach($snap[$side]['stars']??[] as $id=>$star){$prefix=$side.'_star_'.$id;$starTd=match_number($d,$prefix.'_td',0,99);$starCas=match_number($d,$prefix.'_cas',0,99);$td+=$starTd;$starEvents[$id]=['td'=>$starTd,'cas'=>$starCas];}
   team_assert($td===$scores[$side],'I touchdown dei giocatori devono corrispondere al risultato della squadra.');
-  $stall=match_number($d,$side.'_stall',0,1);
+  $liveStall=match_number($d+[$side.'_stall'=>'0'],$side.'_stall',0,1);
+  $postStall=match_number($d+[$side.'_stall_post'=>'0'],$side.'_stall_post',0,1);
+  $stall=max($liveStall,$postStall);
   $winnings=(int)((($snap['h']['factor']+$snap['a']['factor'])/2+$scores[$side]+(1-$stall))*10000);
   $s['treasury']+=$winnings;
   if($scores[$side]!==$scores[$other]){

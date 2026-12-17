@@ -50,11 +50,11 @@ function match_field_phase(string $key):string {
  if(preg_match('/^(h|a)_(fans_d3|weather_d6|kick_d6|journey|spend|inducement_total|inducements|star_[12]|ind_[a-z_]+|prayer_[1-3]_d16|rookies_d3_[12]|merc_[1-3]_(position|skill))$/D',$key)||$key==='kicking')return 'pre';
  if(preg_match('/^(h|a)_(score|stall|p[0-9]+_(td|cas|completions|throws|landings|interceptions|prayer_spp)|star_[a-z0-9_]+_(td|cas))$/D',$key)||$key==='live_notes')return 'live';
  if(preg_match('/^(h|a)_p[0-9]+_advance_[1-6]_(?:type|skill|stat|category|d8|d6_[12]_[12])$/D',$key))return 'post';
- if(preg_match('/^(h|a)_(fans_post_d6|mvp_(?:[1-6]|d6|mode|player)|expenses_d6|expenses_d3|safe_d6_[12]|star_[a-z0-9_]+_decision|hire_(?:[1-9]|1[0-6])_(?:position|name|number)|fire_[0-9]+|retire_[0-9]+|staff_(?:rerolls|assistants|cheerleaders|apothecary)|journey_keep_[0-9]+|p[0-9]+_(injury_count|injury(?:_[2-4])?_d16|injury(?:_[2-4])?_d6|healed(?:_[2-4])?))$/D',$key)||$key==='post_notes')return 'post';
+ if(preg_match('/^(h|a)_(stall_post|fans_post_d6|mvp_(?:[1-6]|d6|mode|player)|expenses_d6|expenses_d3|safe_d6_[12]|star_[a-z0-9_]+_decision|hire_(?:[1-9]|1[0-6])_(?:position|name|number)|fire_[0-9]+|retire_[0-9]+|staff_(?:rerolls|assistants|cheerleaders|apothecary)|journey_keep_[0-9]+|p[0-9]+_(injury_count|injury(?:_[2-4])?_d16|injury(?:_[2-4])?_d6|healed(?:_[2-4])?))$/D',$key)||$key==='post_notes')return 'post';
  throw new DomainException(t('Campo del referto non valido.'));
 }
 function match_roster_input(string $key):bool {
- return preg_match('/^(h|a)_(?:fans_post_d6|mvp_|hire_|fire_|retire_|staff_|journey_keep_|p[0-9]+_injury|p[0-9]+_healed|p[0-9]+_advance_)/D',$key)===1;
+ return preg_match('/^(h|a)_(?:stall_post$|fans_post_d6|mvp_|hire_|fire_|retire_|staff_|journey_keep_|p[0-9]+_injury|p[0-9]+_healed|p[0-9]+_advance_)/D',$key)===1;
 }
 function match_roll_values(string $phase,string $step,array $doc,array $report):array {
  $fields=[];

@@ -45,11 +45,11 @@ $starChoices=[];
 $inducementCatalog=[];
 foreach(['h'=>'home','a'=>'away'] as $side=>$column){$starChoices[$side]=[];$other=$side==='h'?'a':'h';foreach(star_data() as $starId=>$star)if(!isset($states[$side]['stars'][$starId]) && !isset($reservedStars[$starId]) && !isset($states[$other]['stars'][$starId]) && star_allowed($starId,$m[$column.'_roster'],$rosters[$side]))$starChoices[$side][$starId]=$star['name'].' · '.number_format($star['cost'],0,',','.').' gp';}
 foreach(['h'=>'home','a'=>'away'] as $side=>$column)$inducementCatalog[$side]=match_inducement_catalog($rosters[$side],$m[$column.'_roster']);
-$navSteps=['begin'=>'1 · Inizio','fans'=>'2 · Tifosi','weather'=>'3 · Meteo','journeys'=>'4 · Journeymen','inducements'=>'5 · Incentivi','kick'=>'6 · Calcio iniziale','report'=>'7 · Referto','special'=>'7a · Reclutamenti','casualties'=>'8 · Ferite','awards'=>'9 · MVP e tifosi','advancements'=>'10 · Avanzamenti','management'=>'11 · Rosa post-partita','expenses'=>'12 · Errori costosi'];
+$navSteps=['begin'=>'1 · Inizio','fans'=>'2 · Tifosi','weather'=>'3 · Meteo','journeys'=>'4 · Journeymen','inducements'=>'5 · Incentivi','kick'=>'6 · Calcio iniziale','report'=>'7 · Referto','special'=>'7a · Reclutamenti','casualties'=>'8 · Ferite','awards'=>'9 · Incassi, MVP e tifosi','advancements'=>'10 · Avanzamenti','management'=>'11 · Rosa post-partita','expenses'=>'12 · Errori costosi'];
 if($hasStars)$navSteps['stars']='13 · Star Player';
 $navSteps['review']=$hasStars?'14 · Conferme':'13 · Conferme';$navSteps['final']=$hasStars?'15 · Riepilogo':'14 · Riepilogo';
 $ui=[
- 'weather'=>array_map('t',['Caldo soffocante','Molto soleggiato','Condizioni perfette','Pioggia battente','Bufera di neve']),'ctv'=>t('CTV con Journeymen'),'fund'=>t('Fondo cassa'),'budget'=>t('Budget incentivi'),'inducementCost'=>t('Costo selezionato'),'remaining'=>t('Disponibile'),'winnings'=>t('Incasso previsto'),'postCash'=>t('Cassa residua'),'postWinnings'=>t('Vincita della partita'),'postSpend'=>t('Acquisti post-partita'),'postBalance'=>t('Saldo'),'bankBeforeExpenses'=>t('Tesoreria prima degli Errori Costosi'),'expenseKinds'=>array_map('t',['Crisi evitata','Incidente minore','Incidente grave','Catastrofe']),'extraDice'=>t('Inserisci i dadi aggiuntivi richiesti.'),'finalBank'=>t('Tesoreria dopo gli Errori Costosi'),'noRoll'=>t('Nessun tiro necessario'),'starCanStay'=>t('Può restare: costo anticipato'),'starMustLeave'=>t('Fondi insufficienti: lascerà la rosa'),'starLeaves'=>t('Lascerà la rosa'),
+ 'weather'=>array_map('t',['Caldo soffocante','Molto soleggiato','Condizioni perfette','Pioggia battente','Bufera di neve']),'ctv'=>t('CTV con Journeymen'),'fund'=>t('Fondo cassa'),'budget'=>t('Budget incentivi'),'inducementCost'=>t('Costo selezionato'),'remaining'=>t('Disponibile'),'spectators'=>t('{number} spettatori'),'postCash'=>t('Cassa residua'),'postWinnings'=>t('Vincita della partita'),'postSpend'=>t('Acquisti post-partita'),'postBalance'=>t('Saldo'),'bankBeforeExpenses'=>t('Tesoreria prima degli Errori Costosi'),'expenseKinds'=>array_map('t',['Crisi evitata','Incidente minore','Incidente grave','Catastrofe']),'extraDice'=>t('Inserisci i dadi aggiuntivi richiesti.'),'finalBank'=>t('Tesoreria dopo gli Errori Costosi'),'noRoll'=>t('Nessun tiro necessario'),'starCanStay'=>t('Può restare: costo anticipato'),'starMustLeave'=>t('Fondi insufficienti: lascerà la rosa'),'starLeaves'=>t('Lascerà la rosa'),
  'mvpDuplicate'=>t('Seleziona sei candidati MVP diversi.'),
  'mvpResult'=>t('MVP estratto · {player}'),
  'rolledSkills'=>t('Abilità estratte'),'allowedStats'=>t('Caratteristiche consentite'),'invalidSkillRoll'=>t('Un tiro indica un’abilità già posseduta o incompatibile: ritira quel risultato.'),'journeyPrice'=>t('Costo per mantenere il giocatore'),
@@ -67,7 +67,7 @@ $ui=[
  'savedServer'=>t('Bozza salvata sul server.'),'loading'=>t('Salvataggio in corso…'),
 ];
 $preview=[];
-foreach(['h','a'] as $side){$s=$states[$side];$r=$rosters[$side];$costs=[];$prices=[];$primaries=[];foreach($r['positions'] as $i=>$p){$costs[$i]=str_contains($r['special'],'Low Cost Linemen') && str_contains($p['keywords'],'Lineman')?0:$p['cost'];$prices[$i]=$p['cost'];$primaries[$i]=$p['primary'];}$snapState=$report['snapshot'][$side]['state']??$s;$journeyCosts=[];$journeyCategories=[];$specialFree=[];foreach($snapState['players'] as $pid=>$player)if(!empty($player['journeyman']) || !empty($player['special_recruit'])){$journeyCosts[$pid]=($player['special_recruit']??'')==='undeath'?0:player_value($player,$r);if(($player['special_recruit']??'')==='undeath')$specialFree[$pid]=true;$pos=$r['positions'][$player['position']];$journeyCategories[$pid]=['primary'=>$pos['primary'],'secondary'=>$pos['secondary']];}$preview[$side]=['ctv'=>team_values($s,$r)['ctv'],'missing'=>max(0,11-count(array_filter($s['players'],fn($p)=>$p['status']==='active'))),'costs'=>$costs,'prices'=>$prices,'primaries'=>$primaries,'inducements'=>$inducementCatalog[$side],'starPrices'=>array_map(fn($v)=>$v['cost'],star_data()),'staff'=>array_intersect_key($snapState,array_flip(['rerolls','assistants','cheerleaders','apothecary'])),'rerollCost'=>$r['reroll']*2,'journeyCosts'=>$journeyCosts,'journeyCategories'=>$journeyCategories,'specialFree'=>$specialFree,'treasury'=>$snapState['treasury'],'fans'=>$s['fans'],'factor'=>$report['snapshot'][$side]['factor']??null];}
+foreach(['h','a'] as $side){$s=$states[$side];$r=$rosters[$side];$costs=[];$prices=[];$primaries=[];foreach($r['positions'] as $i=>$p){$costs[$i]=str_contains($r['special'],'Low Cost Linemen') && str_contains($p['keywords'],'Lineman')?0:$p['cost'];$prices[$i]=$p['cost'];$primaries[$i]=$p['primary'];}$snapState=$report['snapshot'][$side]['state']??$s;$journeyCosts=[];$journeyCategories=[];$specialFree=[];foreach($snapState['players'] as $pid=>$player)if(!empty($player['journeyman']) || !empty($player['special_recruit'])){$journeyCosts[$pid]=($player['special_recruit']??'')==='undeath'?0:player_value($player,$r);if(($player['special_recruit']??'')==='undeath')$specialFree[$pid]=true;$pos=$r['positions'][$player['position']];$journeyCategories[$pid]=['primary'=>$pos['primary'],'secondary'=>$pos['secondary']];}$preview[$side]=['ctv'=>team_values($s,$r)['ctv'],'missing'=>max(0,11-count(array_filter($s['players'],fn($p)=>$p['status']==='active'))),'costs'=>$costs,'prices'=>$prices,'primaries'=>$primaries,'inducements'=>$inducementCatalog[$side],'starPrices'=>array_map(fn($v)=>$v['cost'],star_data()),'staff'=>array_intersect_key($snapState,array_flip(['rerolls','assistants','cheerleaders','apothecary'])),'rerollCost'=>$r['reroll']*2,'journeyCosts'=>$journeyCosts,'journeyCategories'=>$journeyCategories,'specialFree'=>$specialFree,'treasury'=>$snapState['treasury'],'fans'=>$snapState['fans'],'factor'=>$report['snapshot'][$side]['factor']??null];}
 $skillMeta=[];foreach(skill_data() as $name=>$skill)$skillMeta[$name]=['category'=>$skill['category'],'elite'=>$skill['elite']];
 $configJson=['id'=>(int)$id,'user'=>(int)($me['id']??0),'ownSide'=>$me && (int)$me['id']===(int)$m['home_user']?'h':($me && (int)$me['id']===(int)$m['away_user']?'a':''),'revision'=>$report['revision'],'phase'=>$phase,'mode'=>$mode,'document'=>$canEdit?$d:[],'editable'=>$editable,'csrf'=>$_SESSION['csrf'],'teamRevisions'=>$teamRevisions,'rollLog'=>$report['roll_log'],'skillRollTable'=>json_decode(file_get_contents(dirname(__DIR__).'/src/skill-roll-table.json'),true,512,JSON_THROW_ON_ERROR),'skillMeta'=>$skillMeta,'preview'=>$preview,'ui'=>$ui];
 function mn(string $key,string $label,int $min,int $max,mixed $default='',bool $required=true):void{global $d;echo '<label>'.e(t($label)).'<input type="number" inputmode="numeric" name="'.e($key).'" min="'.$min.'" max="'.$max.'" value="'.e($d[$key]??$default).'"'.($required?' required':'').'></label>';}
@@ -131,7 +131,7 @@ function mclose():void{echo '</fieldset></section>';}
 function mg(int $n):string{return number_format($n,0,',','.').' gp';}
 $names=['h'=>$m['home_name'],'a'=>$m['away_name']];
 ?>
-<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Partita e referto'))?> · <?=e($m['home_name'])?> / <?=e($m['away_name'])?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=7"><link rel="stylesheet" href="match.css?v=10"><script src="match.js?v=15" defer></script></head><body>
+<!doctype html><html lang="<?=e(app_locale())?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(t('Partita e referto'))?> · <?=e($m['home_name'])?> / <?=e($m['away_name'])?></title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="restyle.css?v=7"><link rel="stylesheet" href="match.css?v=12"><script src="match.js?v=16" defer></script></head><body>
 <?php $navSection='leagues';require dirname(__DIR__).'/src/site-header.php'; ?><main>
 <a class="back" href="index.php?league=<?=(int)$m['league_id']?>"><?=e(t('Torna alla lega'))?></a>
 <section class="hero match-hero"><p class="eyebrow"><?=e($m['league_name'])?> · <?=e(t('Giornata'))?> <?=(int)$m['round_no']?></p><h1><?=e($m['home_name'])?><span class="match-vs">vs</span><?=e($m['away_name'])?></h1><p><?=e(t('Per ogni tiro puoi inserire il risultato dei dadi fisici o scegliere Automatizza.'))?></p></section>
@@ -184,7 +184,44 @@ for($ix=1;$ix<=4;$ix++):$suffix=$ix===1?'':'_'.$ix;$injuryKey=$prefix.'_injury'.
 </div>
 <?php if($phase==='post'):?><button type="button" class="quiet" data-roll="casualties"><?=e(t('Automatizza le ferite indicate'))?></button><?php endif ?>
 <?php mclose();
- mopen('awards','post','Incassi, tifosi e MVP');?>
+ mopen('awards','post','Incassi, MVP e tifosi');?>
+<section class="panel reference-card" aria-labelledby="match-winnings-title">
+    <div class="card-heading"><h3 id="match-winnings-title"><?=e(t('Incassi'))?></h3></div>
+    <table class="match-awards-table" aria-labelledby="match-winnings-title">
+        <colgroup><col class="report-label-column"><col><col></colgroup>
+        <thead>
+            <tr><th aria-hidden="true"></th><?php foreach($names as $name): ?><th scope="col"><?=e($name)?></th><?php endforeach ?></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row"><?=e(t('Stallo'))?></th>
+                <?php foreach($names as $side=>$name):
+                    $stallRecorded=($d[$side.'_stall']??'0')==='1';
+                    $sideLocked=!empty($report['snapshot']['_roster_locks'][$side]);
+                ?>
+                    <td data-stall-side="<?=$side?>">
+                        <span data-stall-recorded <?=$stallRecorded?'':'hidden'?>><?=e(t('Già registrato'))?></span>
+                        <fieldset data-stall-post <?=$stallRecorded?'hidden disabled':''?>>
+                            <select name="<?=$side?>_stall_post" aria-label="<?=e(t('Stallo di {team}',['team'=>$name]))?>" <?=$sideLocked?'disabled':''?>>
+                                <option value="0"><?=e(t('No'))?></option>
+                                <option value="1" <?=($d[$side.'_stall_post']??'0')==='1'?'selected':''?>><?=e(t('Sì'))?></option>
+                            </select>
+                        </fieldset>
+                    </td>
+                <?php endforeach ?>
+            </tr>
+            <tr>
+                <th scope="row"><?=e(t('Calcolo incasso'))?></th>
+                <?php foreach($names as $side=>$name): ?><td id="<?=$side?>-winnings-formula">—</td><?php endforeach ?>
+            </tr>
+            <tr>
+                <th scope="row"><?=e(t('Incasso'))?></th>
+                <?php foreach($names as $side=>$name): ?><td><output id="<?=$side?>-winnings">—</output></td><?php endforeach ?>
+            </tr>
+        </tbody>
+    </table>
+    <p class="muted match-winnings-note"><?=e(t('(Afflusso ÷ 2 + touchdown + 1 in assenza di stallo) × 10.000 gp'))?></p>
+</section>
 <div class="grid match-awards">
 <?php foreach($names as $side=>$name):
     $choices=[];
@@ -197,9 +234,7 @@ for($ix=1;$ix<=4;$ix++):$suffix=$ix===1?'':'_'.$ix;$injuryKey=$prefix.'_injury'.
 ?>
     <section class="match-award-side" data-mvp-side="<?=$side?>">
         <h3><?=e($name)?></h3>
-        <output id="<?=$side?>-winnings"></output>
         <fieldset <?=$sideLocked?'disabled':''?>>
-            <?php mdie($side.'_fans_post_d6','Tifosi Sfegatati: D6',6,false); ?>
             <label>
                 <?=e(t('Assegnazione MVP'))?>
                 <select name="<?=$side?>_mvp_mode" data-mvp-mode <?=$rolled?'disabled':''?>>
@@ -226,8 +261,38 @@ for($ix=1;$ix<=4;$ix++):$suffix=$ix===1?'':'_'.$ix;$injuryKey=$prefix.'_injury'.
     </section>
 <?php endforeach ?>
 </div>
-<p class="muted"><?=e(t('In caso di vittoria o sconfitta inserisci il D6 per i Tifosi Sfegatati. In pareggio il tiro si salta.'))?></p>
-<?php if($phase==='post'): ?><button type="button" class="quiet" data-roll="fans_post"><?=e(t('Automatizza i D6 dei tifosi'))?></button><?php endif ?>
+<section class="panel reference-card" aria-labelledby="match-fans-title">
+    <div class="card-heading"><h3 id="match-fans-title"><?=e(t('Tifosi'))?></h3></div>
+    <table class="match-awards-table" aria-labelledby="match-fans-title">
+        <colgroup><col class="report-label-column"><col><col></colgroup>
+        <thead>
+            <tr><th aria-hidden="true"></th><?php foreach($names as $name): ?><th scope="col"><?=e($name)?></th><?php endforeach ?></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row"><?=e(t('Fattore Tifosi'))?><small><?=e(t('Tifosi Sfegatati + D3'))?></small></th>
+                <?php foreach($names as $side=>$name): ?><td id="<?=$side?>-match-fans">—</td><?php endforeach ?>
+            </tr>
+            <tr>
+                <th scope="row"><?=e(t('Afflusso dei Tifosi'))?></th>
+                <td colspan="2"><span id="match-attendance">—</span><small id="match-spectators"></small></td>
+            </tr>
+        </tbody>
+    </table>
+    <h4 id="match-dedicated-fans-title"><?=e(t('Aggiornamento Tifosi Sfegatati'))?></h4>
+    <p id="match-dedicated-fans-draw" hidden><?=e(t('Pareggio. I Tifosi Sfegatati restano invariati.'))?></p>
+    <fieldset id="match-dedicated-fans-rolls" aria-labelledby="match-dedicated-fans-title">
+        <div class="grid">
+            <?php foreach($names as $side=>$name): ?>
+                <fieldset <?=!empty($report['snapshot']['_roster_locks'][$side])?'disabled':''?>>
+                    <h4><?=e($name)?></h4>
+                    <?php mdie($side.'_fans_post_d6','Tifosi Sfegatati: D6',6,false); ?>
+                </fieldset>
+            <?php endforeach ?>
+        </div>
+        <?php if($phase==='post'): ?><button type="button" class="quiet" data-roll="fans_post"><?=e(t('Automatizza i D6 dei tifosi'))?></button><?php endif ?>
+    </fieldset>
+</section>
 <?php mclose();
  mopen('advancements','post','Avanzamenti dei giocatori');?><p><?=e(t('Gli SPP della partita sono già conteggiati. Puoi conservarli, ma se bastano per un aumento di caratteristica devi effettuare un avanzamento. I Journeymen possono avanzare qui; se li ingaggi, pagherai anche l’aumento del loro valore.'))?></p>
 <div class="match-team-grid match-advancement-teams">
